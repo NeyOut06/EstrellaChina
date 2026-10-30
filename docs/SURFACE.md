@@ -1,19 +1,19 @@
-# Carta digital
+# Carta digital · Segunda iteración
 
-Modo Operate: clientes de chifa que exploran y preparan un pedido desde teléfonos o computadoras. El contenido, fotografías y precios son de demostración. No se inventan horarios, reseñas ni disponibilidad.
+Modo Operate con presentación gastronómica: explorar platos y preparar un pedido. El encargo autoriza reemplazar la dirección artística de la primera versión y exige conservar las funciones comerciales.
 
 ## Direction contract
 
-THESIS: Una carta gastronómica fotográfica de Estrella China, con controles glass que mantienen el pedido siempre accesible.
+THESIS: El logotipo completo articula una carta editorial con platos protagonistas y vidrio reservado a navegación, información y pedido.
 
-OWN-WORLD: Crema de la referencia, rojo cantón y dorado contenido; Bricolage Grotesque y DM Sans; fotografías amplias con esquinas suaves; vidrio translúcido en navegación, filtros y paneles superpuestos. Fondo claro para consultar desde una mesa o teléfono durante el día.
+OWN-WORLD: Rojo de marca, azul de los arcos llevado a tonos profundos, dorado de estrellas y crema. Bodoni Moda responde a la tipografía serif del logo y DM Sans sostiene las tareas. El sistema se extrae de src/redesign.css, que prevalece sobre la base anterior.
 
-STORY: Identificar el chifa, explorar categorías, revisar sabores e ingredientes, agregar platos y preparar el resumen de delivery o recojo para WhatsApp.
+STORY: Reconocer Estrella China, explorar destacados y categorías, consultar sabores e ingredientes, activar el recurso 360° real disponible y preparar un pedido por WhatsApp.
 
-FIRST VIEWPORT: Identidad y carrito en una navegación flotante; titular de gran escala a la izquierda y fotografía gastronómica a la derecha. El botón Descubre la carta conduce directamente al catálogo. En móvil se apilan sin desbordes.
+FIRST VIEWPORT: Logo oficial sobre navegación glass. Portada azul con titular centrado, un Kam lu wantán aislado y controles alrededor: información y precio, acceso a la carta y enlace explícito al modelo 360° de referencia. La portada utiliza una adaptación asistida por IA declarada en créditos.
 
-FORM: Dirección glass fijada explícitamente por el usuario; prima sobre el sorteo exploratorio 67917532. Arquitectura fotográfica con catálogo operable y drawer de pedido. Construcción directa solicitada en el encargo; sin ronda adicional de aprobación estética.
+FORM: Rediseño profundo solicitado por el usuario; Apple Glass y la paleta del logo tienen autoridad sobre el diseño anterior. Catálogo con tres composiciones, no tarjetas idénticas para todos los productos.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
-Interacción propia: fotografía ampliable con perspectiva suave del cursor y adición contextual de cantidades; rotulada como fotografía, nunca como modelo 3D. Las modalidades cambian los campos del checkout.
+La exploración 360° se limita al modelo real de referencia Arroz al wok. El resto se identifica como fotografía. No se fabrican ángulos ni secuencias del restaurante. Las transiciones conservan contenido, foco nativo y bloqueo del scroll hasta finalizar el cierre.

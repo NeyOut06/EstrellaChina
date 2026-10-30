@@ -1,130 +1,103 @@
 ---
 name: Estrella China
-description: Carta gastronómica fotográfica con vidrio cálido, rojo cantón y controles claros.
+description: Carta editorial con identidad cantonesa y vidrio funcional inspirado en Apple.
 colors:
-  primary: "#b72327"
-  primary-deep: "#8c181f"
-  gold: "#b48b42"
-  flavor-text: "#876136"
-  paper: "#fbf8f2"
-  ink: "#302b27"
-  muted: "#746b61"
-  line: "#e5ded4"
-  glass: "rgba(255, 253, 248, 0.76)"
-  surface: "#fffcf6"
-  white: "#ffffff"
-  secondary-button: "#f0e8de"
-  secondary-button-hover: "#e8ddd0"
-  add-button: "#f0e5d8"
-  field-border: "#dcd1c2"
+  cream: "#fff7eb"
+  surface: "#fffaf3"
+  blue: "#17245b"
+  blue-deep: "#111a40"
+  royal: "#20118b"
+  red: "#a50915"
+  red-deep: "#830911"
+  gold: "#e7ad06"
+  ink: "#22284a"
+  muted: "#62667b"
+  line: "#dcd8d2"
+  glass: "rgba(255, 250, 242, 0.7)"
 typography:
   display:
-    fontFamily: '"Bricolage Grotesque", sans-serif'
-    fontSize: "clamp(76px, 7.7vw, 96px)"
-    fontWeight: 600
-    lineHeight: 0.99
+    fontFamily: "\"Bodoni Moda\", Georgia, serif"
+    fontSize: "clamp(60px, 6.1vw, 88px)"
+    fontWeight: 500
+    lineHeight: 1.05
     letterSpacing: "-0.035em"
   headline:
-    fontFamily: '"Bricolage Grotesque", sans-serif'
-    fontSize: "47px"
-    fontWeight: 600
-    lineHeight: 1.1
-    letterSpacing: "-1.8px"
-  title:
-    fontFamily: '"Bricolage Grotesque", sans-serif'
-    fontSize: "23px"
-    fontWeight: 600
+    fontFamily: "\"Bodoni Moda\", Georgia, serif"
+    fontSize: "52px"
+    fontWeight: 500
     lineHeight: 1.15
-    letterSpacing: "-0.6px"
+    letterSpacing: "-1.5px"
+  dish-title:
+    fontFamily: "\"Bodoni Moda\", Georgia, serif"
+    fontSize: "27px"
+    fontWeight: 500
+    lineHeight: 1.15
+    letterSpacing: "-0.5px"
   body:
-    fontFamily: '"DM Sans", sans-serif'
-    fontSize: "12px"
-    fontWeight: 400
-    lineHeight: 1.65
-  body-detail:
-    fontFamily: '"DM Sans", sans-serif'
+    fontFamily: "\"DM Sans\", sans-serif"
     fontSize: "13px"
     fontWeight: 400
-    lineHeight: 1.8
+    lineHeight: 1.75
   label:
-    fontFamily: '"DM Sans", sans-serif'
+    fontFamily: "\"DM Sans\", sans-serif"
     fontSize: "12px"
     fontWeight: 500
-  button:
-    fontFamily: '"DM Sans", sans-serif'
-    fontSize: "14px"
-    fontWeight: 600
 rounded:
-  small: "7px"
-  field: "10px"
-  control: "12px"
-  toolbar: "15px"
-  photograph: "16px"
-  navigation: "20px"
-  dialog: "22px"
-  hero: "24px"
+  button: "10px"
+  photo: "16px"
+  navigation: "22px"
+  hero: "26px"
+  dialog: "24px"
+  toolbar: "13px"
 spacing:
-  micro: "5px"
   compact: "8px"
-  control: "12px"
-  item: "14px"
-  inset: "18px"
-  action: "24px"
-  panel: "27px"
-  desktop-gutter: "48px"
+  control: "14px"
+  card-gap: "28px"
+  hero-inset: "36px"
+  desktop-gutter: "40px"
 components:
   button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.white}"
-    typography: "{typography.button}"
-    rounded: "{rounded.control}"
+    backgroundColor: "{colors.red}"
+    textColor: "#ffffff"
+    typography: "{typography.label}"
+    rounded: "{rounded.button}"
     padding: "13px 24px"
+    height: "52px"
   button-primary-hover:
-    backgroundColor: "{colors.primary-deep}"
-  button-secondary:
-    backgroundColor: "{colors.secondary-button}"
-    textColor: "{colors.ink}"
-    typography: "{typography.button}"
-    rounded: "{rounded.control}"
-    padding: "13px 24px"
-  button-secondary-hover:
-    backgroundColor: "{colors.secondary-button-hover}"
+    backgroundColor: "{colors.red-deep}"
   button-add:
-    backgroundColor: "{colors.add-button}"
+    backgroundColor: "rgba(23, 36, 91, 0.065)"
     textColor: "{colors.ink}"
     rounded: "9px"
-    padding: "9px 13px"
-  button-add-hover:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.white}"
-  button-add-mobile:
-    backgroundColor: "{colors.add-button}"
-    textColor: "{colors.ink}"
-    rounded: "8px"
-    padding: "7px 9px"
-  category:
-    textColor: "{colors.ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.field}"
-    padding: "12px 21px"
+    padding: "10px 15px"
+    height: "44px"
   category-selected:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.white}"
-  field:
-    backgroundColor: "rgba(255, 255, 255, 0.65)"
+    backgroundColor: "{colors.blue}"
+    textColor: "#ffffff"
+    rounded: "10px"
+    padding: "12px 18px"
+    height: "44px"
+  search-field:
+    backgroundColor: "rgba(255, 255, 255, 0.3)"
     textColor: "{colors.ink}"
-    rounded: "{rounded.field}"
-    padding: "12px 13px"
+    rounded: "13px"
+    height: "52px"
   navigation:
-    backgroundColor: "rgba(255, 253, 248, 0.82)"
-    textColor: "{colors.ink}"
+    backgroundColor: "rgba(255, 248, 236, 0.8)"
     rounded: "{rounded.navigation}"
-    padding: "12px 24px 12px 17px"
-    height: "86px"
-  photograph:
-    rounded: "{rounded.photograph}"
+    padding: "8px 24px 8px 20px"
+    height: "96px"
+  dish-card:
+    textColor: "{colors.ink}"
+    typography: "{typography.dish-title}"
+    rounded: "{rounded.photo}"
+  mode-selector:
+    backgroundColor: "rgba(23, 36, 91, 0.07)"
+    textColor: "{colors.ink}"
+    rounded: "14px"
+    padding: "5px"
   dish-dialog:
-    backgroundColor: "{colors.surface}"
+    backgroundColor: "rgba(255, 249, 238, 0.94)"
     textColor: "{colors.ink}"
     rounded: "{rounded.dialog}"
 ---
@@ -133,147 +106,73 @@ components:
 
 ## Overview
 
-**Creative North Star: "La carta detrás del cristal"**
+**Creative North Star: "La mesa cantonesa, detrás del cristal"**
 
-Estrella China combina la calidez de su identidad crema, roja y dorada con vidrio moderno y fotografía gastronómica amplia. El vidrio pertenece a los controles que se superponen al contenido: navegación, categorías, leyendas fotográficas y pedido. La carta conserva una superficie abierta para que la comida sea fácil de reconocer y comparar.
+La segunda iteración parte del logotipo oficial suministrado por el usuario: rojo, arcos azules, estrellas doradas y fondo crema. El azul profundo da presencia a la portada y al cierre; la carta mantiene una superficie crema abierta con fotografía y jerarquías editoriales.
 
-La expresión es contemporánea, cercana y contenida. Bricolage Grotesque aporta una voz propia a titulares y nombres de platos; DM Sans organiza descripciones y acciones. Las sombras cálidas sitúan los controles y los diálogos sin convertir cada plato en una caja elevada. Esta descripción recoge el sistema implementado en `src/styles.css`, con las decisiones de marca confirmadas en `PRODUCT.md`.
+El vidrio pertenece a navegación, información superpuesta y pedido. Es una aproximación web inspirada en Apple, no un componente oficial de Liquid Glass. La fuente normativa es src/redesign.css, importada después de src/styles.css; las reglas anteriores solo siguen vigentes donde no se sobrescriben.
 
 **Key Characteristics:**
 
-- Fotografías grandes como primer nivel de información.
-- Rojo cantón para acciones y selección; dorado como detalle de identidad.
-- Vidrio cálido en superficies superpuestas y contenido editorial sin contenedores repetidos.
-- Esquinas suaves, tipografía sans y cantidades con cifras tabulares.
-- Transiciones breves, foco visible y alternativas para reducir movimiento y transparencia.
+- Logotipo oficial completo y paleta de cuatro colores.
+- Bodoni Moda dialoga con las letras serif del logo; DM Sans organiza las tareas.
+- Catálogo con destacados amplios, productos estándar y filas compactas.
+- Vidrio reservado a controles y capas de información.
+- Modelos reales, secuencias 360° y fotografías mantienen etiquetas diferentes.
 
 ## Colors
 
-La paleta procede de la referencia de Estrella China: base crema, texto cálido y acciones rojas, acompañadas de un dorado contenido. Los valores normativos se encuentran en el frontmatter; las transparencias particulares de cada componente permanecen en sus variantes y ejemplos.
+El sistema usa los colores del logo, con tonos profundos derivados del azul y rojo para sostener contraste. El rojo es la acción comercial; el azul profundo estructura portada, selección y pie. El azul real conserva el carácter de los arcos en foco y exploración; el dorado acompaña estrellas y detalles. Crema, tinta azul, texto secundario frío y líneas discretas completan la lectura.
 
-### Primary
-
-- **Rojo cantón** (`primary`): botones principales, categoría seleccionada, estados activos, foco y palabras destacadas.
-- **Rojo profundo** (`primary-deep`): respuesta de hover del botón principal y sombra de acciones.
-
-### Secondary
-
-- **Dorado de la estrella** (`gold`): detalles de identidad e iconos informativos puntuales. No sustituye el rojo en acciones principales.
-- **Dorado de sabor** (`flavor-text`): metadatos de sabor con contraste reforzado sobre la carta crema.
-
-### Neutral
-
-- **Crema de carta** (`paper`): lienzo de toda la aplicación.
-- **Tinta cálida** (`ink`): titulares, importes y contenido principal.
-- **Texto secundario cálido** (`muted`): descripciones, instrucciones y notas.
-- **Línea de papel** (`line`): separadores funcionales del pedido y de los importes.
-- **Vidrio crema** (`glass`): base translúcida compartida por controles elevados.
-- **Superficie de detalle** (`surface`): interior sólido del diálogo de plato.
-- **Blanco de acción** (`white`): texto sobre rojo.
-- **Crema de botón secundario**, su variante hover y **crema de agregar**: acciones de menor jerarquía.
-- **Borde de campo** (`field-border`): contorno del formulario.
-
-**The Marca Continua Rule.** Mantener el rojo para selección y acciones a lo largo de la carta, el detalle y el checkout. El vidrio conserva una temperatura crema coherente con la referencia.
+El vidrio usa crema translúcida sobre contenido claro y una variante tenue sobre azul. Hay alternativas opacas para transparencia reducida y navegadores sin desenfoque.
 
 ## Typography
 
-**Display Font:** Bricolage Grotesque, con fallback sans-serif.  
-**Body Font:** DM Sans, con fallback sans-serif.
+**Display Font:** Bodoni Moda, con Georgia como respaldo. **Body Font:** DM Sans, con sans-serif como respaldo. Ambas se sirven localmente con Fontsource.
 
-Ambas familias se sirven localmente mediante Fontsource. Los pesos implementados son 500, 600 y 700 para Bricolage Grotesque, y 400, 500 y 600 para DM Sans. La voz de títulos es compacta y expresiva; la de formularios e instrucciones es sobria.
+La serif es deliberada: recoge el carácter de ESTRELLA CHINA en el logotipo original. La cursiva enfatiza frases dentro de la misma familia. DM Sans organiza descripción, controles, formularios e importes.
 
-### Hierarchy
-
-- **Display:** titular principal fluido; el tamaño y tracking exactos quedan en `typography.display`. En anchos menores se aplican ajustes explícitos; en móvil el titular usa 82 px y 73 px para pantallas de hasta 370 px.
-- **Headline:** encabezado de carta; en móvil pasa a 35 px. Los encabezados de historia y detalle tienen variantes de escala propias.
-- **Title:** nombres de platos en semibold, con tracking compacto y altura de línea corta. El catálogo móvil usa 20 px, con 18 px en pantallas estrechas.
-- **Body:** descripciones de carta compactas; el detalle usa `body-detail` para mayor interlínea.
-- **Label:** categorías y controles breves. Los metadatos de plato usan 11 px en móvil. Los campos de formulario usan texto de 14 px en escritorio y 16 px en móvil.
-- **Prices:** Bricolage Grotesque semibold; cantidades y resúmenes emplean cifras tabulares para evitar saltos de anchura.
-
-**The Dos Voces Rule.** Reservar Bricolage Grotesque para identidad, titulares, nombres e importes destacados; usar DM Sans para lectura operativa y formularios.
+La portada usa peso 500 y la escala fluida del frontmatter; en teléfono baja a 47px y a 41px en los más estrechos. La carta usa un titular de 52px, reducido a 38px en teléfono. Los nombres destacados son de 34px; los estándar, 27px. Las descripciones usan 13px e interlineado amplio; algunas filas compactas, 12px. Metadatos móviles: al menos 11px. Importes y cantidades usan cifras tabulares.
 
 ## Layout
 
-La página combina un lienzo máximo de 1440 px con áreas de contenido de hasta 1344 px. Los márgenes laterales principales son de 48 px en escritorio, 28 px en tamaños intermedios y 20 px en el contenido móvil. El cuerpo admite un ancho mínimo de 320 px.
+Portada y navegación tienen un límite de 1360px; carta e historia, 1280px. El plato aislado se centra sobre el campo azul, con información y controles distribuidos a su alrededor.
 
-El catálogo presenta tres columnas en escritorio y dos hasta 900 px, incluidas las pantallas móviles. Las fotografías se adaptan de una proporción 1.48 a 1.12 en móvil. El grid utiliza espacios horizontales de 28 px en escritorio y 16 px en móvil; las tarjetas respiran mediante separación, sin fondo o sombra propios.
+La carta usa doce columnas en escritorio: destacados de siete y cinco columnas, platos estándar de cuatro y filas compactas de seis. En teléfono los destacados ocupan todo el ancho y el resto tiene foto lateral y texto. La barra de categorías permite desplazamiento horizontal. Las adaptaciones observadas se sitúan en 1430, 1150, 900, 700 y 370px.
 
-La navegación es sticky, con separación del borde superior. La barra de categorías también permanece accesible y permite desplazamiento horizontal. Hasta 700 px, los enlaces de navegación se trasladan a un menú desplegable, el buscador ocupa todo el ancho y el pedido tiene acceso fijo inferior cuando hay productos.
-
-El detalle de plato usa imagen y descripción en dos columnas, que se apilan en móvil. El panel del pedido tiene 480 px de ancho en escritorio y ocupa todo el ancho en móvil; cabecera y resumen permanecen separados del área interior desplazable. Se respetan `100dvh` y los safe areas inferiores.
-
-La hoja no define una escala matemática global de espaciado: los tokens documentados recogen valores compartidos observados. No debe interpretarse esta extracción como una regla nueva de múltiplos uniformes.
+El pedido utiliza un panel con margen en escritorio y ocupa 100dvh en teléfono. Su pie considera el área segura y el contenido contiene el scroll.
 
 ## Elevation & Depth
 
-El sistema combina separación tonal y vidrio elevado. La clase compartida de vidrio aplica desenfoque de 22 px, saturación de 135 %, un reflejo interior claro y una sombra cálida difusa. Los platos permanecen planos; los elementos flotantes y diálogos expresan su posición mediante profundidad.
+El vidrio general usa desenfoque de 26px, saturación moderada, reflejo interior superior y contorno fino. Las sombras se tiñen de azul y caen hacia abajo. Pedido y detalle usan desenfoque de 36px y 30px respectivamente. Las fotos de catálogo permanecen planas: no se añade elevación a cada artículo.
 
-### Shadow Vocabulary
-
-- **Vidrio compartido:** reflejo interior más sombra ambiental, extraídos en el sidecar como `glass-highlight` y `glass-ambient`.
-- **Acción principal:** sombra corta teñida de rojo para el botón principal.
-- **Detalle de plato:** sombra amplia para separar la fotografía y su información del fondo oscurecido.
-- **Panel de pedido:** sombra lateral coherente con su entrada desde el lado derecho.
-
-La entrada del diálogo dura 350 ms y la del panel 400 ms, con la curva compartida `cubic-bezier(0.16, 1, 0.3, 1)`. El backdrop oscurece y desenfoca el resto de la página. Las imágenes responden con ampliación suave; la fotografía del detalle puede inclinarse y ampliarse sin presentarse como un modelo tridimensional.
-
-**The Cristal Funcional Rule.** Aplicar vidrio a controles superpuestos; mantener el catálogo abierto y legible. Con reducción de transparencia o sin soporte de desenfoque, conservar las superficies crema sólidas implementadas.
-
-Con movimiento reducido, las transiciones y animaciones quedan prácticamente inmediatas y se elimina la inclinación fotográfica. Los detalles completos de sombras, tiempos y breakpoints residen en `.impeccable/design.json`.
-
-Las rampas tonales del sidecar son metadatos sintetizados para el panel de documentación; no añaden colores a la aplicación ni sustituyen los tokens extraídos del frontmatter.
+Los diálogos nativos conservan foco, contenido y fondo durante su salida. Web Animations API anima transformación y opacidad: entrada de 240ms, salida de 180ms; movimiento reducido ofrece un fundido de 120ms. El selector de modalidad mueve una sola pieza de vidrio durante 240ms. Las curvas y sombras exactas se registran en el sidecar.
 
 ## Shapes
 
-Las superficies usan rectángulos suaves con radios ligados al tamaño y la función: controles compartidos de 12 px, campos y categorías de 10 px, fotografías de carta de 16 px, navegación de 20 px, diálogo de 22 px y fotografía principal de 24 px. La navegación móvil reduce su radio a 17 px y las fotos de carta a 12 px.
-
-Los controles exclusivamente icónicos son circulares; los botones de texto conservan esquinas suaves. Los bordes finos se reservan para campos, cantidades y separadores que ayudan a comparar o completar el pedido. El panel de escritorio redondea solamente las esquinas del lado interior; el panel móvil llega a los bordes.
+Botones con esquinas contenidas, fotografías con suavidad media y contenedores grandes de mayor radio. Los círculos corresponden a controles icónicos y estados numerados. El logo conserva proporción: no se reconstruye con texto o estrellas de CSS.
 
 ## Components
 
-### Buttons
-
-Acciones compactas, claras y táctiles. El botón principal usa rojo con texto blanco, semibold y un mínimo de 50 px en su variante compartida. El hover oscurece y eleva 2 px; al pulsar vuelve a su posición. El secundario usa crema y un hover tonal. Los botones de agregar son más pequeños, con fondo crema al reposo y rojo al hover o al añadir.
-
-En móvil, la acción de agregar conserva un área de al menos 44 px de alto y una etiqueta de 11 px; la descripción del plato usa 12 px para mantener su legibilidad.
-
-El foco común es un contorno rojo de 2 px, con offset de 5 px. Los botones deshabilitados reducen su opacidad a 0.45 y muestran cursor de indisponibilidad. Los controles de cantidades son compactos, agrupados dentro de un contorno suave, con cifras tabulares.
-
-### Chips
-
-Las categorías funcionan como selección única dentro de una barra glass: texto sobre superficie clara al reposo, leve tinte rojo al hover y rojo sólido con blanco al seleccionar. Tienen scroll horizontal sin scrollbar visible. Los sabores y el picante aparecen como metadatos textuales discretos; no se añade un sistema nuevo de badges de colores.
-
-### Cards / Containers
-
-La unidad de plato no es una caja elevada: fotografía recortada, metadatos, nombre, descripción y franja inferior con precio y acción. Una línea separa el precio de la descripción. El diálogo sí usa fondo crema sólido, recorte de esquinas y sombra. La leyenda sobre la fotografía y la barra del visor emplean vidrio.
-
-### Inputs / Fields
-
-Campos claros de fondo blanco translúcido, borde cálido y esquinas suaves. El buscador tiene un contorno interior que cambia a rojo al recibir foco. Los campos del checkout mantienen etiquetas visibles; errores combinan borde rojo, fondo de error tenue y texto explicativo. Los campos de móvil usan 16 px para evitar el zoom de entrada del navegador.
-
-### Navigation
-
-Navegación flotante glass con logo y marca a la izquierda, enlaces compactos y acceso al pedido a la derecha. El enlace activo y el hover usan rojo. El contador de carrito es rojo con texto blanco; en móvil se conserva el icono y contador, y los enlaces se abren en una superficie crema desplegable.
-
-### Pedido y vista gastronómica
-
-El panel del pedido combina encabezado fijo, productos o formulario desplazables y resumen con acción al pie. La selección delivery/recojo utiliza dos opciones dentro de un contenedor tonal; la opción elegida se ilumina y usa texto rojo. El detalle de plato permite ampliar la fotografía y explorar ingredientes sin ocultar la acción de agregar. La barra del visor identifica la imagen como fotografía interactiva; solo un modelo real habilita su rótulo de modelo 3D.
+- **Navegación:** logo oficial completo, enlaces de contenido y acceso permanente al pedido sobre vidrio crema. Menú compacto en teléfono.
+- **Botones:** acción roja, categoría seleccionada azul y acción crema sobre la portada azul. Feedback breve al presionar; hover de movimiento solo para puntero preciso.
+- **Catálogo:** tres composiciones con el mismo contrato comercial: carga diferida, sabores, picante, nombre, descripción, precio y adición contextual.
+- **Campos:** relleno claro, borde discreto, foco azul real y errores próximos al campo. Entradas de 16px para punteros táctiles evitan zoom involuntario.
+- **Pedido:** panel glass nativo con cantidades, resumen, dos pasos reales y modalidad dinámica. El contenido se retira tras terminar el cierre.
+- **Visor:** Sketchfab, GLB/GLTF o secuencia del mismo plato. Los recursos pesados comienzan con activación explícita; las fotos comunes nunca muestran etiqueta 360°.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** conservar el rojo, crema y dorado de Estrella China en todas las superficies.
-- **Do** reservar el vidrio para navegación, filtros, leyendas y paneles superpuestos.
-- **Do** mantener fotografía amplia, nombres claros y precios alineados con cifras tabulares.
-- **Do** conservar foco visible y las alternativas de movimiento y transparencia reducidos.
-- **Do** mantener etiquetas visibles, errores por campo y texto de entrada móvil de 16 px.
+- **Do** mantener el logotipo oficial, incluidos sus arcos azules y estrellas doradas.
+- **Do** usar azul para estructura y selección, y rojo para acciones de pedido.
+- **Do** identificar Arroz al wok como modelo 3D de referencia ajeno al restaurante.
+- **Do** conservar foco visible, carga y alternativas de movimiento y transparencia.
 
 ### Don't:
 
-- **Don't** convertir cada plato en una tarjeta glass elevada o añadir contenedores repetidos.
-- **Don't** introducir acentos que compitan con la identidad roja y dorada.
-- **Don't** ocultar nombres, ingredientes o acciones debajo de decoración innecesaria.
-- **Don't** llamar 3D o 4D a una fotografía ampliada o inclinada.
-- **Don't** añadir animaciones constantes o dependencias de movimiento sin una función concreta.
+- **Don't** presentar una fotografía única como exploración 360°.
+- **Don't** convertir toda la carta en paneles glass o tarjetas idénticas.
+- **Don't** afirmar que abrir WhatsApp equivale a enviar o registrar un pedido.
+- **Don't** presentar la adaptación asistida por IA de portada como fotografía documental del restaurante.

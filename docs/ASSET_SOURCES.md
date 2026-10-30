@@ -1,10 +1,10 @@
 # Fotografías y activos visuales de Estrella China
 
-Las fotografías son imágenes de referencia de los platos y **no** fotografías del restaurante Estrella China. Los precios y preparaciones del catálogo son demostrativos. La identidad de marca se extrajo de la captura aportada por el usuario.
+Las fotografías son imágenes de referencia de los platos y **no** fotografías del restaurante Estrella China. Los precios y preparaciones del catálogo son demostrativos. La identidad inicial se extrajo de una captura. En la segunda edición se utiliza el logotipo oficial completo aportado por el usuario.
 
 ## Transformaciones
 
-Se aplicaron orientación EXIF, reducción de tamaño y compresión WebP a todas las fotografías. Los archivos con sufijo `-closeup` son recortes del archivo indicado; no se añadieron alimentos ni se generaron imágenes sintéticas. Las adaptaciones conservan la licencia de la fotografía de origen.
+Se aplicaron orientación EXIF, reducción de tamaño y compresión WebP a todas las fotografías. Los archivos con sufijo `-closeup` son recortes del archivo indicado; estas fotografías originales no se han generado ni reconstruido. La portada v2 utiliza además una adaptación fotográfica asistida por IA, identificada en ART_ASSETS_V2.md y en los créditos públicos. Las adaptaciones conservan la licencia de la fotografía de origen.
 
 ## Fuentes y atribución
 
@@ -44,3 +44,10 @@ Se eligieron fuentes que identifican explícitamente cada plato chifa. No se ha 
 
 Impeccable registró el origen de los 18 archivos WebP mediante archivos JSON anexos (formato de respaldo oficial para WebP). Cada anexo contiene URL original exacta, autor, licencia y transformaciones; el logotipo registra la captura proporcionada por el usuario sin atribuirle una licencia. Verificación: impeccable embed-prompt --scan public/images → 18 rasters, 0 missing. Los hashes SHA-256 de las 18 imágenes se conservaron idénticos antes y después del registro.
 
+
+
+## Segunda edición
+
+El logotipo oficial conserva las formas, colores y textos del archivo original. `logo-oficial-crop.webp` solo cambia encuadre y resolución. `kamlu-cutout-v2.webp` es una adaptación fotográfica con IA de la fuente Kam lu wantán (MiguelAlanCS, CC BY-SA 4.0); contiene variaciones generativas y nunca se usa como una captura 360°. Véase ART_ASSETS_V2.md para el prompt exacto.
+
+`arroz-wok-3d.jpg` es la vista previa exacta de Wok Tossed Fried Rice-poly, samuelomo, CC BY 4.0. El recurso 3D se reproduce mediante el visor oficial de Sketchfab bajo demanda, como modelo de referencia. Véase 360.md.

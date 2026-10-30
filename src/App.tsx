@@ -28,12 +28,16 @@ export default function App() {
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setAnnouncement(""), 2800);
   }
-  const featured = dishes.find((d) => d.id === "chaufa-especial") ?? dishes[0];
+  const featured = dishes.find((d) => d.id === "kam-lu-wantan") ?? dishes[0];
   return (
     <>
       <Navbar onCart={() => setCartOpen(true)} />
       <main>
-        <Hero featured={featured} onExplore={setSelectedDish} />
+        <Hero
+          featured={featured}
+          immersive={dishes.find((d) => d.id === "arroz-wok-360")}
+          onExplore={setSelectedDish}
+        />
         <Menu onExplore={setSelectedDish} onAdded={added} />
         <Footer />
       </main>

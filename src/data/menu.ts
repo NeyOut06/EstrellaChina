@@ -15,6 +15,26 @@ export const categories: Category[] = [
 
 export const dishes: Dish[] = [
   {
+    id: "arroz-wok-360",
+    name: "Arroz al wok",
+    price: 24,
+    description:
+      "Arroz frito con verduras y huevo. Modelo 3D de referencia; la presentación del restaurante puede variar.",
+    image: "/images/arroz-wok-3d.jpg",
+    category: "chaufas",
+    ingredients: ["Arroz", "Huevo", "Zanahoria", "Arvejas", "Cebolla china"],
+    flavors: ["Salado", "Suave"],
+    spice: 0,
+    featured: true,
+    sketchfabUid: "60be119b250446799174c410875f7e4f",
+    viewerAttribution: {
+      author: "samuelomo",
+      url: "https://sketchfab.com/3d-models/wok-tossed-fried-rice-poly-60be119b250446799174c410875f7e4f",
+      license: "CC BY 4.0",
+      reference: true,
+    },
+  },
+  {
     id: "chaufa-pollo",
     name: "Chaufa de pollo",
     description:

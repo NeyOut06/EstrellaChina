@@ -13,6 +13,7 @@ import {
   X,
 } from "@phosphor-icons/react";
 import { useCart } from "../hooks/useCart";
+import { useDialogMotion } from "../hooks/useDialogMotion";
 import { formatPrice } from "../lib/utils";
 import { buildWhatsAppUrl, validateCustomer } from "../lib/whatsapp";
 import type { CustomerDetails } from "../types/order";
@@ -57,19 +58,9 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
   const preparedUrl =
     prepared?.fingerprint === fingerprint ? prepared.url : null;
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
-    if (!open) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [open]);
+  const { requestClose, phase } = useDialogMotion(dialogRef, open, onClose, {
+    variant: "drawer",
+  });
 
   useEffect(() => {
     if (items.length === 0) {
@@ -159,6 +150,10 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
           inputMode={name === "phone" ? "tel" : "text"}
           value={customer[name]}
           onChange={(event) => updateField(name, event.target.value)}
+          onBlur={() => {
+            const message = validateCustomer(customer)[name];
+            setErrors((current) => ({ ...current, [name]: message }));
+          }}
           placeholder={options.placeholder}
           autoComplete={options.autoComplete}
           maxLength={options.maxLength ?? 160}
@@ -185,19 +180,21 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
       ref={dialogRef}
       className="order-panel"
       aria-labelledby={titleId}
+      data-dialog-motion="drawer"
+      data-phase={phase}
       onCancel={(event) => {
         event.preventDefault();
-        onClose();
+        requestClose();
       }}
       onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        if (event.target === event.currentTarget) requestClose();
       }}
     >
-      <div className="order-panel-inner">
+      <div className="order-panel-inner" data-step={step}>
         <header className="panel-header">
           <div>
             <h2 className="panel-title" id={titleId}>
-              {step === "cart" ? "Tu pedido " : "Un último paso"}
+              {step === "cart" ? "Tu pedido " : "Entrega y contacto"}
               {step === "cart" && count > 0 && (
                 <span className="panel-count">{count}</span>
               )}
@@ -207,11 +204,22 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
             className="icon-button"
             type="button"
             aria-label="Cerrar pedido"
-            onClick={onClose}
+            onClick={requestClose}
           >
             <X size={22} />
           </button>
         </header>
+
+        {items.length > 0 && (
+          <ol className="order-progress" aria-label="Pasos del pedido">
+            <li aria-current={step === "cart" ? "step" : undefined}>
+              <span aria-hidden="true">1</span> Tu selección
+            </li>
+            <li aria-current={step === "checkout" ? "step" : undefined}>
+              <span aria-hidden="true">2</span> Entrega y contacto
+            </li>
+          </ol>
+        )}
 
         {items.length === 0 ? (
           <div className="panel-body empty-cart">
@@ -221,7 +229,11 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
               Elige tus favoritos de la carta y arma un pedido para compartir. O
               solo para ti.
             </p>
-            <button className="button-primary" type="button" onClick={onClose}>
+            <button
+              className="button-primary"
+              type="button"
+              onClick={requestClose}
+            >
               Explorar la carta <ArrowRight size={18} />
             </button>
           </div>
@@ -287,7 +299,11 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
                   </li>
                 ))}
               </ul>
-              <button className="checkout-back" type="button" onClick={onClose}>
+              <button
+                className="checkout-back"
+                type="button"
+                onClick={requestClose}
+              >
                 <Plus size={16} /> Seguir explorando la carta
               </button>
             </div>
@@ -336,7 +352,9 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
                 className="order-modes"
                 role="group"
                 aria-label="Modalidad del pedido"
+                data-mode={customer.mode}
               >
+                <span className="mode-indicator" aria-hidden="true" />
                 <button
                   type="button"
                   className={`mode-option${customer.mode === "delivery" ? " is-selected" : ""}`}
@@ -355,6 +373,10 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
                 </button>
               </div>
 
+              <div className="checkout-section-heading">
+                <h3>Tu contacto</h3>
+                <p>Lo usaremos para coordinar este pedido.</p>
+              </div>
               <div className="form-grid">
                 {field("name", "Tu nombre", {
                   required: true,
@@ -372,6 +394,9 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
 
               {customer.mode === "delivery" ? (
                 <>
+                  <div className="checkout-section-heading">
+                    <h3>¿A dónde lo llevamos?</h3>
+                  </div>
                   {field("address", "Dirección de entrega", {
                     required: true,
                     placeholder: "Calle, número y departamento",

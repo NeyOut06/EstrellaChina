@@ -10,8 +10,8 @@ export function Footer() {
       >
         <div className="story-image">
           <img
-            src="/images/kam-lu-wantan.webp"
-            alt="Kam lu wantán con vegetales y salsa agridulce"
+            src="/images/pollo-chijaukay.webp"
+            alt="Pollo chi jau kay acompañado de arroz chaufa"
             loading="lazy"
             width="900"
             height="700"
@@ -19,9 +19,9 @@ export function Footer() {
         </div>
         <div className="story-copy">
           <h2 id="story-title">
-            De China al Perú.
+            Una mesa para todos.
             <br />
-            Del wok a <span>tu mesa.</span>
+            Un sabor <em>muy nuestro.</em>
           </h2>
           <p>
             Hay sabores que se vuelven parte de nuestra historia. El chaufa del
@@ -41,17 +41,17 @@ export function Footer() {
         <div className="footer-top">
           <div className="footer-brand">
             <img
-              src="/images/brand-logo.webp"
+              src="/images/logo-oficial-crop.webp"
               alt="Logo Chifa Estrella China"
-              width="88"
-              height="88"
+              width="160"
+              height="110"
               loading="lazy"
             />
             <div>
               <h2>
-                Siempre hay lugar
+                Nos vemos
                 <br />
-                para un buen chifa.
+                en la mesa.
               </h2>
               <p>Estrella China · Sabor que nos une.</p>
             </div>

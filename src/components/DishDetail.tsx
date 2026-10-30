@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { Dish } from "../types/dish";
 import { useCart } from "../hooks/useCart";
 import { formatPrice } from "../lib/utils";
+import { useDialogMotion } from "../hooks/useDialogMotion";
 import { DishViewer3D } from "./DishViewer3D";
 
 export function DishDetail({
@@ -18,29 +19,25 @@ export function DishDetail({
   const titleId = useId();
   const [quantity, setQuantity] = useState(1);
   const { addItem } = useCart();
+  const { requestClose, phase } = useDialogMotion(ref, Boolean(dish), onClose, {
+    variant: "modal",
+  });
   useEffect(() => {
-    const dialog = ref.current;
-    if (!dish || !dialog) return;
-    setQuantity(1);
-    dialog.showModal();
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      dialog.close();
-      document.body.style.overflow = previous;
-    };
-  }, [dish]);
+    if (dish) setQuantity(1);
+  }, [dish?.id]);
   return (
     <dialog
       ref={ref}
       className="dish-dialog"
+      data-dialog-motion="modal"
+      data-phase={phase}
       aria-labelledby={titleId}
       onCancel={(e) => {
         e.preventDefault();
-        onClose();
+        requestClose();
       }}
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) requestClose();
       }}
     >
       {dish && (
@@ -48,7 +45,7 @@ export function DishDetail({
           <button
             className="icon-button detail-close glass"
             aria-label="Cerrar detalle del plato"
-            onClick={onClose}
+            onClick={requestClose}
           >
             <X size={22} />
           </button>
@@ -82,7 +79,7 @@ export function DishDetail({
               <div className="quantity-control">
                 <button
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  disabled={quantity === 1}
+                  disabled={quantity === 1 || phase === "closing"}
                   aria-label="Disminuir cantidad"
                 >
                   <Minus size={16} />
@@ -90,7 +87,7 @@ export function DishDetail({
                 <output aria-label="Cantidad">{quantity}</output>
                 <button
                   onClick={() => setQuantity(Math.min(99, quantity + 1))}
-                  disabled={quantity === 99}
+                  disabled={quantity === 99 || phase === "closing"}
                   aria-label="Aumentar cantidad"
                 >
                   <Plus size={16} />
@@ -98,10 +95,11 @@ export function DishDetail({
               </div>
               <button
                 className="button-primary"
+                disabled={phase === "closing"}
                 onClick={() => {
                   addItem(dish, quantity);
                   onAdded(dish.name);
-                  onClose();
+                  requestClose();
                 }}
               >
                 Agregar · {formatPrice(dish.price * quantity)}

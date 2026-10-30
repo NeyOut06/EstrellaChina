@@ -23,14 +23,20 @@ export function Menu({
   const deferredSearch = useDeferredValue(search);
   const filtered = useMemo(
     () =>
-      dishes.filter(
-        (d) =>
-          (category === "todos" || d.category === category) &&
-          (!mildOnly || d.spice === 0) &&
-          normalize(
-            `${d.name} ${d.description} ${d.ingredients.join(" ")}`,
-          ).includes(normalize(deferredSearch.trim())),
-      ),
+      [...dishes]
+        .sort((a, b) => {
+          const priority = (id: string) =>
+            id === "kam-lu-wantan" ? 0 : id === "arroz-wok-360" ? 1 : 2;
+          return priority(a.id) - priority(b.id);
+        })
+        .filter(
+          (d) =>
+            (category === "todos" || d.category === category) &&
+            (!mildOnly || d.spice === 0) &&
+            normalize(
+              `${d.name} ${d.description} ${d.ingredients.join(" ")}`,
+            ).includes(normalize(deferredSearch.trim())),
+        ),
     [category, deferredSearch, mildOnly],
   );
   function reset() {
@@ -43,16 +49,17 @@ export function Menu({
       <div className="menu-heading">
         <div>
           <h2 id="menu-title">
-            ¿Qué se te <span>antoja?</span>
+            La carta, <em>a tu gusto.</em>
           </h2>
-          <p>Explora, elige y déjale el resto al wok.</p>
+          <p>Del primer wantán al último grano de chaufa.</p>
         </div>
         <label className="search-field glass">
           <MagnifyingGlass size={21} />
           <span className="sr-only">Buscar platos o ingredientes</span>
           <input
             type="search"
-            placeholder="Busca tu próximo favorito"
+            enterKeyHint="search"
+            placeholder="Buscar plato o ingrediente"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -102,10 +109,19 @@ export function Menu({
         <div
           className={`dish-grid${search !== deferredSearch ? " filtering" : ""}`}
         >
-          {filtered.map((dish) => (
+          {filtered.map((dish, index) => (
             <DishCard
               key={dish.id}
               dish={dish}
+              variant={
+                filtered.length > 3
+                  ? index < 2
+                    ? "featured"
+                    : index < 5
+                      ? "standard"
+                      : "compact"
+                  : "standard"
+              }
               onExplore={onExplore}
               onAdded={onAdded}
             />

@@ -5,3 +5,7 @@ dist/
 .impeccable/review/
 *.log
 .env.local
+
+.impeccable/review-v2/
+test-results/
+playwright-report/

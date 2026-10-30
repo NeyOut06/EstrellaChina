@@ -1,72 +1,83 @@
 # Estrella China · Carta digital
 
-Frontend de carta y pedidos para un chifa peruano, con React, TypeScript y Vite. La interfaz usa la identidad rojo, crema y dorado de Estrella China, con superficies glass, fotografías gastronómicas, filtros de carta y carrito persistente.
+Frontend con React, TypeScript y Vite. La segunda iteración utiliza el logotipo oficial y su paleta rojo, azul, dorado y crema. Combina portada gastronómica, catálogo editorial con tres composiciones, materiales glass estratégicos y pedidos por WhatsApp.
 
 ## Ejecutar
 
-Requiere Node.js 24 y npm.
+Requiere Node.js 24 y npm. Desde la carpeta del proyecto:
 
 ```sh
 npm install
 npm run dev
 ```
 
-Abre la dirección local que muestra Vite en la terminal.
+Vite usa normalmente http://127.0.0.1:5173. Si ese puerto está ocupado puede elegir 5174 u otro disponible: abre siempre la dirección que imprime la terminal.
 
 ```sh
-npm test          # Pruebas de lógica comercial
-npm run build     # Verificación de TypeScript y compilación de producción
-npm run preview   # Revisión local de la compilación
+npm test          # 12 pruebas: comercio y geometría del visor
+npm run build    # TypeScript y compilación de producción
+npm run preview  # Servir la compilación local
 ```
 
-La salida de producción está en `dist/`. No requiere backend, base de datos ni variables de entorno. Consulta [las instrucciones de despliegue](docs/DEPLOYMENT.md) para Vercel.
+La salida está en `dist/`. No requiere backend, base de datos ni variables de entorno. Para Vercel, selecciona Vite, comando `npm run build` y directorio `dist`; consulta [DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Funcionalidades
 
-- Carta de demostración con categorías, búsqueda, fotos, ingredientes, sabores y nivel de picante.
-- Vista ampliada con perspectiva y soporte preparado para incorporar modelos 3D reales.
-- Carrito con cantidades, eliminación de productos, subtotal y total de productos.
-- Checkout que cambia los campos obligatorios entre delivery y recojo en local.
-- Generación de un mensaje para WhatsApp con el pedido y los datos del cliente.
+- 13 platos de demostración con búsqueda, categorías, ingredientes, sabores y picante.
+- Catálogo con destacados amplios, productos estándar y filas compactas.
+- Carrito persistente con cantidades, eliminación, subtotal y total de productos.
+- Delivery con dirección y distrito; recojo sin campos de dirección.
+- Validación por campo y al confirmar; resumen completo preparado para WhatsApp.
+- Apertura y cierre de diálogos con foco nativo y alternativa de movimiento reducido.
+- Modelo 3D real de referencia para Arroz al wok; las demás vistas son fotografías ampliables.
 
-El enlace abre WhatsApp con un borrador. El cliente debe pulsar enviar en WhatsApp; este frontend no confirma, registra ni envía pedidos automáticamente. Tampoco procesa pagos.
+El cliente envía el borrador manualmente en WhatsApp. El frontend no confirma, registra ni envía pedidos automáticamente y no procesa pagos. El costo del reparto y el importe final se confirman con el restaurante.
 
-## Actualizar la carta y el contacto
+## Editar catálogo y contacto
 
-Edita `src/data/menu.ts` para cambiar categorías, nombres, descripciones, precios, imágenes, ingredientes, sabores, nivel de picante y el campo opcional `modelUrl`.
+El catálogo está centralizado en `src/data/menu.ts`: nombres, categorías, precios, imágenes, ingredientes, sabores, picante y fuentes del visor. Los precios y recetas son demostrativos; sustitúyelos por la carta aprobada antes de un uso comercial. Los ingredientes de ejemplo no sustituyen una ficha de alérgenos confirmada.
 
-La carta y los precios iniciales son referenciales. Sustitúyelos por los datos aprobados del restaurante antes de usarlos comercialmente. Los ingredientes de demostración no sustituyen una ficha de alérgenos confirmada.
+El número provisional se edita en `WHATSAPP_NUMBER`, dentro de `src/lib/whatsapp.ts`. Formato internacional: `51927038094`.
 
-El número provisional está centralizado en `WHATSAPP_NUMBER`, dentro de `src/lib/whatsapp.ts`. Usa el formato internacional sin espacios ni símbolos: `51927038094`.
+El sistema visual v2 está en `src/redesign.css`, importado después de `src/styles.css`. Los tokens se documentan en `DESIGN.md` y `.impeccable/design.json`. El logotipo completo se preserva sin reconstruirlo con texto.
 
-No se calcula una tarifa de delivery: el pedido informa que el costo del reparto y el importe final deben confirmarse con el restaurante. El total mostrado corresponde a los productos seleccionados.
+## Fotografías y exploración 360°
 
-## Fotografías y modelos 3D
+Los recursos de marca y fotografía están en `public/images/`. Consulta [ASSET_SOURCES.md](docs/ASSET_SOURCES.md) y los [créditos públicos](public/images/credits.html) para conservar autores y licencias. Las fotos son referencias de platos, no fotografías propias de Estrella China. La imagen aislada de Kam lu wantán de la portada es una adaptación asistida por IA; no se utiliza como ángulo del visor 360°.
 
-Las imágenes gastronómicas se sirven desde `public/images/`. Consulta las fuentes, autores y condiciones de reutilización en [ASSET_SOURCES.md](docs/ASSET_SOURCES.md); conserva las atribuciones que exija cada licencia. El material inicial ilustra platos de demostración y no acredita que sean fotografías de Estrella China.
+**Arroz al wok** usa el modelo real [Wok Tossed Fried Rice-poly, de samuelomo](https://sketchfab.com/3d-models/wok-tossed-fried-rice-poly-60be119b250446799174c410875f7e4f), bajo CC BY 4.0. Se presenta como referencia del plato de demostración y se carga mediante el visor oficial Sketchfab al pulsar abrir. Requiere Internet y WebGL; no hay un GLB descargado ni un escaneo del restaurante.
 
-No se incluyen modelos 3D. La fotografía ampliada y su perspectiva se presentan como fotografía, no como una visualización 3D o 4D.
+El visor admite tres fuentes alternativas:
 
-Para incorporar un modelo real, coloca un archivo GLB/GLTF autorizado en `public/models/` y asigna su ruta a `modelUrl` en el plato correspondiente. El visor carga [`model-viewer`](https://modelviewer.dev/) bajo demanda, al abrir un plato que tenga modelo; no carga modelos de toda la carta al iniciar. Confirma la licencia del modelo y comprueba su tamaño y rendimiento en móvil. Un GLB autocontenido simplifica la distribución frente a un GLTF con texturas externas.
+- `sketchfabUid`: modelo público alojado, con `viewerAttribution`.
+- `modelUrl`: GLB/GLTF autorizado, mediante model-viewer cargado bajo demanda.
+- `frames360`: fotografías ordenadas de diferentes ángulos del mismo plato, cubriendo una vuelta real.
+
+No se incluyen secuencias fotográficas 360° del restaurante ni se generan ángulos falsos con una sola foto. Sin fuente tridimensional o secuencia, la vista se identifica como fotografía. Consulta [360.md](docs/360.md) para atribución, controles, límites y contrato.
 
 ## Estructura
 
 ```text
 src/
-  components/       Interfaz, carta, detalle, carrito y checkout
-  data/menu.ts      Catálogo editable
-  hooks/useCart.tsx Estado global del carrito
-  lib/              Persistencia, importes y mensaje de WhatsApp
-  types/            Contratos de platos y pedidos
-public/images/      Fotografías y recursos de marca
-tests/              Pruebas de lógica comercial
-docs/               Fuentes de imágenes y documentación operativa
+  components/          Interfaz, catálogo, visor, detalle, pedido y checkout
+  data/menu.ts         13 platos y categorías editables
+  hooks/useCart.tsx    Estado global y persistencia
+  hooks/useDialogMotion.ts  Ciclo de diálogos con entrada y salida
+  lib/                 Importes, persistencia, WhatsApp y geometría del visor
+  types/               Contratos de catálogo y pedido
+  redesign.css         Tokens y composición normativa v2
+public/images/         Fotografías, identidad y créditos
+tests/                 Comercio y geometría del visor
+docs/                  Fuentes, despliegue y verificación
 ```
 
 ## Persistencia y privacidad
 
-Solo se guarda el carrito en `localStorage`, bajo la clave `estrella-china-cart-v1`: identificadores de platos y cantidades. Al recuperar la selección se usan los precios actuales del catálogo, se descartan productos desconocidos y se limita cada cantidad a 99. El carrito sigue funcionando durante la sesión si el navegador bloquea el almacenamiento.
+Solo se guarda el carrito en `localStorage`, con la clave `estrella-china-cart-v1`: identificadores y cantidades. Al restaurarlo se utilizan los precios actuales, se descartan productos desconocidos y se limita cada cantidad a 99. Si se bloquea el almacenamiento, el carrito funciona durante la sesión.
 
-Los campos del cliente permanecen en memoria mientras la aplicación está abierta; no se guardan en `localStorage` ni se envían a un backend de esta aplicación. Al confirmar se incorporan al enlace de WhatsApp, servicio que recibe el borrador. El carrito no se vacía al abrir WhatsApp, porque abrir el enlace no demuestra que el pedido haya sido enviado.
+Los datos del cliente permanecen en memoria; no se guardan en `localStorage` ni se envían a un backend de esta aplicación. Al confirmar forman parte del enlace que abre WhatsApp. El carrito no se vacía al abrirlo, porque eso no demuestra que el mensaje se haya enviado.
 
-Más detalles en [COMMERCE.md](docs/COMMERCE.md).
+Activar el visor 3D conecta con el proveedor externo Sketchfab; no se carga desde la portada. Más detalles en [COMMERCE.md](docs/COMMERCE.md), [ORDER_REDESIGN.md](docs/ORDER_REDESIGN.md) y [QA.md](docs/QA.md).
+
+
+Pruebas completas de interfaz: `npm run test:e2e`. En Windows utilizan Microsoft Edge instalado; en otros sistemas ejecutar antes `npx playwright install chromium`. El visor externo requiere conexión a Internet.

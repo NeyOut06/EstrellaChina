@@ -175,9 +175,11 @@ textarea::placeholder {
   color: white;
   box-shadow: 0 8px 18px -12px #8c181f;
 }
-.button-primary:hover {
-  background: var(--red-dark);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .button-primary:hover {
+    background: var(--red-dark);
+    transform: translateY(-2px);
+  }
 }
 .button-primary:active,
 .button-secondary:active {
@@ -187,8 +189,10 @@ textarea::placeholder {
   background: #f0e8de;
   color: var(--ink);
 }
-.button-secondary:hover {
-  background: #e8ddd0;
+@media (hover: hover) and (pointer: fine) {
+  .button-secondary:hover {
+    background: #e8ddd0;
+  }
 }
 .icon-button {
   width: 40px;
@@ -199,8 +203,10 @@ textarea::placeholder {
   border-radius: 50%;
   flex-shrink: 0;
 }
-.icon-button:hover {
-  background: rgba(183, 35, 39, 0.08);
+@media (hover: hover) and (pointer: fine) {
+  .icon-button:hover {
+    background: rgba(183, 35, 39, 0.08);
+  }
 }
 
 /* Floating glass belongs to controls above the food and page, rather than every content block. */
@@ -261,7 +267,11 @@ textarea::placeholder {
   padding: 10px 0;
   transition: color 0.2s;
 }
-.nav-links a:hover,
+@media (hover: hover) and (pointer: fine) {
+  .nav-links a:hover {
+    color: var(--red);
+  }
+}
 .nav-active {
   color: var(--red);
 }
@@ -282,8 +292,10 @@ textarea::placeholder {
   white-space: nowrap;
   transition: background 0.2s;
 }
-.cart-trigger:hover {
-  background: #ead8cb;
+@media (hover: hover) and (pointer: fine) {
+  .cart-trigger:hover {
+    background: #ead8cb;
+  }
 }
 .cart-trigger b {
   display: grid;
@@ -400,8 +412,10 @@ textarea::placeholder {
   object-position: center 65%;
   transition: transform 1s var(--ease);
 }
-.hero-art:hover .hero-image {
-  transform: scale(1.035);
+@media (hover: hover) and (pointer: fine) {
+  .hero-art:hover .hero-image {
+    transform: scale(1.035);
+  }
 }
 .hero-image-shade {
   position: absolute;
@@ -466,8 +480,10 @@ textarea::placeholder {
   place-content: center;
   transition: transform 0.3s var(--ease);
 }
-.hero-caption button:hover {
-  transform: rotate(45deg);
+@media (hover: hover) and (pointer: fine) {
+  .hero-caption button:hover {
+    transform: rotate(45deg);
+  }
 }
 .hero-caption strong {
   font-family: var(--display);
@@ -598,8 +614,10 @@ textarea::placeholder {
   min-height: 42px;
   flex: 1;
 }
-.category:hover {
-  background: rgba(183, 35, 39, 0.06);
+@media (hover: hover) and (pointer: fine) {
+  .category:hover {
+    background: rgba(183, 35, 39, 0.06);
+  }
 }
 .category.active {
   background: var(--red);
@@ -681,7 +699,11 @@ textarea::placeholder {
     transform 0.7s var(--ease),
     filter 0.3s;
 }
-.dish-photo-button:hover > img,
+@media (hover: hover) and (pointer: fine) {
+  .dish-photo-button:hover > img {
+    transform: scale(1.055);
+  }
+}
 .dish-photo-button:focus-visible > img {
   transform: scale(1.055);
 }
@@ -709,7 +731,13 @@ textarea::placeholder {
   white-space: nowrap;
   display: none;
 }
-.dish-photo-button:hover .photo-explore,
+@media (hover: hover) and (pointer: fine) {
+  .dish-photo-button:hover .photo-explore {
+    background: var(--red);
+    color: white;
+    transform: translate(2px, -2px);
+  }
+}
 .dish-photo-button:focus-visible .photo-explore {
   background: var(--red);
   color: white;
@@ -740,8 +768,10 @@ textarea::placeholder {
   line-height: 1.15;
   transition: color 0.2s;
 }
-.dish-name:hover h3 {
-  color: var(--red);
+@media (hover: hover) and (pointer: fine) {
+  .dish-name:hover h3 {
+    color: var(--red);
+  }
 }
 .dish-description {
   font-size: 12px;
@@ -780,7 +810,12 @@ textarea::placeholder {
     background 0.2s,
     color 0.2s;
 }
-.add-button:hover,
+@media (hover: hover) and (pointer: fine) {
+  .add-button:hover {
+    background: var(--red);
+    color: white;
+  }
+}
 .add-button.added {
   background: var(--red);
   color: white;
@@ -904,8 +939,10 @@ textarea::placeholder {
 .footer-contact > a > svg:last-child {
   margin-left: auto;
 }
-.footer-contact > a:hover {
-  color: var(--red);
+@media (hover: hover) and (pointer: fine) {
+  .footer-contact > a:hover {
+    color: var(--red);
+  }
 }
 .footer-bottom {
   display: flex;
@@ -1107,8 +1144,10 @@ dialog::backdrop {
   display: grid;
   place-content: center;
 }
-.quantity-control button:hover {
-  color: var(--red);
+@media (hover: hover) and (pointer: fine) {
+  .quantity-control button:hover {
+    color: var(--red);
+  }
 }
 .quantity-control output,
 .quantity-value {
@@ -1241,9 +1280,11 @@ dialog::backdrop {
   padding: 7px;
   border-radius: 8px;
 }
-.remove-item:hover {
-  color: var(--red);
-  background: #f2e4dc;
+@media (hover: hover) and (pointer: fine) {
+  .remove-item:hover {
+    color: var(--red);
+    background: #f2e4dc;
+  }
 }
 .order-summary {
   padding-top: 24px;
@@ -1331,8 +1372,10 @@ dialog::backdrop {
   padding: 0 0 20px;
   min-height: 36px;
 }
-.checkout-back:hover {
-  color: var(--red);
+@media (hover: hover) and (pointer: fine) {
+  .checkout-back:hover {
+    color: var(--red);
+  }
 }
 .checkout-intro {
   font-size: 13px;

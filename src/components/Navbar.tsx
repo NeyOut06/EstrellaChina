@@ -1,10 +1,18 @@
 import { ArrowUpRight, List, ShoppingBag, X } from "@phosphor-icons/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useCart } from "../hooks/useCart";
 
 export function Navbar({ onCart }: { onCart: () => void }) {
   const { count } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", escape);
+    return () => document.removeEventListener("keydown", escape);
+  }, [menuOpen]);
   return (
     <header className="site-header">
       <a className="skip-link" href="#carta">
@@ -12,25 +20,31 @@ export function Navbar({ onCart }: { onCart: () => void }) {
       </a>
       <nav className="navbar glass" aria-label="Navegación principal">
         <a className="brand" href="#inicio" aria-label="Estrella China, inicio">
-          <img src="/images/brand-logo.webp" width="62" height="62" alt="" />
-          <span>
-            Estrella China<small>CHIFA · SABOR CANTONÉS</small>
-          </span>
+          <img
+            src="/images/logo-oficial-crop.webp"
+            width="138"
+            height="92"
+            alt="Chifa Estrella China"
+          />
         </a>
         <div className="nav-links">
           <a className="nav-active" href="#carta">
-            Nuestra carta
+            La carta
           </a>
-          <a href="#nosotros">Nuestra esencia</a>
+          <a href="#nosotros">Nuestra mesa</a>
           <a href="#visitanos">
             Visítanos <ArrowUpRight size={14} />
           </a>
         </div>
         <div className="nav-actions">
-          <button className="cart-trigger" onClick={onCart}>
+          <button
+            className="cart-trigger"
+            onClick={onCart}
+            aria-label={`Abrir mi pedido, ${count} productos`}
+          >
             <ShoppingBag size={20} />
             <span>Mi pedido</span>
-            <b aria-label={`${count} productos`}>{count}</b>
+            <b>{count}</b>
           </button>
           <button
             className="icon-button mobile-menu-trigger"
@@ -50,8 +64,8 @@ export function Navbar({ onCart }: { onCart: () => void }) {
           aria-label="Navegación móvil"
         >
           {[
-            ["#carta", "Nuestra carta"],
-            ["#nosotros", "Nuestra esencia"],
+            ["#carta", "La carta"],
+            ["#nosotros", "Nuestra mesa"],
             ["#visitanos", "Visítanos"],
           ].map(([href, label]) => (
             <a key={href} href={href} onClick={() => setMenuOpen(false)}>

@@ -26,6 +26,16 @@ export interface Dish {
   featured?: boolean;
   /** Supply a licensed GLB/GLTF asset to enable the real model viewer. */
   modelUrl?: string;
+  /** Public model ID; loaded only after explicitly opening the viewer. */
+  sketchfabUid?: string;
+  /** Ordered photographs of the SAME plate covering a complete turn. */
+  frames360?: string[];
+  viewerAttribution?: {
+    author: string;
+    url: string;
+    license: string;
+    reference?: boolean;
+  };
 }
 
 export const spiceLabels = [
