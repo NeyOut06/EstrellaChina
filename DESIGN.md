@@ -66,8 +66,8 @@ components:
   button-primary-hover:
     backgroundColor: "{colors.red-deep}"
   button-add:
-    backgroundColor: "#f1e1bc"
-    textColor: "#4d3419"
+    backgroundColor: "{colors.cream}"
+    textColor: "{colors.blue}"
     rounded: "9px"
     padding: "10px 15px"
     height: "44px"
@@ -88,7 +88,8 @@ components:
     padding: "8px 24px 8px 20px"
     height: "96px"
   dish-card:
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.blue-deep}"
+    textColor: "{colors.cream}"
     typography: "{typography.dish-title}"
     rounded: "{rounded.photo}"
   mode-selector:
@@ -108,21 +109,21 @@ components:
 
 **Creative North Star: "La mesa cantonesa, detrás del cristal"**
 
-La segunda iteración parte del logotipo oficial suministrado por el usuario: rojo, arcos azules, estrellas doradas y fondo crema. La última preferencia del usuario recupera el fondo azul profundo #111A40 de la portada con su luz radial azul suave. El fondo general, la carta y el pie conservan el color muestreado del logo original: RGB(255, 247, 236), #FFF7EC. La portada usa titular crema con cursiva dorada, información glass azulada y acción crema con texto azul. El rojo identifica titulares de la carta, acción del pedido y categoría activa; azul real y dorado acompañan los acentos. Los platos conservan su mayor escala.
+La segunda iteración parte del logotipo oficial suministrado por el usuario: rojo, arcos azules, estrellas doradas y fondo crema. El azul profundo #111A40 aparece en portada con luz radial azul suave y en cada tarjeta de los 13 platos del catálogo, detrás de su fotografía original y su información. Nombres y precios crema, descripciones claras y acentos dorados acompañan cada plato. El fondo general, el entorno de la carta y el pie conservan el color muestreado del logo original: RGB(255, 247, 236), #FFF7EC. La portada usa titular crema con cursiva dorada, información glass azulada y acción crema con texto azul. El rojo identifica titulares de la carta, acción del pedido y categoría activa; azul real y dorado acompañan los acentos. Los platos conservan su mayor escala.
 
 El vidrio pertenece a navegación, información superpuesta y pedido. Es una aproximación web inspirada en Apple, no un componente oficial de Liquid Glass. La fuente normativa es src/redesign.css, importada después de src/styles.css; las reglas anteriores solo siguen vigentes donde no se sobrescriben.
 
 **Key Characteristics:**
 
-- Logotipo oficial completo, portada azul profundo y fondo general, carta y pie crema #FFF7EC con acentos rojos, azules y dorados.
+- Logotipo oficial completo, portada azul profundo y fondo general, entorno de la carta y pie crema #FFF7EC con acentos rojos, azules y dorados.
 - Bodoni Moda dialoga con las letras serif del logo; DM Sans organiza las tareas.
-- Catálogo con destacados amplios, productos estándar y filas compactas.
+- Catálogo con destacados amplios, productos estándar y filas compactas; cada tarjeta de los 13 platos usa azul profundo #111A40 detrás de su fotografía original y su información, con texto claro y acentos dorados.
 - Vidrio reservado a controles y capas de información.
 - Modelos reales, secuencias 360° y fotografías mantienen etiquetas diferentes.
 
 ## Colors
 
-El sistema usa el crema exacto del logo, #FFF7EC, en el fondo general, la carta y el pie. La portada recupera el azul profundo #111A40 con luz radial azul suave, texto crema y cursiva dorada; su acción de acceso a la carta es crema con texto azul. El rojo identifica la acción del pedido, los titulares de la carta y la categoría activa. El azul real conserva el carácter de los arcos en foco y detalles de exploración; el dorado acompaña estrellas y acentos. La tinta azul mantiene contraste para la lectura operativa sobre crema, con texto secundario cálido #6B5D50 y líneas discretas.
+El sistema usa el crema exacto del logo, #FFF7EC, en el fondo general, el entorno de la carta y el pie. La portada recupera el azul profundo #111A40 con luz radial azul suave, texto crema y cursiva dorada; su acción de acceso a la carta es crema con texto azul. El rojo identifica la acción del pedido, los titulares de la carta y la categoría activa. El azul real conserva el carácter de los arcos en foco y detalles de exploración; el dorado acompaña estrellas y acentos. La tinta azul mantiene contraste para la lectura operativa sobre crema, con texto secundario cálido #6B5D50 y líneas discretas.
 
 El vidrio usa crema translúcida sobre contenido claro; navegación, categorías y búsqueda comparten rgba(255, 247, 236, 0.84). La información superpuesta en portada usa glass azulado con texto crema. Hay alternativas opacas para transparencia reducida y navegadores sin desenfoque.
 
@@ -155,8 +156,8 @@ Botones con esquinas contenidas, fotografías con suavidad media y contenedores 
 ## Components
 
 - **Navegación:** logo oficial completo, enlaces de contenido y acceso permanente al pedido sobre vidrio crema. Menú compacto en teléfono.
-- **Botones:** acción de portada crema con texto azul; acción del pedido y categoría seleccionada rojas sobre crema; adición contextual con fondo dorado tenue y hover rojo. Feedback breve al presionar; hover de movimiento solo para puntero preciso.
-- **Catálogo:** tres composiciones con el mismo contrato comercial: carga diferida, sabores, picante, nombre, descripción, precio y adición contextual.
+- **Botones:** acción de portada y adición contextual crema con texto azul; acción del pedido y categoría seleccionada rojas sobre crema. La adición usa hover dorado. Feedback breve al presionar; hover de movimiento solo para puntero preciso.
+- **Catálogo:** tres composiciones con tarjetas azul profundo detrás de cada fotografía original y su información. Nombres y precios crema, descripciones #D4D5DF, sabores y enlace 360° dorados, y foco dorado. Conserva carga diferida, picante, descripción, precio y adición contextual.
 - **Campos:** relleno claro, borde discreto, foco azul real y errores próximos al campo. Entradas de 16px para punteros táctiles evitan zoom involuntario.
 - **Pedido:** panel glass nativo con cantidades, resumen, dos pasos reales y modalidad dinámica. El contenido se retira tras terminar el cierre.
 - **Visor:** Sketchfab, GLB/GLTF o secuencia del mismo plato. Los recursos pesados comienzan con activación explícita; las fotos comunes nunca muestran etiqueta 360°.
@@ -166,7 +167,7 @@ Botones con esquinas contenidas, fotografías con suavidad media y contenedores 
 ### Do:
 
 - **Do** mantener el logotipo oficial, incluidos sus arcos azules y estrellas doradas.
-- **Do** mantener #FFF7EC en el fondo general, carta y pie, y azul profundo #111A40 en portada con texto crema y cursiva dorada; conservar rojo en titulares de la carta, acción del pedido y categoría activa.
+- **Do** mantener #FFF7EC en el fondo general, entorno de la carta y pie, y azul profundo #111A40 en portada con texto crema y cursiva dorada; conservar rojo en titulares de la carta, acción del pedido y categoría activa.
 - **Do** identificar Arroz al wok como modelo 3D de referencia ajeno al restaurante.
 - **Do** conservar foco visible, carga y alternativas de movimiento y transparencia.
 

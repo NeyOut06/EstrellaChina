@@ -356,6 +356,10 @@ textarea::placeholder {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  background: var(--blue-deep);
+  color: var(--cream);
+  border-radius: 16px;
+  overflow: hidden;
 }
 .dish-card--featured {
   grid-column: span 6;
@@ -368,10 +372,12 @@ textarea::placeholder {
 }
 .dish-photo-button {
   aspect-ratio: 1.38;
-  background: #e8e3db;
+  background: var(--blue-deep);
+  padding: 14px;
 }
 .dish-photo-button > img {
   opacity: 0;
+  border-radius: 10px;
   transition:
     transform 0.6s var(--ease),
     opacity 0.2s;
@@ -390,7 +396,7 @@ textarea::placeholder {
   right: 15px;
 }
 .dish-card-content {
-  padding: 18px 2px 0;
+  padding: 5px 20px 20px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -475,7 +481,7 @@ textarea::placeholder {
   border-radius: 12px;
 }
 .dish-card--compact .dish-card-content {
-  padding-top: 0;
+  padding: 0;
 }
 .dish-card--compact .dish-name h3 {
   font-size: 24px;
@@ -498,6 +504,9 @@ textarea::placeholder {
   height: 34px;
   right: 9px;
   bottom: 9px;
+}
+.dish-card--compact .dish-photo-button {
+  padding: 9px;
 }
 .demo-note {
   font-size: 11px;
@@ -1533,6 +1542,7 @@ dialog::backdrop {
     height: 170px;
     aspect-ratio: auto;
     border-radius: 12px;
+    padding: 7px;
   }
   .dish-card--standard .dish-card-content {
     padding-top: 0;
@@ -1582,6 +1592,7 @@ dialog::backdrop {
   }
   .dish-card--compact .dish-photo-button {
     height: 170px;
+    padding: 7px;
   }
   .dish-card--compact .dish-name h3,
   .dish-card--standard .dish-name h3 {
@@ -2141,5 +2152,64 @@ dialog::backdrop {
   .order-progress {
     padding-left: 22px;
     padding-right: 22px;
+  }
+}
+
+/* Each dish has its own blue presentation surface on the cream page. */
+.dish-card .dish-name h3,
+.dish-card .dish-price {
+  color: var(--cream);
+}
+.dish-card .dish-meta,
+.dish-card .dish-description {
+  color: #d4d5df;
+}
+.dish-card .dish-meta > span:first-child,
+.dish-card .dish-360-link {
+  color: #f1d58c;
+}
+.dish-card .dish-card-bottom {
+  border-color: rgba(255, 248, 235, 0.18);
+}
+.dish-card .add-button {
+  background: var(--cream);
+  color: var(--blue);
+}
+.dish-card :focus-visible {
+  outline-color: #f1d58c;
+}
+.dish-card--compact {
+  padding: 14px;
+  border-top: 0;
+  gap: 18px;
+}
+.dish-card--compact .dish-photo-button {
+  padding: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dish-card .dish-name:hover h3 {
+    color: #f1d58c;
+  }
+  .dish-card .add-button:hover {
+    background: #f1d58c;
+    color: var(--blue);
+  }
+}
+@media (max-width: 700px) {
+  .dish-card--standard,
+  .dish-card--compact {
+    padding: 12px;
+    gap: 14px;
+  }
+  .dish-card--standard .dish-card-content,
+  .dish-card--compact .dish-card-content {
+    padding: 0;
+  }
+  .dish-card--standard .dish-photo-button,
+  .dish-card--compact .dish-photo-button {
+    padding: 0;
+  }
+  .dish-card--featured .dish-card-content {
+    padding: 4px 16px 18px;
   }
 }
