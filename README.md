@@ -1,6 +1,6 @@
 # Estrella China · Carta digital
 
-Frontend con React, TypeScript y Vite. La segunda iteración utiliza el logotipo oficial y su paleta rojo, azul, dorado y crema. Combina portada gastronómica, catálogo editorial con tres composiciones, materiales glass estratégicos y pedidos por WhatsApp.
+Frontend con React, TypeScript y Vite. Utiliza el logotipo oficial y una identidad continua en crema, rojo y azul. Combina portada gastronómica, catálogo editorial con tres composiciones, materiales glass estratégicos y pedidos por WhatsApp.
 
 ## Ejecutar
 
@@ -14,7 +14,7 @@ npm run dev
 Vite usa normalmente http://127.0.0.1:5173. Si ese puerto está ocupado puede elegir 5174 u otro disponible: abre siempre la dirección que imprime la terminal.
 
 ```sh
-npm test          # 12 pruebas: comercio y geometría del visor
+npm test          # 13 pruebas: comercio y geometría del visor
 npm run build    # TypeScript y compilación de producción
 npm run preview  # Servir la compilación local
 ```
@@ -39,7 +39,7 @@ El catálogo está centralizado en `src/data/menu.ts`: nombres, categorías, pre
 
 El número provisional se edita en `WHATSAPP_NUMBER`, dentro de `src/lib/whatsapp.ts`. Formato internacional: `51927038094`.
 
-El sistema visual v2 está en `src/redesign.css`, importado después de `src/styles.css`. Los tokens se documentan en `DESIGN.md` y `.impeccable/design.json`. El logotipo completo se preserva sin reconstruirlo con texto.
+El sistema visual está consolidado en `src/styles.css`: base crema del logo, acciones rojas, texto azul y fotografía protagonista. Los tokens se documentan en `DESIGN.md` y `.impeccable/design.json`. El logotipo completo se preserva sin reconstruirlo con texto.
 
 ## Fotografías y exploración 360°
 
@@ -65,7 +65,7 @@ src/
   hooks/useDialogMotion.ts  Ciclo de diálogos con entrada y salida
   lib/                 Importes, persistencia, WhatsApp y geometría del visor
   types/               Contratos de catálogo y pedido
-  redesign.css         Tokens y composición normativa v2
+  styles.css           Sistema visual, composición y estilos de comercio
 public/images/         Fotografías, identidad y créditos
 tests/                 Comercio y geometría del visor
 docs/                  Fuentes, despliegue y verificación

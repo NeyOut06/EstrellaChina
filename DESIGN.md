@@ -1,104 +1,109 @@
 ---
 name: Estrella China
-description: Carta editorial con identidad cantonesa y vidrio funcional inspirado en Apple.
+description: Carta cálida y editorial, con fotografía protagonista y una identidad continua.
 colors:
   cream: "#fff7ec"
-  surface: "#fffaf3"
-  blue: "#17245b"
-  blue-deep: "#111a40"
-  royal: "#20118b"
+  surface: "#fffcf6"
+  ink: "#252b4b"
   red: "#a50915"
   red-deep: "#830911"
-  gold: "#e7ad06"
-  ink: "#22284a"
-  muted: "#6b5d50"
-  line: "#dcd8d2"
-  glass: "rgba(255, 250, 242, 0.7)"
+  gold: "#c7a45b"
+  muted: "#6b645c"
+  line: "#e4daca"
+  glass: "rgba(255, 250, 242, .88)"
 typography:
   display:
     fontFamily: "\"Bodoni Moda\", Georgia, serif"
-    fontSize: "clamp(56px, 5.5vw, 78px)"
+    fontSize: "clamp(58px, 5.8vw, 80px)"
     fontWeight: 500
-    lineHeight: 1.05
-    letterSpacing: "-0.035em"
+    lineHeight: 1.13
+    letterSpacing: "-0.045em"
   headline:
     fontFamily: "\"Bodoni Moda\", Georgia, serif"
-    fontSize: "52px"
+    fontSize: "47px"
     fontWeight: 500
-    lineHeight: 1.15
-    letterSpacing: "-1.5px"
+    lineHeight: 1.2
+    letterSpacing: "-0.04em"
   dish-title:
-    fontFamily: "\"Bodoni Moda\", Georgia, serif"
-    fontSize: "27px"
+    fontFamily: "\"DM Sans\", sans-serif"
+    fontSize: "22px"
     fontWeight: 500
-    lineHeight: 1.15
-    letterSpacing: "-0.5px"
+    lineHeight: 1.3
+    letterSpacing: "-0.025em"
   body:
     fontFamily: "\"DM Sans\", sans-serif"
     fontSize: "13px"
     fontWeight: 400
-    lineHeight: 1.75
+    lineHeight: 1.7
   label:
     fontFamily: "\"DM Sans\", sans-serif"
-    fontSize: "12px"
+    fontSize: "13px"
     fontWeight: 500
 rounded:
   button: "10px"
-  photo: "16px"
-  navigation: "22px"
-  hero: "26px"
+  control: "8px"
+  photo: "14px"
+  compact-photo: "12px"
   dialog: "24px"
-  toolbar: "13px"
+  mode-selector: "14px"
 spacing:
   compact: "8px"
   control: "14px"
-  card-gap: "28px"
-  hero-inset: "36px"
+  column-gap: "28px"
+  row-gap: "42px"
   desktop-gutter: "40px"
+  mobile-gutter: "20px"
 components:
   button-primary:
     backgroundColor: "{colors.red}"
     textColor: "#ffffff"
-    typography: "{typography.label}"
     rounded: "{rounded.button}"
-    padding: "13px 24px"
-    height: "52px"
+    padding: "13px 22px"
+    height: "50px"
   button-primary-hover:
     backgroundColor: "{colors.red-deep}"
+  button-secondary:
+    backgroundColor: "#f0e7da"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.button}"
+    padding: "13px 22px"
+    height: "50px"
   button-add:
-    backgroundColor: "{colors.cream}"
-    textColor: "{colors.blue}"
-    rounded: "9px"
-    padding: "10px 15px"
+    backgroundColor: "transparent"
+    textColor: "{colors.red}"
+    rounded: "{rounded.control}"
+    padding: "8px 14px"
     height: "44px"
   category-selected:
     backgroundColor: "{colors.red}"
-    textColor: "{colors.cream}"
-    rounded: "10px"
-    padding: "12px 18px"
+    textColor: "#ffffff"
+    rounded: "{rounded.control}"
+    padding: "10px 15px"
     height: "44px"
   search-field:
-    backgroundColor: "rgba(255, 247, 236, 0.84)"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    rounded: "13px"
-    height: "52px"
+    rounded: "{rounded.button}"
+    padding: "0 14px"
+    height: "48px"
+    width: "315px"
   navigation:
-    backgroundColor: "rgba(255, 247, 236, 0.84)"
-    rounded: "{rounded.navigation}"
-    padding: "8px 24px 8px 20px"
-    height: "96px"
+    backgroundColor: "rgba(255, 247, 236, .94)"
+    textColor: "{colors.ink}"
+    padding: "0 40px"
+    height: "100px"
   dish-card:
-    backgroundColor: "{colors.blue-deep}"
-    textColor: "{colors.cream}"
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
     typography: "{typography.dish-title}"
-    rounded: "{rounded.photo}"
+    padding: "0"
   mode-selector:
     backgroundColor: "rgba(165, 9, 21, 0.05)"
     textColor: "{colors.ink}"
-    rounded: "14px"
+    rounded: "{rounded.mode-selector}"
     padding: "5px"
   dish-dialog:
-    backgroundColor: "rgba(255, 249, 238, 0.94)"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.dialog}"
 ---
@@ -107,73 +112,83 @@ components:
 
 ## Overview
 
-**Creative North Star: "La mesa cantonesa, detrás del cristal"**
+**Creative North Star: "Una mesa, una misma voz"**
 
-La segunda iteración parte del logotipo oficial suministrado por el usuario: rojo, arcos azules, estrellas doradas y fondo crema. El azul profundo #111A40 aparece en portada con luz radial azul suave y en cada tarjeta de los 13 platos del catálogo, detrás de su fotografía original y su información. Nombres y precios crema, descripciones claras y acentos dorados acompañan cada plato. El fondo general, el entorno de la carta y el pie conservan el color muestreado del logo original: RGB(255, 247, 236), #FFF7EC. La portada usa titular crema con cursiva dorada, información glass azulada y acción crema con texto azul. El rojo identifica titulares de la carta, acción del pedido y categoría activa; azul real y dorado acompañan los acentos. Los platos conservan su mayor escala.
+El logotipo oficial une rojo, arcos azules, estrellas doradas y crema. La interfaz recoge esa identidad sobre un fondo cálido continuo: fotografía abundante, titulares serif contenidos y controles claros. La jerarquía procede del tamaño, el espacio y el orden de lectura.
 
-El vidrio pertenece a navegación, información superpuesta y pedido. Es una aproximación web inspirada en Apple, no un componente oficial de Liquid Glass. La fuente normativa es src/redesign.css, importada después de src/styles.css; las reglas anteriores solo siguen vigentes donde no se sobrescriben.
+La fuente visual es una única hoja, src/styles.css. Su bloque final fija la paleta y los componentes de página; la base anterior conserva los estilos de detalle y pedido que ese bloque no sustituye. El catálogo permanece abierto sobre el lienzo crema, sin cajas azules por plato ni una portada azul independiente. El vidrio se concentra en navegación y capas de diálogo.
 
 **Key Characteristics:**
 
-- Logotipo oficial completo, portada azul profundo y fondo general, entorno de la carta y pie crema #FFF7EC con acentos rojos, azules y dorados.
-- Bodoni Moda dialoga con las letras serif del logo; DM Sans organiza las tareas.
-- Catálogo con destacados amplios, productos estándar y filas compactas; cada tarjeta de los 13 platos usa azul profundo #111A40 detrás de su fotografía original y su información, con texto claro y acentos dorados.
-- Vidrio reservado a controles y capas de información.
-- Modelos reales, secuencias 360° y fotografías mantienen etiquetas diferentes.
+- Logotipo oficial completo y fondo crema compartido por portada y carta.
+- Rojo para acciones e importes; tinta azul para lectura; dorado limitado a un acento de borde.
+- Bodoni Moda en titulares y DM Sans en nombres del catálogo y tareas.
+- Tres composiciones fotográficas unidas por márgenes, bordes y tratamiento de texto.
+- Navegación translúcida; superficies cálidas sólidas en detalle y pedido.
 
 ## Colors
 
-El sistema usa el crema exacto del logo, #FFF7EC, en el fondo general, el entorno de la carta y el pie. La portada recupera el azul profundo #111A40 con luz radial azul suave, texto crema y cursiva dorada; su acción de acceso a la carta es crema con texto azul. El rojo identifica la acción del pedido, los titulares de la carta y la categoría activa. El azul real conserva el carácter de los arcos en foco y detalles de exploración; el dorado acompaña estrellas y acentos. La tinta azul mantiene contraste para la lectura operativa sobre crema, con texto secundario cálido #6B5D50 y líneas discretas.
+El crema aporta continuidad; el rojo guía la acción y la tinta azul sostiene la lectura.
 
-El vidrio usa crema translúcida sobre contenido claro; navegación, categorías y búsqueda comparten rgba(255, 247, 236, 0.84). La información superpuesta en portada usa glass azulado con texto crema. Hay alternativas opacas para transparencia reducida y navegadores sin desenfoque.
+- **Primary:** rojo para acción principal, categoría seleccionada, importes y enlaces de exploración; rojo profundo en hover de la acción principal.
+- **Secondary:** dorado discreto en el borde interactivo de la nota del plato de portada. Los arcos y estrellas mantienen sus colores dentro del logotipo original.
+- **Neutral:** crema de página, superficie clara en búsqueda y diálogos, tinta azul en títulos y controles, texto secundario cálido y líneas suaves. El pie utiliza una variación cálida opaca (#F5EBDD).
+
+Las variables blue y royal son alias de la tinta azul; no forman una paleta adicional. El vidrio cálido combina la superficie translúcida con un reflejo interior y una sombra discreta. Cabecera y navegación de categorías usan sus propias opacidades para mantener legible el contenido fijo.
 
 ## Typography
 
-**Display Font:** Bodoni Moda, con Georgia como respaldo. **Body Font:** DM Sans, con sans-serif como respaldo. Ambas se sirven localmente con Fontsource.
+**Display Font:** Bodoni Moda, con Georgia y serif como respaldo. **Body Font:** DM Sans, con sans-serif como respaldo. Se sirven localmente mediante Fontsource: Bodoni 500 normal y cursiva; DM Sans 400, 500 y 600.
 
-La serif es deliberada: recoge el carácter de ESTRELLA CHINA en el logotipo original. La cursiva enfatiza frases dentro de la misma familia. DM Sans organiza descripción, controles, formularios e importes.
+Los titulares recogen el carácter serif del logotipo. Los nombres del catálogo usan DM Sans junto a descripción, precio y acción. La cursiva y el rojo señalan una frase dentro del titular.
 
-La portada usa peso 500 y la escala fluida del frontmatter; a 900px usa 62px y en teléfono baja a 44px y a 39px en los más estrechos. La carta usa un titular de 52px, reducido a 38px en teléfono. Los nombres destacados son de 34px; los estándar, 27px. Las descripciones usan 13px e interlineado amplio; algunas filas compactas, 12px. Metadatos móviles: al menos 11px. Importes y cantidades usan cifras tabulares.
+La portada utiliza la escala fluida del frontmatter. Sus ajustes explícitos son 65px a 1100px, 50px a 800px y clamp(46px, 12.6vw, 68px) a 600px. La carta reduce su titular de 47px a 38px y después a 36px. Los nombres varían entre 22px, 20px y 18px; las filas compactas llegan a 16px en anchos menores. El detalle conserva un título Bodoni de 39px en escritorio. Importes y cantidades usan cifras tabulares.
 
 ## Layout
 
-Portada y navegación tienen un límite de 1360px; carta e historia, 1280px. El plato aislado se centra a mayor escala sobre la portada azul, con información y controles distribuidos a su alrededor. En escritorio su caja mide 720 × 555px; las imágenes destacadas alcanzan 405px de alto y las compactas, 200px, con adaptación a cada ancho.
+Cabecera, portada y carta comparten un máximo de 1280px y márgenes interiores de 40px. Los márgenes pasan por 28px y 24px hasta llegar a 20px en teléfono. La historia usa un máximo de 1200px.
 
-La carta usa doce columnas en escritorio: destacados de siete y cinco columnas, platos estándar de cuatro y filas compactas de seis. En teléfono los destacados ocupan todo el ancho y el resto tiene foto lateral y texto. La barra de categorías permite desplazamiento horizontal. Las adaptaciones observadas se sitúan en 1430, 1150, 900, 700 y 370px.
+La portada tiene dos columnas: texto y acción a la izquierda; plato aislado y ficha breve a la derecha. A 600px se apila, con imagen después de los controles. La imagen conserva object-fit: contain; la fotografía de respaldo admite recorte.
 
-El pedido utiliza un panel con margen en escritorio y ocupa 100dvh en teléfono. Su pie considera el área segura y el contenido contiene el scroll.
+La carta tiene doce columnas y separaciones de 42px por 28px. Los dos primeros resultados ocupan seis columnas cada uno; los tres siguientes, cuatro; el resto utiliza filas de seis columnas con foto lateral. Con tres resultados o menos, todos usan composición estándar. Las fotos destacadas tienen 310px de alto; las estándar, 226px; las compactas, 150px. A 800px los productos grandes pasan a dos columnas; a 600px forman una columna, con las filas compactas todavía laterales.
+
+Cabecera y categorías permanecen fijas durante el desplazamiento. Las categorías permiten scroll horizontal. El pedido es lateral en escritorio y ocupa 100dvh a 700px; su pie contempla el área segura. Las adaptaciones de página están en 1100, 800 y 600px; detalle y pedido conservan ajustes en 900, 700 y 370px. La portada se amplía a partir de 1440px.
 
 ## Elevation & Depth
 
-El vidrio general usa desenfoque de 26px, saturación moderada, reflejo interior superior y contorno fino. La sombra ambiental de controles es cálida: 0 16px 46px -28px rgba(101, 63, 25, 0.24). El plato de portada y las fotografías reciben sombras cálidas contenidas, sin elevar todo el artículo. Pedido y detalle conservan mayor profundidad y usan desenfoque de 36px y 30px respectivamente.
+El catálogo permanece plano. La profundidad se limita al plato aislado, navegación y diálogos. La nota de portada, búsqueda y control sobre foto usan superficies cálidas planas. Cabecera y categorías conservan desenfoque para separar el contenido fijo del desplazamiento.
 
-Los diálogos nativos conservan foco, contenido y fondo durante su salida. Web Animations API anima transformación y opacidad: entrada de 240ms, salida de 180ms; movimiento reducido ofrece un fundido de 120ms. El selector de modalidad mueve una sola pieza de vidrio durante 240ms. Las curvas y sombras exactas se registran en el sidecar.
+La sombra ambiental es `0 12px 30px -22px rgba(70, 43, 23, .24)`. El detalle conserva `0 32px 100px -42px #080f32`; el fondo de los diálogos oscurece y desenfoca la página con 9px de blur. Detalle y pedido tienen relleno crema opaco: el desenfoque no implica transparencia en esos paneles.
+
+Los diálogos nativos mantienen foco, contenido y bloqueo del scroll hasta terminar el cierre. Web Animations API utiliza 240ms de entrada y 180ms de salida; movimiento reducido usa un fundido de 120ms. La pieza elegida de modalidad se desplaza durante 240ms. Las curvas se registran en el sidecar.
 
 ## Shapes
 
-Botones con esquinas contenidas, fotografías con suavidad media y contenedores grandes de mayor radio. Los círculos corresponden a controles icónicos y estados numerados. El logo conserva proporción: no se reconstruye con texto o estrellas de CSS.
+Botones principales y búsqueda comparten radios de 10px; categorías y adición usan 8px. Las fotografías tienen 14px, reducidos a 12px en filas compactas. Los diálogos usan 24px y el selector de modalidad 14px. Los controles icónicos son circulares. El logotipo conserva proporción intacta.
 
 ## Components
 
-- **Navegación:** logo oficial completo, enlaces de contenido y acceso permanente al pedido sobre vidrio crema. Menú compacto en teléfono.
-- **Botones:** acción de portada y adición contextual crema con texto azul; acción del pedido y categoría seleccionada rojas sobre crema. La adición usa hover dorado. Feedback breve al presionar; hover de movimiento solo para puntero preciso.
-- **Catálogo:** tres composiciones con tarjetas azul profundo detrás de cada fotografía original y su información. Nombres y precios crema, descripciones #D4D5DF, sabores y enlace 360° dorados, y foco dorado. Conserva carga diferida, picante, descripción, precio y adición contextual.
-- **Campos:** relleno claro, borde discreto, foco azul real y errores próximos al campo. Entradas de 16px para punteros táctiles evitan zoom involuntario.
-- **Pedido:** panel glass nativo con cantidades, resumen, dos pasos reales y modalidad dinámica. El contenido se retira tras terminar el cierre.
-- **Visor:** Sketchfab, GLB/GLTF o secuencia del mismo plato. Los recursos pesados comienzan con activación explícita; las fotos comunes nunca muestran etiqueta 360°.
+- **Navegación:** cabecera continua y translúcida, logo completo, enlaces sencillos y pedido con borde. En teléfono, menú desplegable y acceso al carrito.
+- **Botones:** principal roja con texto blanco; secundaria cálida; adición con borde rojo suave y fondo transparente. Hover de adición y estado agregado usan rojo sólido. Foco visible de 2px en tinta azul; búsqueda con foco rojo.
+- **Catálogo:** artículos abiertos, foto recortada con radio, metadatos discretos, nombre DM Sans, descripción cálida e importe rojo. La imagen se amplía a 1.035 solo con puntero preciso. El enlace 360° aparece únicamente si los datos incluyen un modelo o una secuencia real.
+- **Campos:** búsqueda sólida y borde cálido. Checkout conserva etiquetas y errores próximos. Entradas táctiles de 16px evitan zoom involuntario.
+- **Pedido:** panel nativo crema con cantidades, resumen, dos pasos y modalidad dinámica. Una sola pieza clara se mueve dentro del selector.
+- **Visor:** fotografía, Sketchfab, GLB/GLTF o secuencia del mismo plato con etiquetas distintas. Los recursos pesados requieren activación explícita; una foto común no se presenta como 360°.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** mantener el logotipo oficial, incluidos sus arcos azules y estrellas doradas.
-- **Do** mantener #FFF7EC en el fondo general, entorno de la carta y pie, y azul profundo #111A40 en portada con texto crema y cursiva dorada; conservar rojo en titulares de la carta, acción del pedido y categoría activa.
+- **Do** conservar el logotipo oficial completo y el fondo crema como base de la página.
+- **Do** mantener fotografías protagonistas, texto en tinta azul y acciones rojas en todas las secciones.
+- **Do** usar DM Sans en nombres del catálogo y Bodoni Moda en titulares.
 - **Do** identificar Arroz al wok como modelo 3D de referencia ajeno al restaurante.
-- **Do** conservar foco visible, carga y alternativas de movimiento y transparencia.
+- **Do** conservar foco visible, alternativas de movimiento reducido y superficies legibles sin transparencia.
 
 ### Don't:
 
+- **Don't** recuperar grandes bloques azules ni cajas azules por plato.
+- **Don't** convertir los artículos del catálogo en paneles glass.
 - **Don't** presentar una fotografía única como exploración 360°.
-- **Don't** convertir toda la carta en paneles glass o tarjetas idénticas.
 - **Don't** afirmar que abrir WhatsApp equivale a enviar o registrar un pedido.
 - **Don't** presentar la adaptación asistida por IA de portada como fotografía documental del restaurante.

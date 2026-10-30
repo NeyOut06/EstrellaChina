@@ -1,8 +1,8 @@
-# Verificación de la segunda edición
+# Verificación del rediseño en armonía
 
 ## Resultado
 
-Revisión visual independiente: **SHIP**, sin correcciones requeridas. Se revisaron portada, carta completa, vista móvil, delivery, recojo y modelo antes/después de girar.
+Revisión visual independiente: **SHIP**, sin bloqueos materiales. Portada, catálogo abierto, historia y pedido comparten crema, tinta azul, acciones rojas y fotografía protagonista. La revisión del DOM confirma que no hay solapamiento entre columnas ni desborde horizontal en escritorio. Se revisaron también la vista móvil, delivery, recojo y el modelo antes/después de girar.
 
 ## Comprobaciones
 

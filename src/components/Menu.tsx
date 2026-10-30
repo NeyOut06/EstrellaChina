@@ -26,7 +26,13 @@ export function Menu({
       [...dishes]
         .sort((a, b) => {
           const priority = (id: string) =>
-            id === "kam-lu-wantan" ? 0 : id === "arroz-wok-360" ? 1 : 2;
+            id === "kam-lu-wantan"
+              ? 0
+              : id === "chaufa-especial"
+                ? 1
+                : id === "arroz-wok-360"
+                  ? 3
+                  : 2;
           return priority(a.id) - priority(b.id);
         })
         .filter(

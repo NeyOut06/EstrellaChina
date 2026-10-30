@@ -13,41 +13,16 @@ export function Hero({
 }) {
   return (
     <section className="hero" id="inicio" aria-labelledby="hero-title">
-      <div className="hero-title">
+      <div className="hero-copy">
         <h1 id="hero-title">
-          Dos culturas.
+          El sabor
           <br />
-          <em>Un mismo antojo.</em>
+          <em>que nos reúne.</em>
         </h1>
-        <p>Tradición cantonesa. Corazón peruano.</p>
-      </div>
-      <div className="hero-stage">
-        <img
-          className="hero-dish"
-          src="/images/kamlu-cutout-v2.webp"
-          alt="Kam lu wantán: wantanes crocantes, verduras y salsa agridulce"
-          width="1024"
-          height="1024"
-          fetchPriority="high"
-          onError={(e) => {
-            e.currentTarget.src = "/images/kam-lu-wantan.webp";
-            e.currentTarget.classList.add("hero-dish-fallback");
-          }}
-        />
-        <button
-          className="hero-dish-note glass"
-          onClick={() => onExplore(featured)}
-        >
-          <span>
-            <strong>{featured.name}</strong>
-            <small>Agridulce. Crocante. Para compartir.</small>
-          </span>
-          <ArrowUpRight size={20} />
-          <b>
-            {formatPrice(featured.price)}
-            <small>precio de demostración</small>
-          </b>
-        </button>
+        <p>
+          Cocina cantonesa, corazón peruano. Explora la carta, elige tus favoritos
+          y arma tu pedido.
+        </p>
         <div className="hero-action">
           <a href="#carta" className="button-primary">
             Explorar la carta <ArrowDown size={18} />
@@ -58,13 +33,38 @@ export function Hero({
             </button>
           )}
         </div>
+        <div className="hero-location">
+          <MapPin size={17} />
+          <span>Chorrillos, Lima <b>·</b> Delivery y recojo</span>
+        </div>
       </div>
-      <div className="hero-baseline">
-        <span>Chifa Estrella China</span>
-        <span>
-          <MapPin size={15} /> Chorrillos, Lima
-        </span>
-        <span>Delivery y recojo en local</span>
+      <div className="hero-stage">
+        <img
+          className="hero-dish"
+          src="/images/kamlu-cutout-v2.webp"
+          alt="Kam lu wantán: wantanes crocantes, verduras y salsa agridulce"
+          width="960"
+          height="1200"
+          fetchPriority="high"
+          onError={(e) => {
+            e.currentTarget.src = "/images/kam-lu-wantan.webp";
+            e.currentTarget.classList.add("hero-dish-fallback");
+          }}
+        />
+        <button
+          className="hero-dish-note glass"
+          onClick={() => onExplore(featured)}
+        >
+          <span className="hero-note-copy">
+            <strong>{featured.name}</strong>
+            <small>Un antojo para compartir.</small>
+          </span>
+          <b>
+            {formatPrice(featured.price)}
+            <small>precio de demostración</small>
+          </b>
+          <ArrowUpRight size={20} />
+        </button>
       </div>
     </section>
   );

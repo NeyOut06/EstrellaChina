@@ -12,7 +12,7 @@ test("catalog, persistent cart, delivery and pickup generate the correct WhatsAp
   page.on("pageerror", (error) => consoleErrors.push(error.message));
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Dos culturas.",
+    "El sabor",
   );
   await page.screenshot({
     path: path.join(evidence, `hero-${info.project.name}.png`),

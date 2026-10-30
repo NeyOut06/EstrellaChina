@@ -13,31 +13,27 @@ export function Footer() {
             src="/images/pollo-chijaukay.webp"
             alt="Pollo chi jau kay acompañado de arroz chaufa"
             loading="lazy"
-            width="900"
-            height="700"
+            width="1280"
+            height="576"
           />
         </div>
         <div className="story-copy">
-          <h2 id="story-title">
-            Una mesa para todos.
-            <br />
-            Un sabor <em>muy nuestro.</em>
-          </h2>
-          <p>
-            Hay sabores que se vuelven parte de nuestra historia. El chaufa del
-            domingo, el wantán que se comparte, ese salteado que siempre
-            provoca.
-          </p>
+          <h2 id="story-title">Nuestra mesa.</h2>
           <p>
             En Estrella China, la tradición cantonesa y el gusto peruano se
-            encuentran en cada plato.
+            encuentran en cada plato. Chaufas, wantanes y salteados para elegir
+            a tu gusto y compartir.
           </p>
           <a href="#carta" className="text-link">
-            Encuentra tu favorito <ArrowUpRight size={19} />
+            Volver a la carta <ArrowUpRight size={19} />
           </a>
         </div>
       </section>
-      <footer className="footer" id="visitanos">
+      <footer
+        className="footer"
+        id="visitanos"
+        aria-label="Información del restaurante"
+      >
         <div className="footer-top">
           <div className="footer-brand">
             <img
@@ -48,16 +44,12 @@ export function Footer() {
               loading="lazy"
             />
             <div>
-              <h2>
-                Nos vemos
-                <br />
-                en la mesa.
-              </h2>
-              <p>Estrella China · Sabor que nos une.</p>
+              <p className="footer-locationname">Chifa Estrella China</p>
+              <p>Cocina cantonesa en Chorrillos.</p>
             </div>
           </div>
           <div className="footer-contact">
-            <h3>Te esperamos</h3>
+            <h3>Visítanos en Chorrillos</h3>
             <a
               href="https://www.google.com/maps/search/?api=1&query=Defensores+del+Morro+375+Chorrillos+Lima"
               target="_blank"
@@ -87,7 +79,7 @@ export function Footer() {
           <a href="/images/credits.html" target="_blank" rel="noreferrer">
             Fotografías y créditos <ArrowUpRight size={13} />
           </a>
-          <span>Hecho para compartir.</span>
+          <span>Delivery y recojo en local.</span>
         </div>
       </footer>
     </>
