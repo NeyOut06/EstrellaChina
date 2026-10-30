@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.sites-runtime/
+.openai/credentials*
+.impeccable/review/
+*.log
+.env.local

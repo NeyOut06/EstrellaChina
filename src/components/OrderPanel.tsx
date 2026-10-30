@@ -1,0 +1,487 @@
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle,
+  Minus,
+  Plus,
+  ShoppingBag,
+  Storefront,
+  Trash,
+  Truck,
+  WhatsappLogo,
+  X,
+} from "@phosphor-icons/react";
+import { useCart } from "../hooks/useCart";
+import { formatPrice } from "../lib/utils";
+import { buildWhatsAppUrl, validateCustomer } from "../lib/whatsapp";
+import type { CustomerDetails } from "../types/order";
+
+type OrderPanelProps = {
+  open: boolean;
+  onClose: () => void;
+};
+
+type TextField =
+  "name" | "phone" | "address" | "reference" | "district" | "notes";
+
+const initialCustomer: CustomerDetails = {
+  mode: "delivery",
+  name: "",
+  phone: "",
+  address: "",
+  reference: "",
+  district: "",
+  branch: "Defensores del Morro 375, Chorrillos",
+  notes: "",
+};
+
+export function OrderPanel({ open, onClose }: OrderPanelProps) {
+  const { items, updateQuantity, removeItem, subtotal, count } = useCart();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const titleId = useId();
+  const fieldId = useId();
+  const [step, setStep] = useState<"cart" | "checkout">("cart");
+  const [customer, setCustomer] = useState<CustomerDetails>(initialCustomer);
+  const [errors, setErrors] = useState<ReturnType<typeof validateCustomer>>({});
+  const [prepared, setPrepared] = useState<{
+    url: string;
+    fingerprint: string;
+  } | null>(null);
+
+  const fingerprint = JSON.stringify({
+    items: items.map(({ dish, quantity }) => [dish.id, dish.price, quantity]),
+    customer,
+  });
+  const preparedUrl =
+    prepared?.fingerprint === fingerprint ? prepared.url : null;
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+    if (!open) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (items.length === 0) {
+      setStep("cart");
+      setPrepared(null);
+    }
+  }, [items.length]);
+
+  function updateField(field: TextField, value: string) {
+    setCustomer((current) => ({ ...current, [field]: value }));
+    setErrors((current) => ({ ...current, [field]: undefined }));
+    setPrepared(null);
+  }
+
+  function chooseMode(mode: CustomerDetails["mode"]) {
+    setCustomer((current) => ({ ...current, mode }));
+    setErrors({});
+    setPrepared(null);
+  }
+
+  function openCheckout() {
+    setStep("checkout");
+    requestAnimationFrame(() =>
+      formRef.current?.querySelector<HTMLInputElement>("input")?.focus(),
+    );
+  }
+
+  function submitOrder(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (items.length === 0) return;
+
+    const cleanCustomer: CustomerDetails = {
+      ...customer,
+      name: customer.name.trim(),
+      phone: customer.phone.trim(),
+      address: customer.address.trim(),
+      reference: customer.reference.trim(),
+      district: customer.district.trim(),
+      notes: customer.notes?.trim(),
+    };
+    const nextErrors = validateCustomer(cleanCustomer);
+    setErrors(nextErrors);
+    const invalidField = Object.entries(nextErrors).find(([, message]) =>
+      Boolean(message),
+    )?.[0];
+    if (invalidField) {
+      requestAnimationFrame(() => {
+        const input = formRef.current?.elements.namedItem(invalidField);
+        if (input instanceof HTMLElement) input.focus();
+      });
+      return;
+    }
+
+    const url = buildWhatsAppUrl(items, cleanCustomer);
+    window.open(url, "_blank", "noopener,noreferrer");
+    setPrepared({ url, fingerprint });
+  }
+
+  function field(
+    name: Exclude<TextField, "notes">,
+    label: string,
+    options: {
+      required?: boolean;
+      placeholder?: string;
+      autoComplete?: string;
+      maxLength?: number;
+      hint?: string;
+    } = {},
+  ) {
+    const error = errors[name as keyof typeof errors];
+    const inputId = `${fieldId}-${name}`;
+    const descriptionIds =
+      [options.hint ? `${inputId}-hint` : "", error ? `${inputId}-error` : ""]
+        .filter(Boolean)
+        .join(" ") || undefined;
+
+    return (
+      <div className="form-field">
+        <label htmlFor={inputId}>
+          {label}
+          {options.required && <span aria-hidden="true"> *</span>}
+        </label>
+        <input
+          id={inputId}
+          name={name}
+          type={name === "phone" ? "tel" : "text"}
+          inputMode={name === "phone" ? "tel" : "text"}
+          value={customer[name]}
+          onChange={(event) => updateField(name, event.target.value)}
+          placeholder={options.placeholder}
+          autoComplete={options.autoComplete}
+          maxLength={options.maxLength ?? 160}
+          required={options.required}
+          aria-invalid={Boolean(error) || undefined}
+          aria-describedby={descriptionIds}
+        />
+        {options.hint && (
+          <p className="field-hint" id={`${inputId}-hint`}>
+            {options.hint}
+          </p>
+        )}
+        {error && (
+          <p className="field-error" id={`${inputId}-error`}>
+            {error}
+          </p>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="order-panel"
+      aria-labelledby={titleId}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div className="order-panel-inner">
+        <header className="panel-header">
+          <div>
+            <h2 className="panel-title" id={titleId}>
+              {step === "cart" ? "Tu pedido " : "Un último paso"}
+              {step === "cart" && count > 0 && (
+                <span className="panel-count">{count}</span>
+              )}
+            </h2>
+          </div>
+          <button
+            className="icon-button"
+            type="button"
+            aria-label="Cerrar pedido"
+            onClick={onClose}
+          >
+            <X size={22} />
+          </button>
+        </header>
+
+        {items.length === 0 ? (
+          <div className="panel-body empty-cart">
+            <ShoppingBag size={58} weight="light" aria-hidden="true" />
+            <h3>El antojo empieza aquí.</h3>
+            <p>
+              Elige tus favoritos de la carta y arma un pedido para compartir. O
+              solo para ti.
+            </p>
+            <button className="button-primary" type="button" onClick={onClose}>
+              Explorar la carta <ArrowRight size={18} />
+            </button>
+          </div>
+        ) : step === "cart" ? (
+          <>
+            <div className="panel-body">
+              <ul className="cart-items" aria-label="Platos de tu pedido">
+                {items.map(({ dish, quantity }) => (
+                  <li className="cart-item" key={dish.id}>
+                    <img
+                      className="cart-item-image"
+                      src={dish.image}
+                      alt={dish.name}
+                      width="88"
+                      height="88"
+                    />
+                    <div className="cart-item-info">
+                      <div className="cart-item-heading">
+                        <h3>{dish.name}</h3>
+                        <button
+                          className="remove-item icon-button"
+                          type="button"
+                          aria-label={`Eliminar ${dish.name} del pedido`}
+                          onClick={() => removeItem(dish.id)}
+                        >
+                          <Trash size={17} />
+                        </button>
+                      </div>
+                      <p className="cart-item-price">
+                        {formatPrice(dish.price)} por unidad
+                      </p>
+                      <div className="cart-item-controls">
+                        <div
+                          className="quantity-control"
+                          aria-label={`Cantidad de ${dish.name}`}
+                        >
+                          <button
+                            type="button"
+                            aria-label={`Disminuir cantidad de ${dish.name}`}
+                            onClick={() =>
+                              updateQuantity(dish.id, quantity - 1)
+                            }
+                          >
+                            <Minus size={14} />
+                          </button>
+                          <span className="quantity-value" aria-live="polite">
+                            {quantity}
+                          </span>
+                          <button
+                            type="button"
+                            aria-label={`Aumentar cantidad de ${dish.name}`}
+                            disabled={quantity >= 99}
+                            onClick={() =>
+                              updateQuantity(dish.id, quantity + 1)
+                            }
+                          >
+                            <Plus size={14} />
+                          </button>
+                        </div>
+                        <strong>{formatPrice(dish.price * quantity)}</strong>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <button className="checkout-back" type="button" onClick={onClose}>
+                <Plus size={16} /> Seguir explorando la carta
+              </button>
+            </div>
+            <footer className="panel-footer">
+              <div className="order-summary">
+                <div className="summary-row">
+                  <span>Subtotal</span>
+                  <span>{formatPrice(subtotal)}</span>
+                </div>
+                <div className="summary-row grand-total">
+                  <span>Total de productos</span>
+                  <strong>{formatPrice(subtotal)}</strong>
+                </div>
+              </div>
+              <p className="panel-footnote">
+                Delivery se coordina por WhatsApp. Precios de demostración.
+              </p>
+              <button
+                className="button-primary"
+                type="button"
+                onClick={openCheckout}
+              >
+                Continuar con mi pedido <ArrowRight size={19} />
+              </button>
+            </footer>
+          </>
+        ) : (
+          <form
+            className="checkout-form"
+            ref={formRef}
+            onSubmit={submitOrder}
+            noValidate
+          >
+            <div className="panel-body">
+              <button
+                className="checkout-back"
+                type="button"
+                onClick={() => setStep("cart")}
+              >
+                <ArrowLeft size={17} /> Volver a mi pedido
+              </button>
+              <p className="checkout-intro">
+                Cuéntanos cómo quieres disfrutarlo.
+              </p>
+              <div
+                className="order-modes"
+                role="group"
+                aria-label="Modalidad del pedido"
+              >
+                <button
+                  type="button"
+                  className={`mode-option${customer.mode === "delivery" ? " is-selected" : ""}`}
+                  aria-pressed={customer.mode === "delivery"}
+                  onClick={() => chooseMode("delivery")}
+                >
+                  <Truck size={23} /> <span>Delivery</span>
+                </button>
+                <button
+                  type="button"
+                  className={`mode-option${customer.mode === "pickup" ? " is-selected" : ""}`}
+                  aria-pressed={customer.mode === "pickup"}
+                  onClick={() => chooseMode("pickup")}
+                >
+                  <Storefront size={23} /> <span>Recojo en local</span>
+                </button>
+              </div>
+
+              <div className="form-grid">
+                {field("name", "Tu nombre", {
+                  required: true,
+                  placeholder: "¿A nombre de quién?",
+                  autoComplete: "name",
+                  maxLength: 100,
+                })}
+                {field("phone", "Celular", {
+                  required: true,
+                  placeholder: "987 654 321",
+                  autoComplete: "tel",
+                  maxLength: 20,
+                })}
+              </div>
+
+              {customer.mode === "delivery" ? (
+                <>
+                  {field("address", "Dirección de entrega", {
+                    required: true,
+                    placeholder: "Calle, número y departamento",
+                    autoComplete: "street-address",
+                  })}
+                  {field("district", "Distrito", {
+                    required: true,
+                    placeholder: "Tu distrito",
+                    autoComplete: "address-level2",
+                    maxLength: 80,
+                  })}
+                  {field("reference", "Referencia de ubicación", {
+                    placeholder: "Ej. Frente al parque (opcional)",
+                    maxLength: 200,
+                  })}
+                  <p className="checkout-note">
+                    Confirmaremos la cobertura, el costo de delivery y el tiempo
+                    de entrega por WhatsApp.
+                  </p>
+                </>
+              ) : (
+                <div className="pickup-address">
+                  <Storefront size={24} aria-hidden="true" />
+                  <div>
+                    <strong>Te esperamos en Chorrillos</strong>
+                    <p>Defensores del Morro 375, Chorrillos.</p>
+                  </div>
+                </div>
+              )}
+
+              <div className="form-field">
+                <label htmlFor={`${fieldId}-notes`}>
+                  ¿Algo que debamos saber?{" "}
+                  <span className="field-optional">Opcional</span>
+                </label>
+                <textarea
+                  id={`${fieldId}-notes`}
+                  name="notes"
+                  value={customer.notes ?? ""}
+                  onChange={(event) => updateField("notes", event.target.value)}
+                  placeholder="Indicaciones para tu pedido"
+                  maxLength={500}
+                  rows={3}
+                />
+              </div>
+
+              <details className="checkout-order-details">
+                <summary>
+                  Ver mis {count} {count === 1 ? "producto" : "productos"}
+                </summary>
+                <ul>
+                  {items.map(({ dish, quantity }) => (
+                    <li className="checkout-order-line" key={dish.id}>
+                      <span>
+                        {quantity} × {dish.name}
+                      </span>
+                      <span>{formatPrice(dish.price * quantity)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+
+              {preparedUrl && (
+                <div className="prepared-message" role="status">
+                  <CheckCircle size={23} aria-hidden="true" />
+                  <div>
+                    <strong>Tu mensaje está listo.</strong>
+                    <p>
+                      Revisa y envía el mensaje en WhatsApp. El restaurante
+                      confirmará tu pedido allí.
+                    </p>
+                    <a
+                      href={preparedUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Abrir WhatsApp <ArrowRight size={15} />
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <footer className="panel-footer">
+              <div className="summary-row grand-total">
+                <span>Total de productos</span>
+                <strong>{formatPrice(subtotal)}</strong>
+              </div>
+              <p className="panel-footnote">
+                {customer.mode === "delivery"
+                  ? "Costo de delivery por confirmar. "
+                  : ""}
+                Precios de demostración.
+              </p>
+              <button
+                className="button-primary"
+                type="submit"
+                disabled={items.length === 0}
+              >
+                <WhatsappLogo size={21} /> Confirmar pedido en WhatsApp
+              </button>
+              <p className="checkout-submit-note">
+                Se abrirá WhatsApp con tu resumen. Tú decides cuándo enviarlo.
+              </p>
+            </footer>
+          </form>
+        )}
+      </div>
+    </dialog>
+  );
+}
+
+export default OrderPanel;
