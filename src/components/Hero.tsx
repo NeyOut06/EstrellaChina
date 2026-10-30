@@ -35,7 +35,7 @@ export function Hero({
           }}
         />
         <button
-          className="hero-dish-note glass glass-dark"
+          className="hero-dish-note glass"
           onClick={() => onExplore(featured)}
         >
           <span>

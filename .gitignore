@@ -9,3 +9,5 @@ dist/
 .impeccable/review-v2/
 test-results/
 playwright-report/
+
+.impeccable/review-cream/

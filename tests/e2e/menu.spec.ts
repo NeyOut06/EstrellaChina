@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 
-const evidence = path.resolve(".impeccable/review-v2");
+const evidence = path.resolve(process.env.QA_ARTIFACT_DIR || ".impeccable/review-v2");
 
 test("catalog, persistent cart, delivery and pickup generate the correct WhatsApp order", async ({
   page,

@@ -1,7 +1,7 @@
 /* Brand system v2: sourced from the official logo. Apple-inspired web materials. */
 :root {
-  --cream: #fff7eb;
-  --paper: #fff7eb;
+  --cream: #fff7ec;
+  --paper: #fff7ec;
   --surface: #fffaf3;
   --blue: #17245b;
   --blue-deep: #111a40;
@@ -10,10 +10,10 @@
   --red-dark: #830911;
   --gold: #e7ad06;
   --ink: #22284a;
-  --muted: #62667b;
+  --muted: #6b5d50;
   --line: #dcd8d2;
   --glass: rgba(255, 250, 242, 0.7);
-  --shadow: 0 16px 46px -28px rgba(20, 27, 69, 0.32);
+  --shadow: 0 16px 46px -28px rgba(101, 63, 25, 0.24);
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --display: "Bodoni Moda", Georgia, serif;
@@ -105,6 +105,7 @@ textarea::placeholder {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  mix-blend-mode: normal;
 }
 .nav-links {
   gap: 40px;
@@ -1922,6 +1923,201 @@ dialog::backdrop {
 .viewer-controls {
   flex-wrap: wrap;
   max-width: 100%;
+}
+
+/* The logo's sampled cream is the continuous canvas; food carries the depth. */
+.hero,
+.footer {
+  background: var(--cream);
+  color: var(--ink);
+}
+.hero:before {
+  content: none;
+}
+.hero {
+  padding-top: 30px;
+}
+.hero h1 {
+  font-size: clamp(56px, 5.5vw, 78px);
+  color: var(--red);
+}
+.hero h1 em,
+.menu-heading h2 em {
+  color: var(--royal);
+}
+.hero-title p,
+.hero-dish-note small,
+.hero-dish-note > b > small,
+.hero-baseline,
+.footer-brand p,
+.footer-bottom {
+  color: var(--muted);
+}
+.hero-stage {
+  height: 425px;
+}
+.hero-dish {
+  width: 720px;
+  height: 555px;
+  top: -62px;
+  filter: drop-shadow(0 24px 20px rgba(111, 63, 24, 0.22));
+}
+.hero-dish-note {
+  background: rgba(255, 252, 246, 0.8);
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 0 0 1px rgba(194, 145, 53, 0.24),
+    var(--shadow);
+}
+.hero-dish-note strong,
+.hero-dish-note > b,
+.menu-heading h2,
+.dish-name h3,
+.footer-brand h2,
+.footer-contact h3 {
+  color: var(--red);
+}
+.hero-dish-note > svg,
+.hero-360,
+.hero-baseline span:first-child,
+.footer-contact > a {
+  color: var(--royal);
+}
+.hero-action .button-primary {
+  background: var(--red);
+  color: var(--cream);
+}
+.hero-baseline,
+.footer-bottom {
+  border-color: #deceb8;
+}
+.footer {
+  border-top: 1px solid #deceb8;
+}
+.footer-brand > img {
+  background: var(--cream);
+}
+.dish-photo-button {
+  box-shadow: 0 14px 30px -23px rgba(111, 63, 24, 0.4);
+}
+.dish-card--featured .dish-photo-button {
+  height: 405px;
+}
+.dish-card--compact {
+  grid-template-columns: 175px 1fr;
+}
+.dish-card--compact .dish-photo-button {
+  height: 200px;
+}
+.category.active,
+.cart-trigger b {
+  background: var(--red);
+  color: var(--cream);
+}
+.add-button {
+  background: #f1e1bc;
+  color: #4d3419;
+}
+.search-field,
+.navbar,
+.category-bar {
+  background: rgba(255, 247, 236, 0.84);
+}
+.order-modes {
+  background: rgba(165, 9, 21, 0.05);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-action .button-primary:hover {
+    background: var(--red-dark);
+    color: var(--cream);
+  }
+  .hero-360:hover,
+  .footer-contact > a:hover {
+    color: var(--red);
+  }
+  .add-button:hover {
+    background: var(--red);
+    color: var(--cream);
+  }
+}
+@media (max-width: 1150px) {
+  .hero-dish {
+    width: 620px;
+    height: 510px;
+    top: -36px;
+  }
+  .dish-card--compact {
+    grid-template-columns: 135px 1fr;
+  }
+  .dish-card--featured .dish-photo-button {
+    height: 340px;
+  }
+}
+@media (max-width: 900px) {
+  .hero h1 {
+    font-size: 62px;
+  }
+  .hero-dish {
+    width: 560px;
+    height: 465px;
+    top: -20px;
+  }
+  .dish-card--compact {
+    grid-template-columns: 115px 1fr;
+  }
+  .dish-card--featured .dish-photo-button {
+    height: 285px;
+  }
+}
+@media (max-width: 700px) {
+  .hero {
+    padding-top: 25px;
+  }
+  .hero h1 {
+    font-size: 44px;
+  }
+  .hero-stage {
+    height: 480px;
+  }
+  .hero-dish {
+    width: 440px;
+    height: 385px;
+    top: -5px;
+  }
+  .hero-dish-note {
+    bottom: 93px;
+  }
+  .dish-card--featured .dish-photo-button {
+    height: auto;
+    aspect-ratio: 1.16;
+  }
+  .dish-card--compact {
+    grid-template-columns: 120px 1fr;
+  }
+  .dish-card--compact .dish-photo-button {
+    height: 195px;
+  }
+}
+@media (max-width: 370px) {
+  .hero h1 {
+    font-size: 39px;
+  }
+  .hero-dish {
+    width: 390px;
+    height: 350px;
+  }
+  .hero-stage {
+    height: 445px;
+  }
+  .dish-card--compact {
+    grid-template-columns: 100px 1fr;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .hero-dish-note {
+    background: var(--cream);
+  }
 }
 @media (max-width: 700px) {
   .order-progress {
