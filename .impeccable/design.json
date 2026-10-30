@@ -79,7 +79,7 @@
       {
         "name": "glass-ambient",
         "value": "0 16px 46px -28px rgba(101, 63, 25, 0.24)",
-        "purpose": "Controles glass sobre el lienzo crema continuo."
+        "purpose": "Controles glass sobre las superficies crema."
       },
       {
         "name": "dialog-depth",
@@ -197,9 +197,9 @@
   ],
   "narrative": {
     "northStar": "La mesa cantonesa, detrás del cristal",
-    "overview": "La segunda iteración parte del logotipo oficial suministrado por el usuario: rojo, arcos azules, estrellas doradas y fondo crema. La última dirección del usuario fija un lienzo crema continuo, incluido portada y pie, con el color muestreado del logo original: RGB(255, 247, 236), #FFF7EC. El rojo identifica titulares, acción principal y categoría activa; el azul real aparece en detalles y frases en cursiva, y el dorado acompaña los acentos. Los platos ganan escala sobre esta superficie abierta.\n\nEl vidrio pertenece a navegación, información superpuesta y pedido. Es una aproximación web inspirada en Apple, no un componente oficial de Liquid Glass. La fuente normativa es src/redesign.css, importada después de src/styles.css; las reglas anteriores solo siguen vigentes donde no se sobrescriben.",
+    "overview": "La segunda iteración parte del logotipo oficial suministrado por el usuario: rojo, arcos azules, estrellas doradas y fondo crema. La última preferencia del usuario recupera el fondo azul profundo #111A40 de la portada con su luz radial azul suave. El fondo general, la carta y el pie conservan el color muestreado del logo original: RGB(255, 247, 236), #FFF7EC. La portada usa titular crema con cursiva dorada, información glass azulada y acción crema con texto azul. El rojo identifica titulares de la carta, acción del pedido y categoría activa; azul real y dorado acompañan los acentos. Los platos conservan su mayor escala.\n\nEl vidrio pertenece a navegación, información superpuesta y pedido. Es una aproximación web inspirada en Apple, no un componente oficial de Liquid Glass. La fuente normativa es src/redesign.css, importada después de src/styles.css; las reglas anteriores solo siguen vigentes donde no se sobrescriben.",
     "keyCharacteristics": [
-      "Logotipo oficial completo y lienzo crema continuo #FFF7EC con acentos rojos, azules y dorados.",
+      "Logotipo oficial completo, portada azul profundo y fondo general, carta y pie crema #FFF7EC con acentos rojos, azules y dorados.",
       "Bodoni Moda dialoga con las letras serif del logo; DM Sans organiza las tareas.",
       "Catálogo con destacados amplios, productos estándar y filas compactas.",
       "Vidrio reservado a controles y capas de información.",
@@ -208,7 +208,7 @@
     "rules": [],
     "dos": [
       "Do mantener el logotipo oficial, incluidos sus arcos azules y estrellas doradas.",
-      "Do mantener #FFF7EC en portada, carta y pie; usar rojo en titulares, acción principal y categoría activa, azul real en detalles y cursivas, y dorado en acentos.",
+      "Do mantener #FFF7EC en el fondo general, carta y pie, y azul profundo #111A40 en portada con texto crema y cursiva dorada; conservar rojo en titulares de la carta, acción del pedido y categoría activa.",
       "Do identificar Arroz al wok como modelo 3D de referencia ajeno al restaurante.",
       "Do conservar foco visible, carga y alternativas de movimiento y transparencia."
     ],

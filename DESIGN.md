@@ -108,13 +108,13 @@ components:
 
 **Creative North Star: "La mesa cantonesa, detrás del cristal"**
 
-La segunda iteración parte del logotipo oficial suministrado por el usuario: rojo, arcos azules, estrellas doradas y fondo crema. La última dirección del usuario fija un lienzo crema continuo, incluido portada y pie, con el color muestreado del logo original: RGB(255, 247, 236), #FFF7EC. El rojo identifica titulares, acción principal y categoría activa; el azul real aparece en detalles y frases en cursiva, y el dorado acompaña los acentos. Los platos ganan escala sobre esta superficie abierta.
+La segunda iteración parte del logotipo oficial suministrado por el usuario: rojo, arcos azules, estrellas doradas y fondo crema. La última preferencia del usuario recupera el fondo azul profundo #111A40 de la portada con su luz radial azul suave. El fondo general, la carta y el pie conservan el color muestreado del logo original: RGB(255, 247, 236), #FFF7EC. La portada usa titular crema con cursiva dorada, información glass azulada y acción crema con texto azul. El rojo identifica titulares de la carta, acción del pedido y categoría activa; azul real y dorado acompañan los acentos. Los platos conservan su mayor escala.
 
 El vidrio pertenece a navegación, información superpuesta y pedido. Es una aproximación web inspirada en Apple, no un componente oficial de Liquid Glass. La fuente normativa es src/redesign.css, importada después de src/styles.css; las reglas anteriores solo siguen vigentes donde no se sobrescriben.
 
 **Key Characteristics:**
 
-- Logotipo oficial completo y lienzo crema continuo #FFF7EC con acentos rojos, azules y dorados.
+- Logotipo oficial completo, portada azul profundo y fondo general, carta y pie crema #FFF7EC con acentos rojos, azules y dorados.
 - Bodoni Moda dialoga con las letras serif del logo; DM Sans organiza las tareas.
 - Catálogo con destacados amplios, productos estándar y filas compactas.
 - Vidrio reservado a controles y capas de información.
@@ -122,9 +122,9 @@ El vidrio pertenece a navegación, información superpuesta y pedido. Es una apr
 
 ## Colors
 
-El sistema usa el crema exacto del logo, #FFF7EC, como fondo continuo de portada, carta y pie. El rojo es la acción comercial, los titulares y la categoría activa. El azul real conserva el carácter de los arcos en frases en cursiva, foco y detalles de exploración; el dorado acompaña estrellas y acentos. La tinta azul mantiene contraste para la lectura operativa, con texto secundario cálido #6B5D50 y líneas discretas. Los tonos azul profundo permanecen como tokens auxiliares, sin grandes campos azules en portada o pie.
+El sistema usa el crema exacto del logo, #FFF7EC, en el fondo general, la carta y el pie. La portada recupera el azul profundo #111A40 con luz radial azul suave, texto crema y cursiva dorada; su acción de acceso a la carta es crema con texto azul. El rojo identifica la acción del pedido, los titulares de la carta y la categoría activa. El azul real conserva el carácter de los arcos en foco y detalles de exploración; el dorado acompaña estrellas y acentos. La tinta azul mantiene contraste para la lectura operativa sobre crema, con texto secundario cálido #6B5D50 y líneas discretas.
 
-El vidrio usa crema translúcida sobre contenido claro; navegación, categorías y búsqueda comparten rgba(255, 247, 236, 0.84). Hay alternativas opacas para transparencia reducida y navegadores sin desenfoque.
+El vidrio usa crema translúcida sobre contenido claro; navegación, categorías y búsqueda comparten rgba(255, 247, 236, 0.84). La información superpuesta en portada usa glass azulado con texto crema. Hay alternativas opacas para transparencia reducida y navegadores sin desenfoque.
 
 ## Typography
 
@@ -136,7 +136,7 @@ La portada usa peso 500 y la escala fluida del frontmatter; a 900px usa 62px y e
 
 ## Layout
 
-Portada y navegación tienen un límite de 1360px; carta e historia, 1280px. El plato aislado se centra a mayor escala sobre el lienzo crema, con información y controles distribuidos a su alrededor. En escritorio su caja mide 720 × 555px; las imágenes destacadas alcanzan 405px de alto y las compactas, 200px, con adaptación a cada ancho.
+Portada y navegación tienen un límite de 1360px; carta e historia, 1280px. El plato aislado se centra a mayor escala sobre la portada azul, con información y controles distribuidos a su alrededor. En escritorio su caja mide 720 × 555px; las imágenes destacadas alcanzan 405px de alto y las compactas, 200px, con adaptación a cada ancho.
 
 La carta usa doce columnas en escritorio: destacados de siete y cinco columnas, platos estándar de cuatro y filas compactas de seis. En teléfono los destacados ocupan todo el ancho y el resto tiene foto lateral y texto. La barra de categorías permite desplazamiento horizontal. Las adaptaciones observadas se sitúan en 1430, 1150, 900, 700 y 370px.
 
@@ -155,7 +155,7 @@ Botones con esquinas contenidas, fotografías con suavidad media y contenedores 
 ## Components
 
 - **Navegación:** logo oficial completo, enlaces de contenido y acceso permanente al pedido sobre vidrio crema. Menú compacto en teléfono.
-- **Botones:** acción principal y categoría seleccionada rojas sobre crema; adición contextual con fondo dorado tenue y hover rojo. Feedback breve al presionar; hover de movimiento solo para puntero preciso.
+- **Botones:** acción de portada crema con texto azul; acción del pedido y categoría seleccionada rojas sobre crema; adición contextual con fondo dorado tenue y hover rojo. Feedback breve al presionar; hover de movimiento solo para puntero preciso.
 - **Catálogo:** tres composiciones con el mismo contrato comercial: carga diferida, sabores, picante, nombre, descripción, precio y adición contextual.
 - **Campos:** relleno claro, borde discreto, foco azul real y errores próximos al campo. Entradas de 16px para punteros táctiles evitan zoom involuntario.
 - **Pedido:** panel glass nativo con cantidades, resumen, dos pasos reales y modalidad dinámica. El contenido se retira tras terminar el cierre.
@@ -166,7 +166,7 @@ Botones con esquinas contenidas, fotografías con suavidad media y contenedores 
 ### Do:
 
 - **Do** mantener el logotipo oficial, incluidos sus arcos azules y estrellas doradas.
-- **Do** mantener #FFF7EC en portada, carta y pie; usar rojo en titulares, acción principal y categoría activa, azul real en detalles y cursivas, y dorado en acentos.
+- **Do** mantener #FFF7EC en el fondo general, carta y pie, y azul profundo #111A40 en portada con texto crema y cursiva dorada; conservar rojo en titulares de la carta, acción del pedido y categoría activa.
 - **Do** identificar Arroz al wok como modelo 3D de referencia ajeno al restaurante.
 - **Do** conservar foco visible, carga y alternativas de movimiento y transparencia.
 
