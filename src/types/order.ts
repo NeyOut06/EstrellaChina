@@ -1,8 +1,9 @@
-import type { Dish } from "./dish";
+import type { Dish, DishSelections } from "./dish";
 
 export interface CartItem {
   dish: Dish;
   quantity: number;
+  selections?: DishSelections;
 }
 
 export interface CustomerDetails {

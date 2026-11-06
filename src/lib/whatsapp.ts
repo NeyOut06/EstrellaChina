@@ -1,5 +1,5 @@
 import type { CartItem, CustomerDetails, CustomerErrors } from "../types/order";
-import { cartSubtotal } from "./cart.ts";
+import { cartSubtotal, itemUnitPrice, itemChoiceLabels } from "./cart.ts";
 import { formatPrice } from "./utils.ts";
 
 export const WHATSAPP_NUMBER = "51927038094";
@@ -59,10 +59,21 @@ export function buildWhatsAppMessage(
   }
 
   lines.push("", "*DETALLE DEL PEDIDO:*");
-  for (const { dish, quantity } of items) {
+  for (const item of items) {
+    const { dish, quantity } = item;
+    const price = itemUnitPrice(item);
     lines.push(
-      `- ${quantity} x ${dish.name} - ${formatPrice(dish.price * quantity)} (${formatPrice(dish.price)} c/u)`,
+      `- ${quantity} x ${dish.name} - ${formatPrice(price * quantity)} (${formatPrice(price)} c/u)`,
     );
+    if (dish.section)
+      lines.push(
+        `  ${dish.section === "menu" ? "Menú personal" : dish.section === "familiares" ? "Combo familiar" : "A la carta"}`,
+      );
+    for (const choice of itemChoiceLabels(item))
+      lines.push(
+        `  ${choice.group}: ${choice.label}${choice.priceDelta > 0 ? ` (+${formatPrice(choice.priceDelta)})` : ""}`,
+      );
+    if (dish.pricingNote) lines.push(`  ${dish.pricingNote}`);
   }
 
   lines.push(
@@ -76,7 +87,7 @@ export function buildWhatsAppMessage(
     lines.push("", `Indicaciones: ${singleLine(customer.notes)}`);
   lines.push(
     "",
-    "Carta de demostración: precios referenciales sujetos a confirmación.",
+    "Precios referenciales transcritos de la carta del restaurante, sujetos a confirmación.",
     "Quedo pendiente de la confirmación de disponibilidad y del importe final.",
   );
   return lines.join("\n");

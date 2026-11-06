@@ -8,7 +8,7 @@ import {
 } from "react";
 import type { ReactNode } from "react";
 import { dishes } from "../data/menu";
-import type { Dish } from "../types/dish";
+import type { Dish, DishSelections } from "../types/dish";
 import type { CartItem } from "../types/order";
 import {
   CART_STORAGE_KEY,
@@ -17,11 +17,13 @@ import {
   cartSubtotal,
   sanitizeCart,
   serializeCart,
+  normalizeSelections,
+  cartItemKey,
 } from "../lib/cart";
 
 interface CartContextValue {
   items: CartItem[];
-  addItem: (dish: Dish, quantity?: number) => void;
+  addItem: (dish: Dish, quantity?: number, selections?: DishSelections) => void;
   updateQuantity: (id: string, quantity: number) => void;
   removeItem: (id: string) => void;
   clearCart: () => void;
@@ -51,35 +53,46 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [items]);
 
-  const addItem = useCallback((dish: Dish, quantity = 1) => {
-    const canonicalDish = dishes.find((candidate) => candidate.id === dish.id);
-    if (!canonicalDish || !Number.isFinite(quantity) || quantity < 1) return;
-    const addition = Math.min(MAX_QUANTITY, Math.floor(quantity));
-    setItems((current) => {
-      const existing = current.find(
-        (item) => item.dish.id === canonicalDish.id,
+  const addItem = useCallback(
+    (dish: Dish, quantity = 1, selections?: DishSelections) => {
+      const canonicalDish = dishes.find(
+        (candidate) => candidate.id === dish.id,
       );
-      if (existing) {
-        return current.map((item) =>
-          item.dish.id === canonicalDish.id
-            ? {
-                ...item,
-                quantity: Math.min(MAX_QUANTITY, item.quantity + addition),
-              }
-            : item,
-        );
-      }
-      return [...current, { dish: canonicalDish, quantity: addition }];
-    });
-  }, []);
+      if (!canonicalDish || !Number.isFinite(quantity) || quantity < 1) return;
+      const choices = normalizeSelections(canonicalDish, selections);
+      if (!choices) return;
+      const next: CartItem = {
+        dish: canonicalDish,
+        quantity: 1,
+        ...(Object.keys(choices).length ? { selections: choices } : {}),
+      };
+      const key = cartItemKey(next);
+      const addition = Math.min(MAX_QUANTITY, Math.floor(quantity));
+      setItems((current) => {
+        const existing = current.find((item) => cartItemKey(item) === key);
+        if (existing) {
+          return current.map((item) =>
+            cartItemKey(item) === key
+              ? {
+                  ...item,
+                  quantity: Math.min(MAX_QUANTITY, item.quantity + addition),
+                }
+              : item,
+          );
+        }
+        return [...current, { ...next, quantity: addition }];
+      });
+    },
+    [],
+  );
 
   const updateQuantity = useCallback((id: string, quantity: number) => {
     if (!Number.isFinite(quantity)) return;
     setItems((current) =>
       quantity <= 0
-        ? current.filter((item) => item.dish.id !== id)
+        ? current.filter((item) => cartItemKey(item) !== id)
         : current.map((item) =>
-            item.dish.id === id
+            cartItemKey(item) === id
               ? {
                   ...item,
                   quantity: Math.min(
@@ -93,7 +106,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const removeItem = useCallback((id: string) => {
-    setItems((current) => current.filter((item) => item.dish.id !== id));
+    setItems((current) => current.filter((item) => cartItemKey(item) !== id));
   }, []);
 
   const clearCart = useCallback(() => setItems([]), []);

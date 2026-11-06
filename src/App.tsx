@@ -1,11 +1,15 @@
-import { Check, ShoppingBag } from "@phosphor-icons/react";
+import {
+  BookOpen,
+  BowlFood,
+  Check,
+  ShoppingBag,
+  UsersThree,
+  MapPin,
+} from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
-import type { Dish } from "./types/dish";
-import { dishes } from "./data/menu";
+import type { Dish, SectionId } from "./types/dish";
 import { useCart } from "./hooks/useCart";
-import { formatPrice } from "./lib/utils";
 import { Navbar } from "./components/Navbar";
-import { Hero } from "./components/Hero";
 import { Menu } from "./components/Menu";
 import { DishDetail } from "./components/DishDetail";
 import { OrderPanel } from "./components/OrderPanel";
@@ -14,9 +18,10 @@ import { Footer } from "./components/Footer";
 export default function App() {
   const [selectedDish, setSelectedDish] = useState<Dish | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
+  const [section, setSection] = useState<SectionId>("menu");
   const [announcement, setAnnouncement] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const { count, subtotal } = useCart();
+  const { count } = useCart();
   useEffect(
     () => () => {
       if (timer.current) clearTimeout(timer.current);
@@ -28,17 +33,39 @@ export default function App() {
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setAnnouncement(""), 2800);
   }
-  const featured = dishes.find((d) => d.id === "kam-lu-wantan") ?? dishes[0];
+  function chooseSection(next: SectionId) {
+    setSection(next);
+    document
+      .getElementById("carta")
+      ?.scrollIntoView({
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+      });
+  }
   return (
-    <>
+    <div className="catalog-app">
       <Navbar onCart={() => setCartOpen(true)} />
       <main>
-        <Hero
-          featured={featured}
-          immersive={dishes.find((d) => d.id === "arroz-wok-360")}
+        <section className="catalog-intro" id="inicio">
+          <div>
+            <h1>Elige tu antojo.</h1>
+            <p>
+              <MapPin size={14} /> Chorrillos <span>·</span> Delivery y recojo
+            </p>
+          </div>
+          <span className="intro-signature">
+            Cocina cantonesa.
+            <br />
+            <em>Corazón peruano.</em>
+          </span>
+        </section>
+        <Menu
+          section={section}
+          onSectionChange={chooseSection}
           onExplore={setSelectedDish}
+          onAdded={added}
         />
-        <Menu onExplore={setSelectedDish} onAdded={added} />
         <Footer />
       </main>
       <DishDetail
@@ -67,19 +94,38 @@ export default function App() {
           </>
         )}
       </div>
-      {count > 0 && (
+      <nav className="bottom-nav" aria-label="Navegación de la carta">
         <button
-          className="mobile-cart glass"
-          onClick={() => setCartOpen(true)}
-          aria-label={`Ver mi pedido, ${count} productos, ${formatPrice(subtotal)}`}
+          aria-current={section === "menu" ? "page" : undefined}
+          onClick={() => chooseSection("menu")}
         >
-          <span>
-            <ShoppingBag size={20} />
-            <b>{count}</b>Ver mi pedido
-          </span>
-          <strong>{formatPrice(subtotal)}</strong>
+          <BowlFood size={23} />
+          <span>Menú</span>
         </button>
-      )}
-    </>
+        <button
+          aria-current={section === "carta" ? "page" : undefined}
+          onClick={() => chooseSection("carta")}
+        >
+          <BookOpen size={23} />
+          <span>Carta</span>
+        </button>
+        <button
+          aria-current={section === "familiares" ? "page" : undefined}
+          onClick={() => chooseSection("familiares")}
+        >
+          <UsersThree size={23} />
+          <span>Combos</span>
+        </button>
+        <button
+          className="bottom-order"
+          onClick={() => setCartOpen(true)}
+          aria-label={`Abrir mi pedido, ${count} productos`}
+        >
+          <ShoppingBag size={23} />
+          {count > 0 && <b>{count}</b>}
+          <span>Pedido</span>
+        </button>
+      </nav>
+    </div>
   );
 }

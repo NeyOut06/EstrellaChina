@@ -6,7 +6,31 @@ export type CategoryId =
   | "especiales"
   | "sopas"
   | "combinados"
-  | "bebidas";
+  | "bebidas"
+  | "pollos"
+  | "pato"
+  | "chancho"
+  | "carnes"
+  | "langostinos"
+  | "pescados"
+  | "plancha"
+  | "tortillas"
+  | "vegetariana"
+  | "familiares";
+
+export type SectionId = "menu" | "carta" | "familiares";
+export type DishSelections = Record<string, string>;
+export interface ChoiceOption {
+  id: string;
+  label: string;
+  priceDelta?: number;
+}
+export interface ChoiceGroup {
+  id: string;
+  label: string;
+  required: boolean;
+  options: ChoiceOption[];
+}
 
 export interface Category {
   id: CategoryId | "todos";
@@ -24,6 +48,14 @@ export interface Dish {
   flavors: string[];
   spice: 0 | 1 | 2 | 3;
   featured?: boolean;
+  section?: SectionId;
+  code?: string;
+  people?: number;
+  included?: string[];
+  choiceGroups?: ChoiceGroup[];
+  badges?: ("Dulce" | "Salado" | "Picante")[];
+  notes?: string;
+  pricingNote?: string;
   /** Supply a licensed GLB/GLTF asset to enable the real model viewer. */
   modelUrl?: string;
   /** Public model ID; loaded only after explicitly opening the viewer. */

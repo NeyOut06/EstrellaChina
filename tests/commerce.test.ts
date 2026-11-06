@@ -70,7 +70,7 @@ test('WhatsApp delivery message includes line totals, details and unconfirmed de
   assert.match(message, /3 x Chaufa & pollo - S\/ 66[.,]30/);
   assert.match(message, /Total de productos: S\/ 94[.,]70/);
   assert.match(message, /Costo de delivery: por confirmar/);
-  assert.match(message, /precios referenciales/);
+  assert.match(message, /precios referenciales/i);
 });
 
 test('switching to pickup excludes even stale delivery data from the message', () => {

@@ -1,245 +1,53 @@
-import type { Category, Dish } from "../types/dish";
+import type { Category, SectionId } from "../types/dish";
+import { personalDishes } from "./personal";
+import { alacarteDishes } from "./alacarte";
+import { familyDishes } from "./family";
 
-/** Demonstration menu. Replace names, prices, ingredients and photos with the approved menu. */
+export const sections: {
+  id: SectionId;
+  name: string;
+  shortName: string;
+  description: string;
+}[] = [
+  {
+    id: "menu",
+    name: "Menú personal",
+    shortName: "Menú",
+    description:
+      "Tu plato con sopa wantán o wantán frito, sin costo adicional.",
+  },
+  {
+    id: "carta",
+    name: "A la carta",
+    shortName: "Carta",
+    description: "Especialidades, entradas y porciones para pedir a tu gusto.",
+  },
+  {
+    id: "familiares",
+    name: "Combos familiares",
+    shortName: "Combos",
+    description:
+      "Para compartir entre 3 y 10 personas. Elige las opciones de tu combo.",
+  },
+];
 export const categories: Category[] = [
-  { id: "todos", name: "Toda la carta" },
-  { id: "entradas", name: "Entradas" },
+  { id: "todos", name: "Todos" },
+  { id: "pollos", name: "Pollos" },
   { id: "chaufas", name: "Chaufas" },
   { id: "tallarines", name: "Tallarines" },
-  { id: "aeropuerto", name: "Aeropuerto" },
   { id: "especiales", name: "Especiales" },
-  { id: "sopas", name: "Sopas" },
   { id: "combinados", name: "Combinados" },
-  { id: "bebidas", name: "Bebidas" },
+  { id: "aeropuerto", name: "Aeropuertos" },
+  { id: "entradas", name: "Bocaditos" },
+  { id: "sopas", name: "Sopas" },
+  { id: "pato", name: "Pato" },
+  { id: "chancho", name: "Chancho" },
+  { id: "carnes", name: "Carnes" },
+  { id: "langostinos", name: "Langostinos" },
+  { id: "pescados", name: "Pescados" },
+  { id: "plancha", name: "A la plancha" },
+  { id: "tortillas", name: "Tortillas" },
+  { id: "vegetariana", name: "Vegetariana" },
+  { id: "familiares", name: "Para compartir" },
 ];
-
-export const dishes: Dish[] = [
-  {
-    id: "arroz-wok-360",
-    name: "Arroz al wok",
-    price: 24,
-    description:
-      "Arroz frito con verduras y huevo. Modelo 3D de referencia; la presentación del restaurante puede variar.",
-    image: "/images/arroz-wok-3d.jpg",
-    category: "chaufas",
-    ingredients: ["Arroz", "Huevo", "Zanahoria", "Arvejas", "Cebolla china"],
-    flavors: ["Salado", "Suave"],
-    spice: 0,
-    featured: true,
-    sketchfabUid: "60be119b250446799174c410875f7e4f",
-    viewerAttribution: {
-      author: "samuelomo",
-      url: "https://sketchfab.com/3d-models/wok-tossed-fried-rice-poly-60be119b250446799174c410875f7e4f",
-      license: "CC BY 4.0",
-      reference: true,
-    },
-  },
-  {
-    id: "chaufa-pollo",
-    name: "Chaufa de pollo",
-    description:
-      "Arroz salteado al wok, pollo doradito y el toque inconfundible de sillao y cebolla china.",
-    price: 22,
-    image: "/images/chaufa-pollo-closeup.webp",
-    category: "chaufas",
-    ingredients: ["Arroz", "Pollo", "Huevo", "Cebolla china", "Sillao", "Kion"],
-    flavors: ["Salado", "Suave"],
-    spice: 0,
-    featured: true,
-  },
-  {
-    id: "chaufa-especial",
-    name: "Chaufa especial",
-    description:
-      "Nuestro clásico al wok, con pollo, cerdo y langostinos para disfrutar cada cucharada.",
-    price: 30,
-    image: "/images/chaufa-especial.webp",
-    category: "chaufas",
-    ingredients: [
-      "Arroz",
-      "Pollo",
-      "Cerdo",
-      "Langostinos",
-      "Huevo",
-      "Cebolla china",
-      "Sillao",
-    ],
-    flavors: ["Salado", "Intenso"],
-    spice: 0,
-    featured: true,
-  },
-  {
-    id: "aeropuerto",
-    name: "Aeropuerto de pollo",
-    description:
-      "Chaufa y tallarines se encuentran en el wok con pollo, verduras y frejolito chino crocante.",
-    price: 27,
-    image: "/images/aeropuerto.webp",
-    category: "aeropuerto",
-    ingredients: [
-      "Arroz",
-      "Tallarines",
-      "Pollo",
-      "Huevo",
-      "Frejolito chino",
-      "Cebolla china",
-      "Sillao",
-    ],
-    flavors: ["Salado", "Intenso"],
-    spice: 0,
-    featured: true,
-  },
-  {
-    id: "tallarin-saltado",
-    name: "Tallarín saltado de pollo",
-    description:
-      "Tallarines al punto, pollo y verduras frescas salteadas a fuego alto en su salsa de sillao.",
-    price: 25,
-    image: "/images/tallarin-saltado.webp",
-    category: "tallarines",
-    ingredients: [
-      "Tallarines",
-      "Pollo",
-      "Holantao",
-      "Col china",
-      "Pimiento",
-      "Sillao",
-    ],
-    flavors: ["Salado", "Suave"],
-    spice: 0,
-  },
-  {
-    id: "pollo-cinco-sabores",
-    name: "Pollo cinco sabores al ají",
-    description:
-      "Pollo dorado con verduras, especias aromáticas y salsa agridulce con un toque de ají.",
-    price: 29,
-    image: "/images/pollo-cinco-sabores.webp",
-    category: "especiales",
-    ingredients: [
-      "Pollo",
-      "Pimiento",
-      "Salsa tamarindo",
-      "Especias",
-      "Ají",
-      "Harina",
-      "Huevo",
-    ],
-    flavors: ["Agridulce", "Picante"],
-    spice: 2,
-    featured: true,
-  },
-  {
-    id: "pollo-chijaukay",
-    name: "Pollo chi jau kay",
-    description:
-      "Pollo deshuesado, dorado y crocante, servido con salsa salada de ajo, kion y sillao.",
-    price: 29,
-    image: "/images/pollo-chijaukay.webp",
-    category: "especiales",
-    ingredients: ["Pollo", "Ajo", "Kion", "Sillao", "Cebolla china", "Harina"],
-    flavors: ["Salado", "Intenso"],
-    spice: 0,
-  },
-  {
-    id: "kam-lu-wantan",
-    name: "Kam lu wantán",
-    description:
-      "Wantanes crocantes con pollo, cerdo, langostinos y verduras, unidos por una salsa agridulce.",
-    price: 36,
-    image: "/images/kam-lu-wantan.webp",
-    category: "especiales",
-    ingredients: [
-      "Wantán",
-      "Pollo",
-      "Cerdo",
-      "Langostinos",
-      "Piña",
-      "Holantao",
-      "Salsa tamarindo",
-    ],
-    flavors: ["Agridulce", "Intenso"],
-    spice: 0,
-    featured: true,
-  },
-  {
-    id: "wantan-frito",
-    name: "Wantán frito",
-    description:
-      "Seis wantanes de masa fina y relleno de cerdo. Crujientes, dorados y con salsa tamarindo aparte.",
-    price: 14,
-    image: "/images/wantan-frito.webp",
-    category: "entradas",
-    ingredients: ["Masa wantán", "Cerdo", "Cebolla china", "Salsa tamarindo"],
-    flavors: ["Salado", "Agridulce"],
-    spice: 0,
-  },
-  {
-    id: "chaufa-carne",
-    name: "Chaufa de carne",
-    description:
-      "Arroz al wok con trozos de res, huevo y cebolla china, salteados con sillao y kion.",
-    price: 26,
-    image: "/images/chaufa-carne.webp",
-    category: "chaufas",
-    ingredients: [
-      "Arroz",
-      "Carne de res",
-      "Huevo",
-      "Cebolla china",
-      "Sillao",
-      "Kion",
-    ],
-    flavors: ["Salado", "Intenso"],
-    spice: 0,
-  },
-  {
-    id: "sopa-wantan",
-    name: "Sopa wantán",
-    description:
-      "Un caldo reconfortante con wantanes rellenos, pollo y verduras. El inicio de un buen chifa.",
-    price: 18,
-    image: "/images/sopa-wantan.webp",
-    category: "sopas",
-    ingredients: [
-      "Caldo de pollo",
-      "Wantán de cerdo",
-      "Pollo",
-      "Col china",
-      "Cebolla china",
-    ],
-    flavors: ["Salado", "Suave"],
-    spice: 0,
-  },
-  {
-    id: "combinado-chijaukay",
-    name: "Combinado chi jau kay",
-    description:
-      "Chaufa de pollo y chi jau kay crocante en un solo plato, con su salsa salada de la casa.",
-    price: 26,
-    image: "/images/combinado.webp",
-    category: "combinados",
-    ingredients: ["Arroz", "Pollo", "Huevo", "Sillao", "Kion", "Cebolla china"],
-    flavors: ["Salado", "Intenso"],
-    spice: 0,
-  },
-  {
-    id: "chicha-morada",
-    name: "Chicha morada",
-    description:
-      "Refrescante chicha de maíz morado con piña, canela y un toque de limón. Vaso de 400 ml.",
-    price: 7,
-    image: "/images/chicha-morada.webp",
-    category: "bebidas",
-    ingredients: [
-      "Maíz morado",
-      "Piña",
-      "Canela",
-      "Clavo de olor",
-      "Limón",
-      "Azúcar",
-    ],
-    flavors: ["Dulce", "Suave"],
-    spice: 0,
-  },
-];
+export const dishes = [...personalDishes, ...alacarteDishes, ...familyDishes];

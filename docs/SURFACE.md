@@ -1,19 +1,21 @@
-# Carta digital · Rediseño en armonía
+# Carta digital móvil · Estructura y elecciones
 
-Modo Operate con presentación gastronómica: explorar platos y preparar un pedido. La última instrucción del usuario —«sabes que mejor no, hazlo de nuevo que todo se vea en armonía visual»— autoriza reemplazar la dirección artística anterior y exige conservar las funciones comerciales.
+Modo Operate: explorar el catálogo y preparar un pedido desde el celular. La instrucción del 6 de noviembre de 2026 pide una cuadrícula con al menos dos platos por fila, siguiendo la última referencia móvil y conservando la armonía crema, rojo y tinta azul. Primero se entrega estructura y lógica; las fotos y el 360° quedan para la siguiente fase.
 
 ## Direction contract
 
-THESIS: Una carta editorial cálida que conecta portada, catálogo y pedido mediante el mismo fondo crema, tipografía y ritmo fotográfico.
+THESIS: Una carta móvil clara, con productos comparables en dos columnas y elecciones que llegan completas al pedido.
 
-OWN-WORLD: Crema #FFF7EC como base de toda la página, rojo #A50915 en la acción principal, tinta azul #252B4B y dorado #C7A45B en detalles escasos. Logo oficial completo. Bodoni Moda contenida y DM Sans operativa; fotografías sobre superficies abiertas y vidrio cálido solo en navegación y capas de diálogo, con detalle y pedido crema opaco. La fuente visual es una única hoja src/styles.css.
+OWN-WORLD: Logo oficial completo, fondo #FFF7EC, tarjetas #FFFCF6, texto #252B4B y acciones #A50915. DM Sans en operaciones; Bodoni Moda en la introducción y el pie. Una única hoja src/styles.css conserva la base de comercio y define el catálogo en su bloque Mobile catalog.
 
-STORY: Reconocer Estrella China, explorar destacados y categorías, consultar sabores e ingredientes, activar el recurso 360° real disponible y preparar un pedido por WhatsApp.
+STORY: Elegir Menú personal, A la carta o Combos familiares; filtrar o buscar; configurar las alternativas; revisar el carrito; completar delivery o recojo; preparar el mensaje de WhatsApp.
 
-FIRST VIEWPORT: Navegación crema con logo oficial. Portada editorial dividida: «El sabor que nos reúne.» y acceso rojo a la carta a la izquierda; Kam lu wantán aislado a la derecha, con identificación y precio contenidos. El plato usa la adaptación asistida por IA declarada en créditos. El enlace al recurso 3D identifica su condición de referencia. Todo descansa sobre crema, sin un bloque azul independiente.
+FIRST VIEWPORT: Cabecera breve con identidad y pedido; «Elige tu antojo.»; las tres secciones; contador, búsqueda, categorías y orden. El catálogo comienza pronto, sin la portada gastronómica de gran altura.
 
-FORM: Rediseño directo autorizado por la última instrucción. Catálogo con destacados amplios, productos estándar y filas compactas unidos por superficies fotográficas, márgenes y tratamiento de texto coherentes. Se retiran las cajas azules por plato. La variación responde a jerarquía, sin alterar ingredientes, precios de demostración ni funciones del pedido.
+FORM: Tarjetas de altura coherente con dos columnas hasta 700px, incluidas pantallas de 320px; tres hasta 1000px y cuatro en escritorio. Foto existente cuando corresponde o símbolo neutral de categoría. Primera tanda de 24 productos y botón Ver más platos. Navegación inferior móvil: Menú, Carta, Combos y Pedido.
 
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+CHOICES: Menús personales con entrada gratuita y acompañamiento solo cuando corresponde; carta con porciones y extras propios; combos con alternativas explícitas e inclusiones fijas. No se agrega un producto configurable hasta completar sus elecciones obligatorias. Variantes distintas conservan líneas distintas.
 
-La exploración 360° se limita al modelo real de referencia Arroz al wok. El resto se identifica como fotografía. No se fabrican ángulos ni secuencias del restaurante. Las transiciones conservan contenido, foco nativo y bloqueo del scroll hasta finalizar el cierre.
+FINISH: Revisión visual y comprobaciones funcionales documentadas por la tarea principal; DESIGN.md y sidecar se extraen de la implementación. Los recursos reutilizados conservan su procedencia y sus créditos.
+
+La estructura contiene 229 productos: 52 menús personales, 167 de carta y 10 combos familiares. Los precios familiares sujetos a tarjeta de descuento mantienen esa condición. No hay catálogo de demostración de 13 platos, botón 360° ni nuevas fotografías en esta entrega. Los diálogos conservan foco nativo, contenido y bloqueo de scroll hasta terminar su transición.

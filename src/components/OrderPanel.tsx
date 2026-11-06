@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import {
   ArrowLeft,
   ArrowRight,
+  BowlFood,
   CheckCircle,
   Minus,
   Plus,
@@ -15,8 +16,42 @@ import {
 import { useCart } from "../hooks/useCart";
 import { useDialogMotion } from "../hooks/useDialogMotion";
 import { formatPrice } from "../lib/utils";
+import { cartItemKey, itemChoiceLabels, itemUnitPrice } from "../lib/cart";
 import { buildWhatsAppUrl, validateCustomer } from "../lib/whatsapp";
-import type { CustomerDetails } from "../types/order";
+import type { CartItem, CustomerDetails } from "../types/order";
+
+const sectionLabels = {
+  menu: "Menú personal",
+  carta: "Carta",
+  familiares: "Combo familiar",
+};
+
+function ItemSelectionSummary({ item }: { item: CartItem }) {
+  const choices = itemChoiceLabels(item);
+  return (
+    <div className="cart-item-details">
+      <p className="cart-item-section">
+        {sectionLabels[item.dish.section ?? "carta"]}
+      </p>
+      {choices.length > 0 && (
+        <ul className="cart-item-choices">
+          {choices.map((choice) => (
+            <li key={choice.group}>
+              <span>{choice.group}: </span>
+              {choice.label}
+              {choice.priceDelta > 0 && (
+                <span> (+{formatPrice(choice.priceDelta)})</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {item.dish.pricingNote && (
+        <p className="cart-item-pricing-note">{item.dish.pricingNote}</p>
+      )}
+    </div>
+  );
+}
 
 type OrderPanelProps = {
   open: boolean;
@@ -24,7 +59,12 @@ type OrderPanelProps = {
 };
 
 type TextField =
-  "name" | "phone" | "address" | "reference" | "district" | "notes";
+  | "name"
+  | "phone"
+  | "address"
+  | "reference"
+  | "district"
+  | "notes";
 
 const initialCustomer: CustomerDetails = {
   mode: "delivery",
@@ -52,7 +92,11 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
   } | null>(null);
 
   const fingerprint = JSON.stringify({
-    items: items.map(({ dish, quantity }) => [dish.id, dish.price, quantity]),
+    items: items.map((item) => [
+      cartItemKey(item),
+      itemUnitPrice(item),
+      item.quantity,
+    ]),
     customer,
   });
   const preparedUrl =
@@ -241,63 +285,78 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
           <>
             <div className="panel-body">
               <ul className="cart-items" aria-label="Platos de tu pedido">
-                {items.map(({ dish, quantity }) => (
-                  <li className="cart-item" key={dish.id}>
-                    <img
-                      className="cart-item-image"
-                      src={dish.image}
-                      alt={dish.name}
-                      width="88"
-                      height="88"
-                    />
-                    <div className="cart-item-info">
-                      <div className="cart-item-heading">
-                        <h3>{dish.name}</h3>
-                        <button
-                          className="remove-item icon-button"
-                          type="button"
-                          aria-label={`Eliminar ${dish.name} del pedido`}
-                          onClick={() => removeItem(dish.id)}
-                        >
-                          <Trash size={17} />
-                        </button>
-                      </div>
-                      <p className="cart-item-price">
-                        {formatPrice(dish.price)} por unidad
-                      </p>
-                      <div className="cart-item-controls">
+                {items.map((item) => {
+                  const { dish, quantity } = item;
+                  const key = cartItemKey(item);
+                  const unitPrice = itemUnitPrice(item);
+                  const itemLabel = [
+                    dish.name,
+                    ...itemChoiceLabels(item).map((choice) => choice.label),
+                  ].join(", ");
+                  return (
+                    <li className="cart-item" key={key}>
+                      {dish.image ? (
+                        <img
+                          className="cart-item-image"
+                          src={dish.image}
+                          alt={dish.name}
+                          width="88"
+                          height="88"
+                        />
+                      ) : (
                         <div
-                          className="quantity-control"
-                          aria-label={`Cantidad de ${dish.name}`}
+                          className="cart-item-image cart-item-placeholder"
+                          aria-hidden="true"
                         >
+                          <BowlFood size={30} weight="light" />
+                        </div>
+                      )}
+                      <div className="cart-item-info">
+                        <div className="cart-item-heading">
+                          <h3>{dish.name}</h3>
                           <button
+                            className="remove-item icon-button"
                             type="button"
-                            aria-label={`Disminuir cantidad de ${dish.name}`}
-                            onClick={() =>
-                              updateQuantity(dish.id, quantity - 1)
-                            }
+                            aria-label={`Eliminar ${itemLabel} del pedido`}
+                            onClick={() => removeItem(key)}
                           >
-                            <Minus size={14} />
-                          </button>
-                          <span className="quantity-value" aria-live="polite">
-                            {quantity}
-                          </span>
-                          <button
-                            type="button"
-                            aria-label={`Aumentar cantidad de ${dish.name}`}
-                            disabled={quantity >= 99}
-                            onClick={() =>
-                              updateQuantity(dish.id, quantity + 1)
-                            }
-                          >
-                            <Plus size={14} />
+                            <Trash size={17} />
                           </button>
                         </div>
-                        <strong>{formatPrice(dish.price * quantity)}</strong>
+                        <ItemSelectionSummary item={item} />
+                        <p className="cart-item-price">
+                          {formatPrice(unitPrice)} por unidad
+                        </p>
+                        <div className="cart-item-controls">
+                          <div
+                            className="quantity-control"
+                            aria-label={`Cantidad de ${itemLabel}`}
+                          >
+                            <button
+                              type="button"
+                              aria-label={`Disminuir cantidad de ${itemLabel}`}
+                              onClick={() => updateQuantity(key, quantity - 1)}
+                            >
+                              <Minus size={14} />
+                            </button>
+                            <span className="quantity-value" aria-live="polite">
+                              {quantity}
+                            </span>
+                            <button
+                              type="button"
+                              aria-label={`Aumentar cantidad de ${itemLabel}`}
+                              disabled={quantity >= 99}
+                              onClick={() => updateQuantity(key, quantity + 1)}
+                            >
+                              <Plus size={14} />
+                            </button>
+                          </div>
+                          <strong>{formatPrice(unitPrice * quantity)}</strong>
+                        </div>
                       </div>
-                    </div>
-                  </li>
-                ))}
+                    </li>
+                  );
+                })}
               </ul>
               <button
                 className="checkout-back"
@@ -319,7 +378,8 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
                 </div>
               </div>
               <p className="panel-footnote">
-                Delivery se coordina por WhatsApp. Precios de demostración.
+                Delivery se coordina por WhatsApp. Precios sujetos a
+                confirmación.
               </p>
               <button
                 className="button-primary"
@@ -448,12 +508,17 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
                   Ver mis {count} {count === 1 ? "producto" : "productos"}
                 </summary>
                 <ul>
-                  {items.map(({ dish, quantity }) => (
-                    <li className="checkout-order-line" key={dish.id}>
+                  {items.map((item) => (
+                    <li className="checkout-order-line" key={cartItemKey(item)}>
+                      <div className="checkout-order-description">
+                        <span>
+                          {item.quantity} × {item.dish.name}
+                        </span>
+                        <ItemSelectionSummary item={item} />
+                      </div>
                       <span>
-                        {quantity} × {dish.name}
+                        {formatPrice(itemUnitPrice(item) * item.quantity)}
                       </span>
-                      <span>{formatPrice(dish.price * quantity)}</span>
                     </li>
                   ))}
                 </ul>
@@ -489,7 +554,7 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
                 {customer.mode === "delivery"
                   ? "Costo de delivery por confirmar. "
                   : ""}
-                Precios de demostración.
+                Precios según carta; sujetos a confirmación.
               </p>
               <button
                 className="button-primary"
