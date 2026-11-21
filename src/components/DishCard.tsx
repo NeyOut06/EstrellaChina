@@ -8,10 +8,12 @@ export function DishCard({
   dish,
   onExplore,
   onAdded,
+  priority = false,
 }: {
   dish: Dish;
   onExplore: (dish: Dish) => void;
   onAdded: (name: string) => void;
+  priority?: boolean;
 }) {
   const { addItem } = useCart();
   const [added, setAdded] = useState(false);
@@ -47,10 +49,11 @@ export function DishCard({
         {dish.image ? (
           <img
             src={dish.image}
-            alt={dish.name}
+            alt={`${dish.imageIsReference ? "Foto referencial de " : ""}${dish.name}`}
             width="400"
             height="320"
-            loading="lazy"
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
             decoding="async"
           />
         ) : (
@@ -69,6 +72,9 @@ export function DishCard({
             <small>Estrella China</small>
           </span>
         )}
+        {dish.imageIsReference ? (
+          <span className="reference-label">Foto referencial</span>
+        ) : null}
         {dish.badges?.length ? (
           <span className="dish-badges">
             {dish.badges.map((badge) => (

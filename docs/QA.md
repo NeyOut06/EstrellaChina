@@ -2,7 +2,7 @@
 
 ## Resultado
 
-Revisión visual independiente aprobada para la fase de estructura. La carta conserva la identidad crema, roja y azul; muestra dos productos por fila en móvil y cuatro en escritorio. Las fotografías que faltan se representan con una superficie de categoría; no se atribuyen fotografías de otros platos ni se fabrican ángulos 360°.
+Revisión visual aprobada para la carta con imágenes referenciales. La interfaz conserva la identidad crema, roja y azul; muestra dos productos por fila en móvil y cuatro en escritorio. Los 229 productos tienen cobertura visual: 19 conservan su fotografía específica y 210 usan una fotografía profesional de referencia de su categoría, identificada explícitamente como «Foto referencial». No se fabrican ángulos 360°.
 
 ## Catálogo y reglas
 
@@ -26,6 +26,8 @@ Revisión visual independiente aprobada para la fase de estructura. La carta con
 - El mensaje de WhatsApp contiene sección, elecciones, adicionales, condiciones e importes correctos. Las aperturas externas se interceptan; no se envían mensajes.
 - La estructura no carga iframe, Sketchfab ni model-viewer. La implementación del visor permanece en el repositorio para una fase posterior.
 - Sin errores de JavaScript en los flujos probados. Revisión visual de catálogo, configurador, variantes del carrito, delivery, recojo y combos, en escritorio y móvil.
+- Las nueve nuevas fotografías referenciales se exportaron a WebP de 960×960. En móvil no se observaron imágenes rotas ni desborde horizontal; las imágenes fuera de la primera pantalla usan carga diferida.
+- Las tarjetas incorporan una entrada sutil con GSAP que solo anima transformación y opacidad y se desactiva cuando el dispositivo solicita movimiento reducido.
 
 ## Repetir
 
@@ -33,4 +35,4 @@ Revisión visual independiente aprobada para la fase de estructura. La carta con
 
 ## Límites
 
-La revisión de móvil utiliza emulación; teclado físico, zonas seguras y comportamiento táctil real deben comprobarse en un teléfono. No hay backend, pagos, inventario ni confirmación automática. El cliente revisa y envía su mensaje en WhatsApp; el restaurante confirma disponibilidad y delivery. Las fotos y la captura 360° de los platos se trabajarán en la siguiente fase.
+La revisión de móvil utiliza emulación; teclado físico, zonas seguras y comportamiento táctil real deben comprobarse en un teléfono. No hay backend, pagos, inventario ni confirmación automática. El cliente revisa y envía su mensaje en WhatsApp; el restaurante confirma disponibilidad y delivery. Las imágenes nuevas son referencias de categoría, no fotografías del plato real. Las fotografías definitivas y la captura 360° de cada plato siguen pendientes para una fase posterior.

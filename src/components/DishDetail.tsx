@@ -71,7 +71,15 @@ export function DishDetail({
           </div>
           {dish.image ? (
             <div className="config-photo">
-              <img src={dish.image} alt={dish.name} width="600" height="300" />
+              <img
+                src={dish.image}
+                alt={`${dish.imageIsReference ? "Foto referencial de " : ""}${dish.name}`}
+                width="600"
+                height="300"
+              />
+              {dish.imageIsReference ? (
+                <span className="reference-label">Foto referencial</span>
+              ) : null}
             </div>
           ) : (
             <div className="config-symbol">

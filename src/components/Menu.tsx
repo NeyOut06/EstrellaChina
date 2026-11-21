@@ -1,8 +1,13 @@
 import { ArrowDown, MagnifyingGlass, X } from "@phosphor-icons/react";
-import { useDeferredValue, useMemo, useState, useEffect } from "react";
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
+import { useDeferredValue, useMemo, useState, useEffect, useRef } from "react";
 import { categories, dishes, sections } from "../data/menu";
 import type { CategoryId, Dish, SectionId } from "../types/dish";
 import { DishCard } from "./DishCard";
+
+gsap.registerPlugin(useGSAP);
+
 const normalize = (value: string) =>
   value
     .normalize("NFD")
@@ -23,6 +28,7 @@ export function Menu({
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("menu");
   const [limit, setLimit] = useState(24);
+  const gridRef = useRef<HTMLDivElement>(null);
   const query = useDeferredValue(search);
   useEffect(() => {
     setCategory("todos");
@@ -52,6 +58,33 @@ export function Menu({
       result.sort((a, b) => a.name.localeCompare(b.name, "es"));
     return result;
   }, [available, category, query, sort]);
+  useGSAP(
+    () => {
+      if (!gridRef.current) return;
+      const media = gsap.matchMedia();
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          ".dish-card",
+          { autoAlpha: 0, y: 14, scale: 0.985 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.38,
+            ease: "power2.out",
+            stagger: { each: 0.025, from: "start", grid: "auto" },
+            clearProps: "transform,opacity,visibility",
+          },
+        );
+      });
+      return () => media.revert();
+    },
+    {
+      scope: gridRef,
+      dependencies: [section, category, query, sort, limit],
+      revertOnUpdate: true,
+    },
+  );
   function reset() {
     setCategory("todos");
     setSearch("");
@@ -89,7 +122,9 @@ export function Menu({
         <span className="sr-only">Buscar en {current.name}</span>
         <input
           type="search"
-          placeholder={`Buscar en ${current.name.toLowerCase()}`}
+          name="busqueda-carta"
+          autoComplete="off"
+          placeholder={`Buscar en ${current.name.toLowerCase()}…`}
           enterKeyHint="search"
           value={search}
           onChange={(event) => {
@@ -146,13 +181,17 @@ export function Menu({
       </div>
       {filtered.length ? (
         <>
-          <div className={`dish-grid${search !== query ? " filtering" : ""}`}>
-            {filtered.slice(0, limit).map((dish) => (
+          <div
+            ref={gridRef}
+            className={`dish-grid${search !== query ? " filtering" : ""}`}
+          >
+            {filtered.slice(0, limit).map((dish, index) => (
               <DishCard
                 key={dish.id}
                 dish={dish}
                 onExplore={onExplore}
                 onAdded={onAdded}
+                priority={index < 4}
               />
             ))}
           </div>

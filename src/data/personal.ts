@@ -1,4 +1,5 @@
 import type { CategoryId, Dish } from "../types/dish";
+import { categoryReferenceImages } from "./referenceImages";
 
 /** Personal menus transcribed from the two restaurant menu photographs. */
 type PersonalMenuRow = {
@@ -420,7 +421,8 @@ export const personalDishes: Dish[] = rows.map((row) => ({
   description: row.accompaniment
     ? "Incluye entrada y acompañamiento a elección, sin costo adicional."
     : "Incluye sopa wantán o wantán frito, sin costo adicional.",
-  image: row.image ?? "",
+  image: row.image ?? categoryReferenceImages[row.category],
+  imageIsReference: !row.image,
   ingredients: [],
   flavors: [],
   spice: row.badges?.includes("Picante") ? 2 : 0,

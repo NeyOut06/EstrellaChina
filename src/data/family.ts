@@ -3,7 +3,8 @@ import type { Dish } from "../types/dish";
 const familyBase = {
   section: "familiares" as const,
   category: "familiares" as const,
-  image: "",
+  image: "/images/referencia-familiares.webp",
+  imageIsReference: true,
   ingredients: [],
   flavors: [],
   spice: 0 as const,

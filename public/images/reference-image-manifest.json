@@ -1,0 +1,36 @@
+{
+  "createdAt": "2026-11-20",
+  "generator": "Codex built-in image generation",
+  "disclosure": "AI-generated category reference images; not photographs of Estrella China dishes.",
+  "sharedDirection": "High-end commercial chifa food photography on a warm cream stone tabletop with a restrained navy accent, bright diffused studio daylight, square crop, no text, logos, people or watermarks.",
+  "transformations": "Resized to 960x960 and converted to WebP at quality 82.",
+  "items": [
+    { "file": "referencia-pato.webp", "subject": "Roasted chifa duck" },
+    {
+      "file": "referencia-chancho.webp",
+      "subject": "Roasted pork with vegetables"
+    },
+    {
+      "file": "referencia-carnes.webp",
+      "subject": "Beef and vegetable stir-fry"
+    },
+    {
+      "file": "referencia-langostinos.webp",
+      "subject": "Shrimp and vegetable stir-fry"
+    },
+    {
+      "file": "referencia-pescados.webp",
+      "subject": "Boneless fish and vegetable stir-fry"
+    },
+    { "file": "referencia-plancha.webp", "subject": "Sizzling hot-plate beef" },
+    {
+      "file": "referencia-tortillas.webp",
+      "subject": "Chinese-style shrimp omelet"
+    },
+    {
+      "file": "referencia-vegetariana.webp",
+      "subject": "Vegetable and tofu stir-fry"
+    },
+    { "file": "referencia-familiares.webp", "subject": "Family chifa feast" }
+  ]
+}

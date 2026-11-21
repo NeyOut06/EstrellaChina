@@ -1,4 +1,5 @@
 import type { Dish } from "../types/dish";
+import { categoryReferenceImages } from "./referenceImages";
 
 /** Carta transcrita de las fotografías suministradas por el restaurante. */
 type Details = Partial<
@@ -34,7 +35,8 @@ function dish(
     price,
     category,
     description: "Plato a la carta.",
-    image: photos[id] ?? "",
+    image: photos[id] ?? categoryReferenceImages[category],
+    imageIsReference: !photos[id],
     ingredients: [],
     flavors: [],
     spice: 0,

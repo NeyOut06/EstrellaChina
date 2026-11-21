@@ -2180,6 +2180,23 @@ img {
 .dish-photo-button img[src*="chicha"] {
   object-position: center 58%;
 }
+.reference-label {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  padding: 4px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  background: rgba(29, 34, 59, 0.78);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
 .dish-media-identity {
   display: flex;
   align-items: center;
@@ -2365,6 +2382,7 @@ img {
   border: 1px solid var(--line);
 }
 .config-photo {
+  position: relative;
   height: 220px;
   overflow: hidden;
   background: #ede1d0;
@@ -2933,6 +2951,12 @@ button:active,
   .dish-badges > span {
     font-size: 9px;
     padding: 3px 6px;
+  }
+  .reference-label {
+    right: 6px;
+    bottom: 6px;
+    padding: 4px 6px;
+    font-size: 8px;
   }
   .card-price-note {
     font-size: 9px;

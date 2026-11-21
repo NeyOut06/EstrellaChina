@@ -43,6 +43,8 @@ export interface Dish {
   description: string;
   price: number;
   image: string;
+  /** True when the image represents the dish family, not the exact plating. */
+  imageIsReference?: boolean;
   category: CategoryId;
   ingredients: string[];
   flavors: string[];
