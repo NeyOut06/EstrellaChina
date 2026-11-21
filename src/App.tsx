@@ -13,15 +13,71 @@ import { Navbar } from "./components/Navbar";
 import { Menu } from "./components/Menu";
 import { DishDetail } from "./components/DishDetail";
 import { OrderPanel } from "./components/OrderPanel";
-import { Footer } from "./components/Footer";
+import { Footer, RestaurantStory } from "./components/Footer";
+import { BranchDialog } from "./components/BranchDialog";
+import { LegalPage, getLegalRoute, legalPaths } from "./components/LegalPages";
+import { getBranch, type BranchId } from "./data/branches";
+
+const branchStorageKey = "estrella-china-branch-v1";
+
+function readBranchId(): BranchId | undefined {
+  try {
+    return getBranch(sessionStorage.getItem(branchStorageKey))?.id;
+  } catch {
+    return undefined;
+  }
+}
+
+function currentLegalRoute() {
+  return getLegalRoute(location.pathname, location.hash);
+}
 
 export default function App() {
+  const [branchId, setBranchId] = useState(readBranchId);
+  const [branchOpen, setBranchOpen] = useState(false);
+  const [legalRoute, setLegalRoute] = useState(currentLegalRoute);
   const [selectedDish, setSelectedDish] = useState<Dish | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [section, setSection] = useState<SectionId>("menu");
   const [announcement, setAnnouncement] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const branchTrigger = useRef<HTMLButtonElement>(null);
   const { count } = useCart();
+  const branch = getBranch(branchId);
+
+  useEffect(() => {
+    function syncRoute() {
+      const route = currentLegalRoute();
+      if (route && location.pathname === "/") {
+        history.replaceState(null, "", legalPaths[route]);
+      }
+      setLegalRoute(route);
+    }
+    syncRoute();
+    window.addEventListener("hashchange", syncRoute);
+    window.addEventListener("popstate", syncRoute);
+    return () => {
+      window.removeEventListener("hashchange", syncRoute);
+      window.removeEventListener("popstate", syncRoute);
+    };
+  }, []);
+
+  function chooseBranch(id: BranchId) {
+    const next = getBranch(id);
+    if (!next) return;
+    setBranchId(next.id);
+    setBranchOpen(false);
+    try {
+      sessionStorage.setItem(branchStorageKey, next.id);
+    } catch {
+      // The branch remains active for the current page when storage is blocked.
+    }
+  }
+
+  function openCart() {
+    if (branch) setCartOpen(true);
+    else setBranchOpen(true);
+  }
   useEffect(
     () => () => {
       if (timer.current) clearTimeout(timer.current);
@@ -43,15 +99,23 @@ export default function App() {
           : "smooth",
       });
   }
+  if (legalRoute) return <LegalPage route={legalRoute} branch={branch ?? null} />;
+
   return (
     <div className="catalog-app">
-      <Navbar onCart={() => setCartOpen(true)} />
+      <Navbar
+        onCart={openCart}
+        branchName={branch?.name}
+        branchTrigger={branchTrigger}
+        onBranch={() => setBranchOpen(true)}
+      />
       <main>
         <section className="catalog-intro" id="inicio">
           <div>
             <h1>Elige tu antojo.</h1>
             <p>
-              <MapPin size={14} /> Chorrillos <span>·</span> Delivery y recojo
+              <MapPin size={14} aria-hidden="true" />
+              {branch && <>{branch.name} <span>·</span> </>}Delivery y recojo
             </p>
           </div>
           <span className="intro-signature">
@@ -66,14 +130,17 @@ export default function App() {
           onExplore={setSelectedDish}
           onAdded={added}
         />
-        <Footer />
+        <RestaurantStory />
       </main>
+      <Footer branch={branch ?? null} />
       <DishDetail
         dish={selectedDish}
         onClose={() => setSelectedDish(null)}
         onAdded={added}
       />
-      <OrderPanel open={cartOpen} onClose={() => setCartOpen(false)} />
+      {branch && (
+        <OrderPanel branch={branch} open={cartOpen} onClose={() => setCartOpen(false)} />
+      )}
       <div
         className={`toast glass${announcement ? " visible" : ""}`}
         role="status"
@@ -86,7 +153,7 @@ export default function App() {
             <button
               onClick={() => {
                 setSelectedDish(null);
-                setCartOpen(true);
+                openCart();
               }}
             >
               Ver pedido
@@ -118,7 +185,7 @@ export default function App() {
         </button>
         <button
           className="bottom-order"
-          onClick={() => setCartOpen(true)}
+          onClick={openCart}
           aria-label={`Abrir mi pedido, ${count} productos`}
         >
           <ShoppingBag size={23} />
@@ -126,6 +193,13 @@ export default function App() {
           <span>Pedido</span>
         </button>
       </nav>
+      <BranchDialog
+        open={!branch || branchOpen}
+        activeId={branch?.id}
+        onSelect={chooseBranch}
+        onCancel={() => setBranchOpen(false)}
+        onClosed={() => branchTrigger.current?.focus({ preventScroll: true })}
+      />
     </div>
   );
 }

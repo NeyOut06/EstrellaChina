@@ -4,7 +4,7 @@ Fuente: las dos fotografías de «Menú personal» enviadas por Kevin el 6 de no
 
 Todos los menús tienen una entrada obligatoria a elegir entre **sopa wantán** y **wantán frito**, sin recargo. Los platos de fondo tienen también una elección obligatoria y gratuita de **arroz blanco** o **porción de chaufa**. Chaufas, aeropuertos, combinados y platos de tallarín/fideo no reciben un segundo acompañamiento de arroz.
 
-La descripción no inventa ingredientes. Se conservan únicamente dos etiquetas explícitas de estas páginas: «Dulce» en Limonkay, cuya fuente dice «salsa de limón dulce», y «Picante» en Pollo picante. El valor interno `spice: 0` permite compatibilidad con el modelo anterior; no autoriza a mostrar «Sin picante» como una afirmación sobre el plato.
+La descripción no inventa ingredientes. Estas páginas identifican explícitamente la salsa dulce de Limonkay y el Pollo picante. También se muestran los sabores para los que existe un nombre coincidente con una preparación marcada en la carta o los combos (piña, Ti Pa Kay, chancho con tamarindo, Kam Lu Wantán y pollo cinco sabores), y los perfiles de Chijaukay, chaufa y pollo picante indicados en el encargo. El valor interno `spice: 0` no se presenta como un perfil de sabor.
 
 Las fotografías ya disponibles se asignan solo a nombres coincidentes. Son referencias existentes del prototipo, no nuevas fotografías del restaurante. Los demás registros dejan la imagen vacía para la etapa fotográfica posterior.
 

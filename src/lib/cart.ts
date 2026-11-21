@@ -3,6 +3,13 @@ import type { CartItem } from "../types/order";
 
 export const CART_STORAGE_KEY = "estrella-china-cart-v1";
 export const MAX_QUANTITY = 99;
+export const MAX_ITEM_NOTES_LENGTH = 140;
+
+export function normalizeItemNotes(value: unknown): string {
+  return typeof value === "string"
+    ? value.slice(0, MAX_ITEM_NOTES_LENGTH)
+    : "";
+}
 
 /** Resolve only options that exist in the current catalog; never trust stored prices. */
 export function normalizeSelections(
@@ -137,4 +144,50 @@ export function cartSubtotal(items: readonly CartItem[]): number {
 
 export function cartCount(items: readonly CartItem[]): number {
   return items.reduce((total, item) => total + item.quantity, 0);
+}
+
+export function resolveOrderItems(
+  items: readonly CartItem[],
+  catalog: readonly Dish[],
+): CartItem[] | null {
+  const dishes = new Map(catalog.map((dish) => [dish.id, dish]));
+  const resolved: CartItem[] = [];
+  const keys = new Set<string>();
+  for (const item of items) {
+    const dish = dishes.get(item?.dish?.id);
+    const quantity = item?.quantity;
+    if (
+      !dish || !Number.isSafeInteger(quantity) || quantity < 1 || quantity > MAX_QUANTITY
+    ) {
+      return null;
+    }
+    const selections = normalizeSelections(dish, item.selections);
+    const hasUnknownGroup = Object.keys(item.selections ?? {}).some(
+      (id) => !dish.choiceGroups?.some((group) => group.id === id),
+    );
+    if (!selections || hasUnknownGroup) return null;
+    const canonical = {
+      dish,
+      quantity,
+      selections,
+      notes: normalizeItemNotes(item.notes),
+    };
+    const key = cartItemKey(canonical);
+    if (keys.has(key)) return null;
+    keys.add(key);
+    resolved.push(canonical);
+  }
+  return resolved;
+}
+
+export function cartContainsOrder(
+  items: readonly CartItem[],
+  ordered: readonly CartItem[],
+): boolean {
+  const quantities = new Map(
+    items.map((item) => [cartItemKey(item), item.quantity]),
+  );
+  return ordered.length > 0 && ordered.every(
+    (item) => (quantities.get(cartItemKey(item)) ?? 0) >= item.quantity,
+  );
 }

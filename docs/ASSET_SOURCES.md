@@ -42,6 +42,8 @@ Se aplicaron orientación EXIF, reducción de tamaño y compresión WebP a todas
 
 `public/images/asset-manifest.json` contiene autor, página de origen y URL de licencia para mostrar créditos en el detalle de cada plato. `public/images/credits.html` es una página independiente de créditos; enlazar desde el pie de página.
 
+Los registros históricos de generación y edición están en `docs/artwork/provenance/` y quedan fuera de `dist`. El manifiesto público de referencias por plato se conserva en `public/images/reference-image-manifest.json`.
+
 ## Correspondencia gastronómica
 
 Se eligieron fuentes que identifican explícitamente cada plato chifa. No se ha etiquetado una fotografía de otro plato como Tipakay. `tallarin-saltado.webp` corresponde a tallarín saltado peruano; `pollo-chijaukay.webp` incluye una guarnición de chaufa. `pollo-cinco-sabores.webp` incluye chaufa y wantán al fondo. `chaufa-pollo.webp` corresponde a arroz chaufa en un chifa de Lima; el archivo de origen no precisa la proteína, por lo que es preferible utilizar `hero-chaufa-closeup.webp` como fotografía referencial del catálogo de arroces si se desea evitar precisión no documentada.

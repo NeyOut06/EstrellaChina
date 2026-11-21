@@ -1,0 +1,166 @@
+.mobile-catalog .search-field > svg {
+  flex: 0 0 auto;
+}
+
+.mobile-catalog .search-field input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.mobile-catalog .search-field button {
+  min-width: 44px;
+  margin-inline-end: -8px;
+  border-radius: 8px;
+  color: var(--ink);
+}
+
+.catalog-search-feedback:empty {
+  display: none;
+}
+
+.catalog-search-feedback {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  padding: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.catalog-correction,
+.catalog-alternate-sections button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 4px;
+  color: var(--red-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: 6px;
+  text-align: left;
+}
+
+.catalog-correction strong {
+  font-weight: 600;
+}
+
+.catalog-correction {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.catalog-alternate-sections {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+}
+
+.mobile-catalog .category-layout {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.mobile-catalog .category-layout .categories {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 4px;
+  overscroll-behavior-inline: contain;
+}
+
+.mobile-catalog .category-options {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 4px;
+  width: max-content;
+}
+
+.category-options .category:focus-visible {
+  outline-offset: -3px;
+}
+
+.category-arrow {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 8px;
+  color: var(--ink);
+}
+
+.category-arrow > svg {
+  width: 23px;
+  height: 23px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.category-arrow[aria-disabled="true"] {
+  opacity: .4;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .category-arrow[aria-disabled="false"]:hover > svg {
+    background: var(--cream);
+    color: var(--red-dark);
+  }
+}
+
+.flavor-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+.flavor-tags li {
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: #efe4d0;
+  color: #654922;
+  font-size: .6875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.flavor-tags .flavor-salado {
+  background: #e7e8ec;
+  color: var(--ink);
+}
+
+.flavor-tags .flavor-picante {
+  background: #f5e0da;
+  color: var(--red-dark);
+}
+
+.detail-copy .flavor-tags {
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.detail-copy .flavor-tags li {
+  padding: 4px 8px;
+  font-size: .75rem;
+}
+
+.config-image-note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: 1.5;
+}
+
+.mobile-catalog .catalog-footnote {
+  font-size: .75rem;
+}

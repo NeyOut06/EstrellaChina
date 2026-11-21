@@ -4,6 +4,8 @@ import type { Dish } from "../types/dish";
 import { useCart } from "../hooks/useCart";
 import { formatPrice } from "../lib/utils";
 import { categories } from "../data/menu";
+import { FlavorTags } from "./FlavorTags";
+
 export function DishCard({
   dish,
   onExplore,
@@ -49,9 +51,9 @@ export function DishCard({
         {dish.image ? (
           <img
             src={dish.image}
-            alt={`${dish.imageIsReference ? "Foto referencial de " : ""}${dish.name}`}
-            width="400"
-            height="320"
+            alt=""
+            width="600"
+            height="400"
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : "auto"}
             decoding="async"
@@ -72,18 +74,6 @@ export function DishCard({
             <small>Estrella China</small>
           </span>
         )}
-        {dish.imageIsReference ? (
-          <span className="reference-label">Foto referencial</span>
-        ) : null}
-        {dish.badges?.length ? (
-          <span className="dish-badges">
-            {dish.badges.map((badge) => (
-              <span key={badge} className={badge === "Picante" ? "spicy" : ""}>
-                {badge}
-              </span>
-            ))}
-          </span>
-        ) : null}
       </button>
       <div className="dish-card-content">
         <button className="dish-name" onClick={() => onExplore(dish)}>
@@ -100,11 +90,12 @@ export function DishCard({
                   ? "Personaliza tu plato"
                   : "A la carta"}
         </p>
+        <FlavorTags dish={dish} />
         {dish.pricingNote && (
           <p className="card-price-note">
             {dish.pricingNote.includes("Tarjeta")
               ? "Con Tarjeta Dcto."
-              : "Precio por confirmar"}
+              : dish.pricingNote}
           </p>
         )}
         <div className="dish-card-bottom">

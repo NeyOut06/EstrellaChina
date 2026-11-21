@@ -1,5 +1,7 @@
 # Imágenes referenciales generadas para el catálogo
 
+Este documento conserva el registro histórico de las referencias por categoría. Las imágenes de las fichas actuales se describen en [Fotos por plato](FOTOS_POR_PLATO.md).
+
 Generadas el 20 de noviembre de 2026 mediante la herramienta integrada de generación de imágenes de Codex. Su uso es exclusivamente referencial: no son fotografías de platos preparados por Estrella China.
 
 ## Dirección visual compartida

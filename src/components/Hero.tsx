@@ -6,10 +6,12 @@ export function Hero({
   featured,
   immersive,
   onExplore,
+  branchName,
 }: {
   featured: Dish;
   immersive?: Dish;
   onExplore: (dish: Dish) => void;
+  branchName?: string;
 }) {
   return (
     <section className="hero" id="inicio" aria-labelledby="hero-title">
@@ -35,7 +37,7 @@ export function Hero({
         </div>
         <div className="hero-location">
           <MapPin size={17} />
-          <span>Chorrillos, Lima <b>·</b> Delivery y recojo</span>
+          <span>{branchName && <>{branchName} <b>·</b> </>}Delivery y recojo</span>
         </div>
       </div>
       <div className="hero-stage">
@@ -61,7 +63,6 @@ export function Hero({
           </span>
           <b>
             {formatPrice(featured.price)}
-            <small>precio de demostración</small>
           </b>
           <ArrowUpRight size={20} />
         </button>

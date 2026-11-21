@@ -1,18 +1,148 @@
-import { ArrowDown, MagnifyingGlass, X } from "@phosphor-icons/react";
+import {
+  ArrowDown,
+  ArrowRight,
+  CaretLeft,
+  CaretRight,
+  MagnifyingGlass,
+  X,
+} from "@phosphor-icons/react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
-import { useDeferredValue, useMemo, useState, useEffect, useRef } from "react";
+import { useCallback, useDeferredValue, useEffect, useId, useMemo, useRef, useState } from "react";
 import { categories, dishes, sections } from "../data/menu";
-import type { CategoryId, Dish, SectionId } from "../types/dish";
+import { createCatalogSearch, normalizeSearch } from "../lib/catalogSearch";
+import type { Category, Dish, SectionId } from "../types/dish";
 import { DishCard } from "./DishCard";
+import "./Catalog.css";
 
 gsap.registerPlugin(useGSAP);
 
-const normalize = (value: string) =>
-  value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
+const searchCatalog = createCatalogSearch(dishes);
+const pageSize = 24;
+const initialFilters = (section: SectionId, search = "") => ({
+  section,
+  category: "todos" as Category["id"],
+  search,
+  limit: pageSize,
+});
+
+function scrollBehavior(): ScrollBehavior {
+  return matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+}
+
+function CategoryPicker({
+  options,
+  selected,
+  onSelect,
+}: {
+  options: Category[];
+  selected: Category["id"];
+  onSelect: (category: Category["id"]) => void;
+}) {
+  const groupId = useId();
+  const layoutRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const optionsRef = useRef<HTMLDivElement>(null);
+  const [{ overflow, left, right }, setEdges] = useState({ overflow: false, left: false, right: false });
+
+  const updateEdges = useCallback(() => {
+    const layout = layoutRef.current;
+    const track = trackRef.current;
+    const content = optionsRef.current;
+    if (!layout || !track || !content) return;
+    const next = {
+      overflow: content.offsetWidth + 8 > layout.clientWidth + 1,
+      left: track.scrollLeft > 1,
+      right: track.scrollLeft + track.clientWidth < track.scrollWidth - 1,
+    };
+    setEdges((previous) => (
+      previous.overflow === next.overflow && previous.left === next.left && previous.right === next.right
+        ? previous
+        : next
+    ));
+  }, []);
+
+  useEffect(() => {
+    const observer = new ResizeObserver(updateEdges);
+    [layoutRef.current, trackRef.current, optionsRef.current].forEach((element) => {
+      if (element) observer.observe(element);
+    });
+    updateEdges();
+    return () => observer.disconnect();
+  }, [updateEdges]);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    const active = optionsRef.current?.querySelector("button.active");
+    if (!track || !active) return;
+    const trackBox = track.getBoundingClientRect();
+    const buttonBox = active.getBoundingClientRect();
+    const inset = 4;
+    const delta = buttonBox.left < trackBox.left + inset
+      ? buttonBox.left - trackBox.left - inset
+      : Math.max(0, buttonBox.right - trackBox.right + inset);
+    if (delta) track.scrollBy({ left: delta, behavior: scrollBehavior() });
+  }, [selected, overflow]);
+
+  function move(direction: -1 | 1) {
+    const track = trackRef.current;
+    if (!track || !(direction < 0 ? left : right)) return;
+    track.scrollBy({ left: direction * track.clientWidth * 0.75, behavior: scrollBehavior() });
+  }
+
+  return (
+    <div className="category-bar">
+      <div ref={layoutRef} className="category-layout">
+        {overflow && (
+          <button
+            type="button"
+            className="category-arrow"
+            aria-label="Desplazar categorías a la izquierda"
+            aria-controls={groupId}
+            aria-disabled={!left}
+            onClick={() => move(-1)}
+          >
+            <CaretLeft size={16} aria-hidden="true" />
+          </button>
+        )}
+        <div
+          ref={trackRef}
+          id={groupId}
+          className="categories"
+          onScroll={updateEdges}
+          role="group"
+          aria-label="Categorías"
+        >
+          <div className="category-options" ref={optionsRef}>
+            {options.map((cat) => (
+              <button
+                type="button"
+                key={cat.id}
+                className={`category${selected === cat.id ? " active" : ""}`}
+                aria-pressed={selected === cat.id}
+                onClick={() => onSelect(cat.id)}
+              >
+                {cat.name}
+              </button>
+            ))}
+          </div>
+        </div>
+        {overflow && (
+          <button
+            type="button"
+            className="category-arrow"
+            aria-label="Desplazar categorías a la derecha"
+            aria-controls={groupId}
+            aria-disabled={!right}
+            onClick={() => move(1)}
+          >
+            <CaretRight size={16} aria-hidden="true" />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
 export function Menu({
   section,
   onSectionChange,
@@ -24,40 +154,41 @@ export function Menu({
   onExplore: (dish: Dish) => void;
   onAdded: (name: string) => void;
 }) {
-  const [category, setCategory] = useState<CategoryId | "todos">("todos");
-  const [search, setSearch] = useState("");
+  const [filters, setFilters] = useState(() => initialFilters(section));
+  if (filters.section !== section) setFilters(initialFilters(section));
+  const { category, search, limit } = filters;
   const [sort, setSort] = useState("menu");
-  const [limit, setLimit] = useState(24);
   const gridRef = useRef<HTMLDivElement>(null);
+  const searchField = useRef<HTMLInputElement>(null);
+  const searchId = useId();
   const query = useDeferredValue(search);
-  useEffect(() => {
-    setCategory("todos");
-    setLimit(24);
-    setSearch("");
-  }, [section]);
   const current = sections.find((item) => item.id === section)!;
   const available = useMemo(
     () => dishes.filter((dish) => dish.section === section),
     [section],
   );
-  const currentCategories = categories.filter(
-    (cat) =>
+  const currentCategories = useMemo(
+    () => categories.filter((cat) =>
       cat.id === "todos" || available.some((dish) => dish.category === cat.id),
+    ),
+    [available],
   );
+  const { matches, suggestion } = useMemo(() => searchCatalog(query), [query]);
+  const isSearching = Boolean(normalizeSearch(query));
+  const otherSections = isSearching
+    ? sections.filter((item) => item.id !== section && matches.some((dish) => dish.section === item.id))
+    : [];
   const filtered = useMemo(() => {
-    const result = available.filter(
+    const result = matches.filter(
       (dish) =>
-        (category === "todos" || dish.category === category) &&
-        normalize(
-          `${dish.name} ${dish.code ?? ""} ${dish.description} ${(dish.included ?? []).join(" ")}`,
-        ).includes(normalize(query.trim())),
+        dish.section === section && (category === "todos" || dish.category === category),
     );
     if (sort === "price-up") result.sort((a, b) => a.price - b.price);
     if (sort === "price-down") result.sort((a, b) => b.price - a.price);
     if (sort === "name")
       result.sort((a, b) => a.name.localeCompare(b.name, "es"));
     return result;
-  }, [available, category, query, sort]);
+  }, [matches, section, category, sort]);
   useGSAP(
     () => {
       if (!gridRef.current) return;
@@ -86,9 +217,10 @@ export function Menu({
     },
   );
   function reset() {
-    setCategory("todos");
-    setSearch("");
-    setLimit(24);
+    setFilters(initialFilters(section));
+  }
+  function setQuery(value: string) {
+    setFilters((previous) => ({ ...previous, search: value, limit: pageSize }));
   }
   return (
     <section
@@ -117,45 +249,75 @@ export function Menu({
           {filtered.length} {filtered.length === 1 ? "opción" : "opciones"}
         </span>
       </div>
-      <label className="search-field">
-        <MagnifyingGlass size={20} />
-        <span className="sr-only">Buscar en {current.name}</span>
+      <div className="search-field">
+        <MagnifyingGlass size={20} aria-hidden="true" />
+        <label htmlFor={searchId} className="sr-only">Buscar en {current.name}</label>
         <input
+          ref={searchField}
+          id={searchId}
           type="search"
           name="busqueda-carta"
           autoComplete="off"
+          maxLength={80}
           placeholder={`Buscar en ${current.name.toLowerCase()}…`}
           enterKeyHint="search"
           value={search}
-          onChange={(event) => {
-            setSearch(event.target.value);
-            setLimit(24);
-          }}
+          onChange={(event) => setQuery(event.target.value)}
         />
         {search && (
-          <button aria-label="Borrar búsqueda" onClick={() => setSearch("")}>
-            <X size={18} />
+          <button
+            type="button"
+            aria-label="Borrar búsqueda"
+            onClick={() => {
+              setQuery("");
+              searchField.current?.focus();
+            }}
+          >
+            <X size={18} aria-hidden="true" />
           </button>
         )}
-      </label>
-      {currentCategories.length > 2 && (
-        <div className="category-bar">
-          <div className="categories" aria-label="Categorías">
-            {currentCategories.map((cat) => (
+      </div>
+      <div className="catalog-search-feedback" aria-live="polite">
+        {suggestion && (
+          <button
+            type="button"
+            className="catalog-correction"
+            onClick={() => {
+              setQuery(suggestion);
+              searchField.current?.focus();
+            }}
+          >
+            ¿Quisiste decir <strong>{suggestion}</strong>?
+          </button>
+        )}
+        {otherSections.length > 0 && (
+          <div className="catalog-alternate-sections">
+            <span>Ver resultados en</span>
+            {otherSections.map((item) => (
               <button
-                key={cat.id}
-                className={`category${category === cat.id ? " active" : ""}`}
-                aria-pressed={category === cat.id}
+                type="button"
+                key={item.id}
                 onClick={() => {
-                  setCategory(cat.id);
-                  setLimit(24);
+                  setFilters(initialFilters(item.id, search));
+                  onSectionChange(item.id);
+                  searchField.current?.focus({ preventScroll: true });
                 }}
               >
-                {cat.name}
+                {item.name} <ArrowRight size={13} aria-hidden="true" />
               </button>
             ))}
           </div>
-        </div>
+        )}
+      </div>
+      {currentCategories.length > 2 && (
+        <CategoryPicker
+          key={section}
+          options={currentCategories}
+          selected={category}
+          onSelect={(next) =>
+            setFilters((previous) => ({ ...previous, category: next, limit: pageSize }))
+          }
+        />
       )}
       <div className="catalog-utility">
         <span>
@@ -191,14 +353,14 @@ export function Menu({
                 dish={dish}
                 onExplore={onExplore}
                 onAdded={onAdded}
-                priority={index < 4}
+                priority={index < 2}
               />
             ))}
           </div>
           {limit < filtered.length && (
             <button
               className="load-more button-secondary"
-              onClick={() => setLimit((value) => value + 24)}
+              onClick={() => setFilters((previous) => ({ ...previous, limit: previous.limit + pageSize }))}
             >
               Ver más platos{" "}
               <span>
@@ -211,18 +373,15 @@ export function Menu({
       ) : (
         <div className="no-results">
           <MagnifyingGlass size={32} />
-          <h3>No encontramos ese plato</h3>
-          <p>
-            Prueba otro nombre o vuelve a todas las opciones de esta sección.
-          </p>
+          <h3>No encontramos ese plato.</h3>
+          <p>Prueba otro nombre o explora nuestra carta.</p>
           <button className="button-secondary" onClick={reset}>
             Ver todas las opciones
           </button>
         </div>
       )}
       <p className="catalog-footnote">
-        Precios según la carta del restaurante. Confirma disponibilidad al
-        pedir. Las fotografías disponibles son referenciales.
+        Las imágenes de los platos son referenciales.
       </p>
     </section>
   );

@@ -42,8 +42,8 @@ export interface Dish {
   name: string;
   description: string;
   price: number;
-  image: string;
-  /** True when the image represents the dish family, not the exact plating. */
+  image?: string;
+  /** Illustrative photo covered by the catalog's reference notice. */
   imageIsReference?: boolean;
   category: CategoryId;
   ingredients: string[];

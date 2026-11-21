@@ -1,6 +1,12 @@
-import { ArrowUpRight, ShoppingBag } from "@phosphor-icons/react";
+import { ArrowUpRight, CaretDown, MapPin, ShoppingBag } from "@phosphor-icons/react";
+import type { RefObject } from "react";
 import { useCart } from "../hooks/useCart";
-export function Navbar({ onCart }: { onCart: () => void }) {
+export function Navbar({ onCart, onBranch, branchName, branchTrigger }: {
+  onCart: () => void;
+  onBranch: () => void;
+  branchName?: string;
+  branchTrigger: RefObject<HTMLButtonElement | null>;
+}) {
   const { count } = useCart();
   return (
     <header className="site-header">
@@ -17,9 +23,21 @@ export function Navbar({ onCart }: { onCart: () => void }) {
           />
         </a>
         <div className="nav-actions">
-          <a className="nav-location" href="#visitanos">
-            Visítanos <ArrowUpRight size={15} />
+          <a className="nav-location branch-visit" href="#visitanos">
+            Visítanos <ArrowUpRight size={15} aria-hidden="true" />
           </a>
+          <button
+            type="button"
+            className="branch-trigger"
+            ref={branchTrigger}
+            onClick={onBranch}
+            aria-haspopup="dialog"
+            aria-label={branchName ? `Cambiar sede. Sede actual: ${branchName}` : "Elegir sede"}
+          >
+            <MapPin size={17} aria-hidden="true" />
+            <span>{branchName ?? "Sede"}</span>
+            <CaretDown size={14} aria-hidden="true" />
+          </button>
           <button
             className="cart-trigger"
             onClick={onCart}

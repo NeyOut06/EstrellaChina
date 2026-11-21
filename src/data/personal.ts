@@ -1,5 +1,4 @@
 import type { CategoryId, Dish } from "../types/dish";
-import { categoryReferenceImages } from "./referenceImages";
 
 /** Personal menus transcribed from the two restaurant menu photographs. */
 type PersonalMenuRow = {
@@ -8,7 +7,6 @@ type PersonalMenuRow = {
   price: number;
   category: CategoryId;
   accompaniment: boolean;
-  image?: string;
   badges?: Dish["badges"];
   notes?: string;
 };
@@ -47,7 +45,6 @@ const rows: PersonalMenuRow[] = [
     price: 21,
     category: "pollos",
     accompaniment: true,
-    image: "/images/pollo-chijaukay.webp",
   },
   {
     code: "03",
@@ -146,7 +143,6 @@ const rows: PersonalMenuRow[] = [
     price: 23,
     category: "especiales",
     accompaniment: true,
-    image: "/images/kam-lu-wantan.webp",
   },
   {
     code: "17",
@@ -220,7 +216,6 @@ const rows: PersonalMenuRow[] = [
     price: 21,
     category: "chaufas",
     accompaniment: false,
-    image: "/images/chaufa-especial.webp",
   },
   {
     code: "27",
@@ -242,7 +237,6 @@ const rows: PersonalMenuRow[] = [
     price: 21,
     category: "tallarines",
     accompaniment: false,
-    image: "/images/tallarin-saltado.webp",
   },
   {
     code: "30",
@@ -257,7 +251,6 @@ const rows: PersonalMenuRow[] = [
     price: 21,
     category: "aeropuerto",
     accompaniment: false,
-    image: "/images/aeropuerto.webp",
   },
   {
     code: "32",
@@ -272,7 +265,6 @@ const rows: PersonalMenuRow[] = [
     price: 26,
     category: "pollos",
     accompaniment: true,
-    image: "/images/pollo-cinco-sabores.webp",
   },
   {
     code: "34",
@@ -385,7 +377,6 @@ const rows: PersonalMenuRow[] = [
     price: 18,
     category: "chaufas",
     accompaniment: false,
-    image: "/images/chaufa-pollo-closeup.webp",
   },
   {
     code: "50",
@@ -407,7 +398,6 @@ const rows: PersonalMenuRow[] = [
     price: 19,
     category: "tallarines",
     accompaniment: false,
-    image: "/images/tallarin-saltado.webp",
   },
 ];
 
@@ -421,8 +411,6 @@ export const personalDishes: Dish[] = rows.map((row) => ({
   description: row.accompaniment
     ? "Incluye entrada y acompañamiento a elección, sin costo adicional."
     : "Incluye sopa wantán o wantán frito, sin costo adicional.",
-  image: row.image ?? categoryReferenceImages[row.category],
-  imageIsReference: !row.image,
   ingredients: [],
   flavors: [],
   spice: row.badges?.includes("Picante") ? 2 : 0,

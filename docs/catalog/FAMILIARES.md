@@ -21,4 +21,4 @@ En 10B, 10C y 10D la primera línea impresa puede resultar ambigua por la coma e
 
 El 10D conserva las cantidades impresas: 10 uñas de cangrejo y 10 arroces chaufa especiales. No se han inferido cantidades para las demás preparaciones ni personas adicionales. Los tamaños «grande», «familiar» y «sopera» se mantienen cuando aparecen en la fuente.
 
-No se asigna «dulce», «salado» ni «sin picante» a un combo completo. Las indicaciones expresas de dulzor se conservan junto al componente correspondiente. No se han inventado ingredientes ni fotografías: `image` queda vacío para esta etapa de estructura, y las futuras imágenes o vistas 360° se incorporarán después.
+No se asigna un perfil de sabor a un combo completo. Las indicaciones expresas de dulzor se conservan junto al componente correspondiente. Las recreaciones muestran una combinación de las alternativas permitidas y se registran en el [inventario de fotos](../FOTOS_POR_PLATO.md).

@@ -5,6 +5,8 @@ import { useCart } from "../hooks/useCart";
 import { formatPrice } from "../lib/utils";
 import { itemUnitPrice, normalizeSelections } from "../lib/cart";
 import { useDialogMotion } from "../hooks/useDialogMotion";
+import { FlavorTags } from "./FlavorTags";
+
 export function DishDetail({
   dish,
   onClose,
@@ -73,13 +75,11 @@ export function DishDetail({
             <div className="config-photo">
               <img
                 src={dish.image}
-                alt={`${dish.imageIsReference ? "Foto referencial de " : ""}${dish.name}`}
-                width="600"
-                height="300"
+                alt={dish.name}
+                width="960"
+                height="640"
+                decoding="async"
               />
-              {dish.imageIsReference ? (
-                <span className="reference-label">Foto referencial</span>
-              ) : null}
             </div>
           ) : (
             <div className="config-symbol">
@@ -97,12 +97,9 @@ export function DishDetail({
                   : "A la carta"}
             </p>
             <p className="detail-description">{dish.description}</p>
-            {dish.badges?.length ? (
-              <div className="detail-badges">
-                {dish.badges.map((badge) => (
-                  <span key={badge}>{badge}</span>
-                ))}
-              </div>
+            <FlavorTags dish={dish} />
+            {dish.image && dish.imageIsReference ? (
+              <p className="config-image-note">Imagen referencial del plato.</p>
             ) : null}
             {dish.included?.length ? (
               <div className="config-included">

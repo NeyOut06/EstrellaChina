@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://estrellachina.pages.dev/sitemap.xml

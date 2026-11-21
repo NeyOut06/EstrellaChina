@@ -29,7 +29,7 @@ Las variantes de cantidad se conservan como opciones de un producto, no como tar
 - Sopas y arroz con dos precios: elección obligatoria de porción personal o familiar. El importe base es personal; la diferencia familiar proviene de la misma fila.
 - Sopa Sa Ho Fan y sopa May Fan: carne de res o pollo, ambas al precio impreso.
 - Tallarines de la sección correspondiente: saltado o crocante (+S/ 2), y extras independientes de champiñón (+S/ 5), huevo de codorniz (+S/ 4) y Wand Yi (+S/ 8). Ningún extra se cobra sin elegirlo.
-- El catálogo guarda `Dulce` únicamente donde la foto lo indica. No añade `Salado` ni `Sin picante` a todos los platos. Curry no se ha clasificado automáticamente como picante.
+- El catálogo conserva `Dulce` donde la carta lo indica y en las preparaciones coincidentes con menús que la documentan (Limón Kay y pollo cinco sabores). El perfil salado se indica en los chaufas y Chi Jau Kay, según el encargo. Los combinados con Chi Jau Kay y Ti Pa Kay reúnen los perfiles de sus componentes. El curry y las salsas ambiguas siguen sin clasificación automática.
 - Se conserva la categoría impresa «Comida vegetariana», que incluye «Verdura con salsa de ostión». Eso no constituye una declaración de dieta vegana ni de alérgenos.
 - No se añaden ingredientes que no aparezcan en el nombre. Los campos de ingredientes permanecen vacíos para completarlos con información confirmada.
 - Se reutilizan fotografías referenciales existentes solamente en coincidencias directas; el resto tiene imagen vacía para la siguiente fase fotográfica. No se añaden modelos 360°.

@@ -2,6 +2,9 @@ import { test, expect, type Locator, type Page } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 
+const cartStorageKey = "estrella-china-cart-v1";
+const pendingOrderKey = "estrella-china-whatsapp-pending-v2";
+
 const evidence = path.resolve(
   process.env.QA_ARTIFACT_DIR || ".impeccable/review-catalog",
 );
@@ -11,7 +14,13 @@ async function openCatalog(page: Page) {
   const modelRequests: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.addInitScript(() => {
-    window.open = () => null;
+    window.open = (url) => {
+      document.documentElement.dataset.whatsappOpens = String(
+        Number(document.documentElement.dataset.whatsappOpens ?? 0) + 1,
+      );
+      document.documentElement.dataset.whatsappUrl = String(url);
+      return null;
+    };
   });
   await page
     .context()
@@ -23,6 +32,8 @@ async function openCatalog(page: Page) {
     return route.abort();
   });
   await page.goto("/");
+  await page.getByRole("button", { name: "Chorrillos Delivery y recojo", exact: true }).click();
+  await expect(page.locator(".branch-dialog")).not.toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Elige tu antojo.",
   );
@@ -82,6 +93,9 @@ async function preparedMessage(page: Page): Promise<string> {
     .getByRole("link", { name: "Abrir WhatsApp", exact: true })
     .getAttribute("href");
   const target = new URL(href!);
+  expect(await page.locator("html").getAttribute("data-whatsapp-url")).toBe(
+    href,
+  );
   expect(target.origin).toBe("https://wa.me");
   expect(target.pathname).toBe("/51927038094");
   return target.searchParams.get("text")!;
@@ -126,7 +140,7 @@ test("catalog sections, search, ordering, pagination and two mobile columns", as
   await page.getByRole("searchbox").fill("plato-inexistente-xyz");
   await expect(
     page.getByRole("heading", {
-      name: "No encontramos ese plato",
+      name: "No encontramos ese plato.",
       exact: true,
     }),
   ).toBeVisible();
@@ -229,7 +243,7 @@ test("personal-menu choices stay distinct through persistence, delivery and pick
   await soup.getByRole("button", { name: /^Aumentar cantidad de/ }).click();
   await expect(soup.locator(".quantity-value")).toHaveText("2");
   await expect(wonton.locator(".quantity-value")).toHaveText("1");
-  await expect(panel.locator(".grand-total")).toContainText("63.00");
+  await expect(panel.locator(".grand-total")).toContainText("67.00");
   await capture(page, `cart-variants-${info.project.name}`);
   await panel
     .getByRole("button", { name: "Cerrar pedido", exact: true })
@@ -255,8 +269,11 @@ test("personal-menu choices stay distinct through persistence, delivery and pick
     }),
   ).toBeVisible();
   await expect(
-    panel.getByText("Escribe el distrito de entrega.", { exact: true }),
+    panel.getByText("Selecciona uno de los distritos de entrega.", {
+      exact: true,
+    }),
   ).toBeVisible();
+  await expect(page.locator("html")).not.toHaveAttribute("data-whatsapp-opens");
   await panel
     .getByRole("textbox", { name: "Tu nombre", exact: true })
     .fill("Cliente de prueba");
@@ -267,39 +284,39 @@ test("personal-menu choices stay distinct through persistence, delivery and pick
     .getByRole("textbox", { name: "Dirección de entrega", exact: true })
     .fill("Calle de prueba 123");
   await panel
-    .getByRole("textbox", { name: "Distrito", exact: true })
-    .fill("Chorrillos");
+    .getByRole("combobox", { name: "Distrito", exact: true })
+    .selectOption("Chorrillos");
   await capture(page, `checkout-delivery-${info.project.name}`);
   const delivery = await preparedMessage(page);
   for (const text of [
-    "Modalidad: DELIVERY",
+    "*MODALIDAD:* DELIVERY",
     "Dirección: Calle de prueba 123",
-    "2 x Pollo chijaukay - S/ 42.00",
-    "1 x Pollo chijaukay - S/ 21.00",
-    "Elige tu entrada: Sopa wantán",
-    "Elige tu entrada: Wantán frito",
-    "Elige tu acompañamiento: Arroz blanco",
-    "Elige tu acompañamiento: Porción de chaufa",
-    "Total de productos: S/ 63.00",
+    "Cantidad: 2\nEntrada: Sopa wantán\nAcompañamiento: Arroz blanco\nPrecio: S/ 42.00",
+    "Cantidad: 1\nEntrada: Wantán frito\nAcompañamiento: Porción de chaufa\nPrecio: S/ 21.00",
+    "Subtotal: S/ 63.00",
+    "Delivery: S/ 4.00",
+    "*TOTAL: S/ 67.00*",
   ])
     expect(delivery).toContain(text);
+  await panel.getByRole("button", { name: "Aún no lo envié" }).click();
   await panel
     .getByRole("button", { name: "Recojo en local", exact: true })
     .click();
   await expect(
-    panel.locator('input[name="address"], input[name="district"]'),
+    panel.locator('[name="address"], [name="district"], [name="reference"]'),
   ).toHaveCount(0);
   await capture(page, `checkout-pickup-${info.project.name}`);
   const pickup = await preparedMessage(page);
   for (const text of [
-    "Modalidad: RECOJO EN LOCAL",
+    "*MODALIDAD: RECOJO EN LOCAL*",
     "Sopa wantán",
     "Wantán frito",
-    "Total de productos: S/ 63.00",
+    "*TOTAL: S/ 63.00*",
   ])
     expect(pickup).toContain(text);
   expect(pickup).not.toContain("Calle de prueba 123");
-  expect(pickup).not.toContain("Costo de delivery:");
+  expect(pickup).not.toContain("Delivery:");
+  await panel.getByRole("button", { name: "Aún no lo envié" }).click();
   await panel
     .getByRole("button", { name: "Volver a mi pedido", exact: true })
     .click();
@@ -379,7 +396,7 @@ test("carta portions, noodle extras and family alternatives preserve prices and 
   await page.locator(".cart-trigger").click();
   const panel = page.locator(".order-panel");
   await expect(panel.locator(".cart-item")).toHaveCount(3);
-  await expect(panel.locator(".grand-total")).toContainText("408.00");
+  await expect(panel.locator(".grand-total")).toContainText("412.00");
   const familyLine = panel
     .locator(".cart-item")
     .filter({ hasText: "Menú familiar 10B" });
@@ -409,19 +426,213 @@ test("carta portions, noodle extras and family alternatives preserve prices and 
     .fill("900000000");
   const message = await preparedMessage(page);
   for (const text of [
-    "Elige la porción: Familiar",
-    "Tallarín crocante (+S/ 2.00)",
-    "Agregar champiñón (+S/ 5.00)",
-    "Agregar huevo de codorniz (+S/ 4.00)",
-    "Agregar Wand Yi (+S/ 8.00)",
-    "Elige tu entrada: Tallarín con chancho familiar",
+    "Porción: Familiar",
+    "Tallarín crocante",
+    "Agregar champiñón",
+    "Agregar huevo de codorniz",
+    "Agregar Wand Yi",
+    "Entrada: Tallarín con chancho familiar",
     "Precio con Tarjeta Dcto. Estrella China.",
-    "Total de productos: S/ 408.00",
+    "*TOTAL: S/ 408.00*",
   ])
     expect(message).toContain(text);
   await panel
     .getByRole("button", { name: "Cerrar pedido", exact: true })
     .click();
+  await expect(panel).not.toBeVisible();
+  await verify();
+});
+
+test("delivery has four fixed districts and rejects a tampered district", async ({
+  page,
+}) => {
+  const verify = await openCatalog(page);
+  const dialog = await openDish(page, "menu-02");
+  await dialog.getByRole("radio", { name: /^Sopa wantán/ }).check();
+  await dialog.getByRole("radio", { name: /^Porción de chaufa/ }).check();
+  await addConfigured(page, dialog);
+  await page.locator(".cart-trigger").click();
+  const panel = page.locator(".order-panel");
+  await expect(panel.locator(".grand-total")).toContainText("25.00");
+  await panel.getByRole("button", { name: "Continuar con mi pedido" }).click();
+  await panel
+    .getByRole("textbox", { name: "Tu nombre", exact: true })
+    .fill("Cliente de prueba");
+  await panel
+    .getByRole("textbox", { name: "Celular", exact: true })
+    .fill("900000000");
+  await panel
+    .getByRole("textbox", { name: "Dirección de entrega", exact: true })
+    .fill("Calle de prueba 123");
+  const district = panel.getByRole("combobox", {
+    name: "Distrito",
+    exact: true,
+  });
+  const allowed = ["Chorrillos", "Barranco", "Santiago de Surco", "Miraflores"];
+  await expect(district.locator("option:not([disabled])")).toHaveText(allowed);
+  await district.evaluate((node: HTMLSelectElement) => {
+    node.add(new Option("San Isidro", "San Isidro"));
+    node.value = "San Isidro";
+    node.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await panel
+    .getByRole("button", { name: "Confirmar pedido en WhatsApp" })
+    .click();
+  await expect(
+    panel.getByText("Selecciona uno de los distritos de entrega.", {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(page.locator("html")).not.toHaveAttribute("data-whatsapp-opens");
+  for (const name of allowed) {
+    await district.selectOption(name);
+    await expect(panel.locator(".order-summary")).toContainText(name);
+    await expect(panel.locator(".grand-total")).toContainText("25.00");
+    const message = await preparedMessage(page);
+    expect(message).toContain(`Distrito: ${name}\n`);
+    expect(message).toContain(
+      "Subtotal: S/ 21.00\nDelivery: S/ 4.00\n*TOTAL: S/ 25.00*",
+    );
+    await panel.getByRole("button", { name: "Aún no lo envié" }).click();
+  }
+  await Promise.all([
+    page.waitForURL(/\/politica-de-privacidad$/, { waitUntil: "load" }),
+    panel.getByRole("link", { name: "Política de privacidad" }).click(),
+  ]);
+  await expect(page.getByRole("heading", { name: "Política de privacidad", exact: true })).toBeVisible();
+  await expect(panel).not.toBeVisible();
+  await verify();
+});
+
+test("WhatsApp cancellation preserves the cart and confirmation resets only that order", async ({
+  page,
+}, info) => {
+  const verify = await openCatalog(page);
+  async function addChijaukay() {
+    const dialog = await openDish(page, "menu-02");
+    await dialog.getByRole("radio", { name: /^Sopa wantán/ }).check();
+    await dialog.getByRole("radio", { name: /^Arroz blanco/ }).check();
+    await addConfigured(page, dialog);
+  }
+  await addChijaukay();
+  await page.locator(".cart-trigger").click();
+  const panel = page.locator(".order-panel");
+  await panel.getByText("Agregar observación", { exact: true }).click();
+  await panel
+    .getByRole("textbox", { name: /^Observación para Pollo chijaukay/ })
+    .fill("Salsa aparte");
+  await panel.getByRole("button", { name: "Continuar con mi pedido" }).click();
+  await panel
+    .getByRole("button", { name: "Recojo en local", exact: true })
+    .click();
+  await panel
+    .getByRole("textbox", { name: "Tu nombre", exact: true })
+    .fill("Primer cliente");
+  await panel
+    .getByRole("textbox", { name: "Celular", exact: true })
+    .fill("900000000");
+  await panel
+    .getByRole("textbox", { name: /Observaciones del pedido/ })
+    .fill("Cubiertos para dos");
+  await panel.getByText("Ver mis 1 producto", { exact: true }).click();
+  await expect(panel.locator(".checkout-order-details")).toContainText(
+    "Salsa aparte",
+  );
+  await page.evaluate(() =>
+    window.localStorage.setItem("unrelated-preference", "kept"),
+  );
+  await panel.locator("form").evaluate((form: HTMLFormElement) => {
+    form.requestSubmit();
+    form.requestSubmit();
+  });
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-whatsapp-opens",
+    "1",
+  );
+  await expect(
+    panel.getByRole("heading", { name: "¿Ya enviaste tu pedido?" }),
+  ).toBeVisible();
+  const href = await panel
+    .getByRole("link", { name: "Abrir WhatsApp" })
+    .getAttribute("href");
+  const message = new URL(href!).searchParams.get("text")!;
+  expect(message).toContain("Observaciones: Salsa aparte");
+  expect(message).toContain("Observaciones del pedido: Cubiertos para dos");
+  expect(message).toMatch(/PEDIDO NUEVO — #[A-F0-9-]{36}/);
+  let storage = await page.evaluate(
+    ({ cartStorageKey, pendingOrderKey }) => ({
+      cart: localStorage.getItem(cartStorageKey),
+      pending: sessionStorage.getItem(pendingOrderKey),
+    }),
+    { cartStorageKey, pendingOrderKey },
+  );
+  expect(storage.cart).toContain("menu-02");
+  expect(JSON.parse(storage.pending!)).toMatchObject({ branchId: "chorrillos", snapshot: storage.cart });
+  expect(JSON.stringify(storage)).not.toMatch(
+    /Primer cliente|Salsa aparte|Cubiertos para dos|900000000/,
+  );
+  await capture(page, `checkout-handoff-${info.project.name}`);
+  await panel.getByRole("button", { name: "Aún no lo envié" }).click();
+  await expect(
+    panel.getByRole("textbox", { name: "Tu nombre", exact: true }),
+  ).toHaveValue("Primer cliente");
+  const submitted = await preparedMessage(page);
+  expect(submitted).toContain("Primer cliente");
+  await page.reload();
+  await expect(
+    panel.getByRole("heading", { name: "¿Ya enviaste tu pedido?" }),
+  ).toBeVisible();
+  await expect(panel.getByRole("link", { name: "Abrir WhatsApp" })).toHaveCount(
+    0,
+  );
+  await panel.getByRole("button", { name: "Cerrar pedido" }).click();
+  await expect(panel).not.toBeVisible();
+  await addChijaukay();
+  await page.locator(".cart-trigger").click();
+  await panel.getByRole("button", { name: "Sí, ya lo envié" }).click();
+  await expect(panel.locator(".cart-item")).toHaveCount(1);
+  await expect(panel.locator(".quantity-value")).toHaveText("1");
+  await panel.getByRole("button", { name: "Continuar con mi pedido" }).click();
+  await expect(
+    panel.getByRole("textbox", { name: "Tu nombre", exact: true }),
+  ).toHaveValue("");
+  await expect(
+    panel.getByRole("textbox", { name: "Celular", exact: true }),
+  ).toHaveValue("");
+  await panel
+    .getByRole("button", { name: "Recojo en local", exact: true })
+    .click();
+  await panel
+    .getByRole("textbox", { name: "Tu nombre", exact: true })
+    .fill("Segundo cliente");
+  await panel
+    .getByRole("textbox", { name: "Celular", exact: true })
+    .fill("911111111");
+  const second = await preparedMessage(page);
+  expect(second).toContain("Nombre: Segundo cliente");
+  expect(second).not.toMatch(
+    /Primer cliente|Salsa aparte|Cubiertos para dos|900000000/,
+  );
+  expect(second.match(/#[A-F0-9-]{36}/)?.[0]).not.toBe(
+    submitted.match(/#[A-F0-9-]{36}/)?.[0],
+  );
+  await panel.getByRole("button", { name: "Sí, ya lo envié" }).click();
+  await expect(
+    panel.getByRole("heading", { name: "Tu carrito está vacío" }),
+  ).toBeVisible();
+  await expect(panel.locator(".grand-total")).toContainText("S/ 0.00");
+  await expect
+    .poll(() =>
+      page.evaluate((key) => localStorage.getItem(key), cartStorageKey),
+    )
+    .toBeNull();
+  expect(
+    await page.evaluate((key) => sessionStorage.getItem(key), pendingOrderKey),
+  ).toBeNull();
+  expect(
+    await page.evaluate(() => localStorage.getItem("unrelated-preference")),
+  ).toBe("kept");
+  await panel.getByRole("button", { name: "Cerrar pedido" }).click();
   await expect(panel).not.toBeVisible();
   await verify();
 });
