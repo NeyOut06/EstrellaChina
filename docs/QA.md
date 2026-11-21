@@ -2,7 +2,9 @@
 
 ## Resultado
 
-Revisión visual aprobada para la carta con imágenes referenciales. La interfaz conserva la identidad crema, roja y azul; muestra dos productos por fila en móvil y cuatro en escritorio. Los 229 productos tienen cobertura visual: 19 conservan su fotografía específica y 210 usan una fotografía profesional de referencia de su categoría, identificada explícitamente como «Foto referencial». No se fabrican ángulos 360°.
+Revisión del catálogo y del pedido en navegador. La carta mantiene la identidad crema, roja y azul y la cuadrícula de dos columnas en móviles y cuatro en escritorio. Cada imagen de producto se usa en una sola ficha y lleva la etiqueta «Foto referencial». Las fichas restantes utilizan la identidad visual de su categoría.
+
+Se verificaron las 229 fichas a 390px. Las 80 imágenes corresponden a 17 menús personales, 61 platos de carta y dos combos familiares. Se comprobaron sus dimensiones, carga, etiquetas y contenido único. El detalle mantiene el encuadre 3:2 a 320, 390, 768 y 1440px.
 
 ## Catálogo y reglas
 
@@ -16,17 +18,18 @@ Revisión visual aprobada para la carta con imágenes referenciales. La interfaz
 ## Comprobaciones realizadas
 
 - TypeScript estricto y compilación Vite.
-- 21 pruebas unitarias: persistencia, validación del cliente, dinero, opciones obligatorias, variantes, precios canónicos y contenido del mensaje; se conservan cuatro pruebas matemáticas del visor futuro.
-- Seis pruebas Playwright con Microsoft Edge: tres flujos en escritorio 1440×1000 y los mismos tres en móvil 390×844.
+- 24 pruebas unitarias de persistencia, validación, dinero, opciones, precios y mensaje. Incluyen las verificaciones matemáticas del visor.
+- Diez pruebas Playwright en Microsoft Edge con la compilación de producción. Cinco flujos en escritorio 1440×1000 y los mismos cinco en móvil emulado de 390×844.
 - La prueba móvil confirma dos columnas tanto a 390px como a 320px, sin desbordes horizontales.
 - Búsqueda, estado vacío, recuperación, categorías, ordenamiento y carga progresiva 24/48/52.
 - Menú de S/21 con dos configuraciones distintas: entrada y acompañamiento gratuitos, líneas separadas, cantidades independientes y recuperación después de recargar.
-- Delivery exige dirección y distrito. Recojo elimina esos campos y excluye cualquier dirección anterior del mensaje.
+- Delivery exige dirección y uno de los cuatro distritos habilitados, incluso ante valores añadidos al selector por manipulación del navegador. Se prueban los cuatro y el cargo fijo de S/ 4.00. Recojo omite dirección, distrito, referencia y delivery.
 - Chaufa de pollo familiar a S/39; tallarín a S/30 más S/19 de adicionales; combo 10B a S/320. El total de prueba conserva S/408.
-- El mensaje de WhatsApp contiene sección, elecciones, adicionales, condiciones e importes correctos. Las aperturas externas se interceptan; no se envían mensajes.
+- El mensaje de WhatsApp presenta cantidades, elecciones, observaciones, importes y condiciones aplicables. Las aperturas externas se interceptan durante las pruebas.
+- Al abrir WhatsApp el carrito conserva sus productos. Se comprueban la cancelación, la confirmación tras recarga, la prevención de doble clic, el vaciado y el segundo pedido. Los datos de contacto y observaciones no se escriben en el almacenamiento web.
 - La estructura no carga iframe, Sketchfab ni model-viewer. La implementación del visor permanece en el repositorio para una fase posterior.
 - Sin errores de JavaScript en los flujos probados. Revisión visual de catálogo, configurador, variantes del carrito, delivery, recojo y combos, en escritorio y móvil.
-- Las nueve nuevas fotografías referenciales se exportaron a WebP de 960×960. En móvil no se observaron imágenes rotas ni desborde horizontal; las imágenes fuera de la primera pantalla usan carga diferida.
+- Las imágenes nuevas se exportaron a WebP de 1200×800. La revisión a 390px recorre el catálogo completo y comprueba que todas las imágenes visibles se decodifiquen, con relación 3:2 y sin repetir archivo ni contenido entre fichas.
 - Las tarjetas incorporan una entrada sutil con GSAP que solo anima transformación y opacidad y se desactiva cuando el dispositivo solicita movimiento reducido.
 
 ## Repetir
@@ -35,4 +38,4 @@ Revisión visual aprobada para la carta con imágenes referenciales. La interfaz
 
 ## Límites
 
-La revisión de móvil utiliza emulación; teclado físico, zonas seguras y comportamiento táctil real deben comprobarse en un teléfono. No hay backend, pagos, inventario ni confirmación automática. El cliente revisa y envía su mensaje en WhatsApp; el restaurante confirma disponibilidad y delivery. Las imágenes nuevas son referencias de categoría, no fotografías del plato real. Las fotografías definitivas y la captura 360° de cada plato siguen pendientes para una fase posterior.
+La revisión móvil utiliza emulación. El cliente envía su mensaje en WhatsApp y confirma en la carta que lo envió. El restaurante coordina la disponibilidad y el tiempo de entrega por chat. Las imágenes son recreaciones referenciales y las porciones y recetas deben contrastarse con el establecimiento. La captura 360° se conserva para una fase posterior. El Libro de Reclamaciones requiere el destino oficial del negocio antes de activar su enlace.

@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { Dish } from '../src/types/dish.ts';
 import type { CartItem, CustomerDetails } from '../src/types/order.ts';
-import { cartCount, cartSubtotal, sanitizeCart, serializeCart } from '../src/lib/cart.ts';
-import { buildWhatsAppMessage, buildWhatsAppUrl, validateCustomer } from '../src/lib/whatsapp.ts';
+import { cartCount, cartSubtotal, normalizeItemNotes, sanitizeCart, serializeCart } from '../src/lib/cart.ts';
+import { buildWhatsAppMessage, buildWhatsAppUrl, DELIVERY_DISTRICTS, getOrderTotals, validateCustomer } from '../src/lib/whatsapp.ts';
 
 const dish: Dish = {
   id: 'chaufa', name: 'Chaufa & pollo', description: 'Arroz al wok', price: 22.1,
@@ -45,6 +45,15 @@ test('persisting and restoring preserves quantities, and money totals avoid floa
   assert.equal(cartSubtotal([]), 0);
 });
 
+test('item observations are limited and never written to the persisted cart', () => {
+  assert.equal(normalizeItemNotes('a'.repeat(141)).length, 140);
+  assert.equal(normalizeItemNotes(null), '');
+  const annotated = [{ ...items[0], notes: 'Sin cebolla' }];
+  const serialized = serializeCart(annotated);
+  assert.doesNotMatch(serialized, /notes|Sin cebolla/);
+  assert.deepEqual(sanitizeCart(serialized, catalog), [items[0]]);
+});
+
 test('delivery validates name, mobile, full address and district', () => {
   assert.deepEqual(validateCustomer(customer), {});
   const errors = validateCustomer({ ...customer, name: '', phone: '1234', address: '', district: '' });
@@ -61,23 +70,47 @@ test('reference is optional for delivery while pickup still requires name and ph
   assert.deepEqual(Object.keys(errors).sort(), ['name', 'phone']);
 });
 
-test('WhatsApp delivery message includes line totals, details and unconfirmed delivery cost', () => {
-  const message = buildWhatsAppMessage(items, customer);
-  assert.match(message, /Modalidad: DELIVERY/);
-  assert.match(message, /Dirección: Av\. El Sol 123, dpto\. 4/);
-  assert.match(message, /Distrito: Chorrillos/);
-  assert.match(message, /Referencia: Frente al parque/);
-  assert.match(message, /3 x Chaufa & pollo - S\/ 66[.,]30/);
-  assert.match(message, /Total de productos: S\/ 94[.,]70/);
-  assert.match(message, /Costo de delivery: por confirmar/);
-  assert.match(message, /precios referenciales/i);
+test('all four canonical delivery districts use the same S/ 4 fee', () => {
+  assert.deepEqual(DELIVERY_DISTRICTS, ['Chorrillos', 'Barranco', 'Santiago de Surco', 'Miraflores']);
+  for (const district of DELIVERY_DISTRICTS) {
+    const delivery = { ...customer, district };
+    assert.deepEqual(validateCustomer(delivery), {});
+    assert.deepEqual(getOrderTotals(items, delivery.mode), { subtotal: 94.7, deliveryFee: 4, total: 98.7 });
+    const message = buildWhatsAppMessage(items, delivery);
+    assert.ok(message.includes(`Distrito: ${district}\n`));
+    assert.match(message, /Subtotal: S\/ 94\.70\nDelivery: S\/ 4\.00\n\*TOTAL: S\/ 98\.70\*/);
+  }
+});
+
+test('disallowed districts and an empty cart cannot produce a WhatsApp order', () => {
+  for (const district of ['Lima', 'Surco', 'barranco', 'Chorrillos ']) {
+    const delivery = { ...customer, district };
+    assert.ok(validateCustomer(delivery).district);
+    assert.throws(() => buildWhatsAppUrl(items, delivery), /Revisa los datos/);
+  }
+  assert.throws(() => buildWhatsAppUrl([], customer), /Agrega productos/);
+  assert.deepEqual(getOrderTotals([], 'delivery'), { subtotal: 0, deliveryFee: 0, total: 0 });
+});
+
+test('WhatsApp delivery message is a concise kitchen order with line totals and observations', () => {
+  const message = buildWhatsAppMessage([{ ...items[0], notes: 'Sin cebolla\npor favor' }, items[1]], customer, 'A001');
+  assert.match(message, /^🍜 \*CHIFA ESTRELLA CHINA\*\n🧾 \*PEDIDO NUEVO — #A001\*/);
+  assert.match(message, /\*MODALIDAD:\* DELIVERY/);
+  assert.match(message, /Distrito: Chorrillos\nDirección: Av\. El Sol 123, dpto\. 4\nReferencia: Frente al parque/);
+  assert.match(message, /\*1\. CHAUFA & POLLO\*\nCantidad: 3\nObservaciones: Sin cebolla por favor\nPrecio: S\/ 66\.30 \(S\/ 22\.10 c\/u\)/);
+  assert.match(message, /\*2\. WANTÁN FRITO\*\nCantidad: 2\nPrecio: S\/ 28\.40/);
+  assert.match(message, /Observaciones del pedido: Salsa aparte, por favor\./);
+  assert.match(message, /\*TOTAL: S\/ 98\.70\*\n━━━━━━━━━━━━$/);
+  assert.doesNotMatch(message, /precios referenciales|por confirmar|sujetos a confirmación/i);
 });
 
 test('switching to pickup excludes even stale delivery data from the message', () => {
   const message = buildWhatsAppMessage(items, { ...customer, mode: 'pickup', branch: 'Chorrillos' });
-  assert.match(message, /Modalidad: RECOJO EN LOCAL/);
+  assert.match(message, /\*MODALIDAD: RECOJO EN LOCAL\*/);
   assert.match(message, /Local: Chorrillos/);
-  assert.doesNotMatch(message, /Dirección:|Distrito:|Referencia:|Costo de delivery:/);
+  assert.match(message, /\*TOTAL: S\/ 94\.70\*/);
+  assert.doesNotMatch(message, /Dirección:|Distrito:|Referencia:|Delivery:/);
+  assert.deepEqual(getOrderTotals(items, 'pickup'), { subtotal: 94.7, deliveryFee: 0, total: 94.7 });
 });
 
 test('WhatsApp URL uses official international number and round-trips accents and reserved symbols', () => {

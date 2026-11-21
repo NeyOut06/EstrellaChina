@@ -334,12 +334,17 @@ test("removing an option from the catalog discards stale configurations instead 
   ]);
 });
 
-test("the WhatsApp order identifies sections, included choices, paid extras and the family discount-card condition", () => {
+test("the WhatsApp order distinguishes configurations, paid extras and the family discount-card condition", () => {
   const items: CartItem[] = [
     {
       dish: personal,
       quantity: 2,
       selections: { entrada: "sopa", arroz: "blanco" },
+    },
+    {
+      dish: personal,
+      quantity: 1,
+      selections: { entrada: "wantan", arroz: "chaufa" },
     },
     { dish: combo, quantity: 1, selections: { entrada: "wantan" } },
     {
@@ -355,26 +360,23 @@ test("the WhatsApp order identifies sections, included choices, paid extras and 
   const message = buildWhatsAppMessage(items, customer);
   assert.match(
     message,
-    /2 x Pollo del menú - S\/ 42[.,]00 \(S\/ 21[.,]00 c\/u\)/,
+    /\*1\. POLLO DEL MENÚ\*\nCantidad: 2\nEntrada: Sopa wantán\nAcompañamiento: Arroz blanco\nPrecio: S\/ 42\.00 \(S\/ 21\.00 c\/u\)/,
   );
   assert.match(
     message,
-    /Menú personal\n  Entrada: Sopa wantán\n  Acompañamiento: Arroz blanco/,
+    /\*2\. POLLO DEL MENÚ\*\nCantidad: 1\nEntrada: Wantán frito\nAcompañamiento: Porción de chaufa\nPrecio: S\/ 21\.00/,
   );
-  assert.match(message, /Combo familiar\n  Entrada del combo: Wantán frito/);
+  assert.match(message, /Entrada del combo: Wantán frito/);
   assert.match(message, /Precio con tarjeta de descuento Estrella China\./);
-  assert.match(message, /A la carta\n  Porción: Familiar/);
-  assert.match(message, /Champiñón: Porción de champiñón \(\+S\/ 5[.,]00\)/);
+  assert.match(message, /Porción: Familiar/);
+  assert.match(message, /Champiñón: Porción de champiñón/);
+  assert.match(message, /Huevo de codorniz: Porción de huevo de codorniz/);
   assert.match(
     message,
-    /Huevo de codorniz: Porción de huevo de codorniz \(\+S\/ 4[.,]00\)/,
+    /Precio: S\/ 96\.00 \(S\/ 48\.00 c\/u\)/,
   );
-  assert.match(
-    message,
-    /2 x Chaufa de pollo - S\/ 96[.,]00 \(S\/ 48[.,]00 c\/u\)/,
-  );
-  assert.match(message, /Total de productos: S\/ 228[.,]00/);
-  assert.doesNotMatch(message, /\+S\/ 0[.,]00|Dirección:|Costo de delivery:/);
+  assert.match(message, /Subtotal: S\/ 249\.00\n\*TOTAL: S\/ 249\.00\*/);
+  assert.doesNotMatch(message, /Dirección:|Delivery:|Observaciones/);
   assert.equal(
     new URL(buildWhatsAppUrl(items, customer)).searchParams.get("text"),
     message,

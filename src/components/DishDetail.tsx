@@ -74,8 +74,9 @@ export function DishDetail({
               <img
                 src={dish.image}
                 alt={`${dish.imageIsReference ? "Foto referencial de " : ""}${dish.name}`}
-                width="600"
-                height="300"
+                width="960"
+                height="640"
+                decoding="async"
               />
               {dish.imageIsReference ? (
                 <span className="reference-label">Foto referencial</span>

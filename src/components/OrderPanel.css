@@ -1,0 +1,125 @@
+.order-panel .panel-body {
+  overscroll-behavior: contain;
+}
+
+.order-panel .panel-footer > .order-summary > .summary-row:first-child {
+  margin-top: 0;
+}
+
+.order-panel .order-summary > .summary-row + .summary-row {
+  margin-top: 8px;
+}
+
+.order-panel .summary-row > :last-child {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.order-panel .delivery-district {
+  margin-block: 12px;
+}
+
+.order-panel .delivery-district select {
+  border-color: color-mix(in srgb, var(--muted) 22%, var(--line));
+}
+
+.order-panel .delivery-district select[aria-invalid="true"] {
+  border-color: var(--red);
+}
+
+.order-panel .checkout-privacy {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.order-panel .checkout-form .panel-footer > .button-primary {
+  justify-content: center;
+}
+
+.order-panel .checkout-privacy a,
+.pending-order-body a {
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cart-item-note summary {
+  min-height: 44px;
+  padding-block: 12px;
+  color: var(--red);
+  font-size: 13px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.cart-item-note .form-field {
+  padding-bottom: 6px;
+}
+
+.cart-item-note-preview {
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+.pending-order-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.pending-order-body > svg {
+  color: var(--red);
+}
+
+.pending-order-body p {
+  max-width: 34ch;
+  font-size: 16px;
+}
+
+.pending-order-body a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.pending-order-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.order-panel .pending-order-actions > button {
+  justify-content: center;
+}
+
+.order-panel .empty-cart {
+  gap: 14px;
+  min-height: 0;
+}
+
+.order-panel .empty-cart-footer .grand-total {
+  margin-block: 0;
+}
+
+@media (pointer: coarse) {
+  .order-panel .delivery-district select,
+  .order-panel .cart-item-note textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-height: 520px) {
+  .order-panel .order-panel-inner > .checkout-form {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .order-panel .checkout-form .panel-body {
+    flex: none;
+    overflow: visible;
+  }
+}

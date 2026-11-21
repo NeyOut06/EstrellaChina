@@ -50,8 +50,8 @@ export function DishCard({
           <img
             src={dish.image}
             alt={`${dish.imageIsReference ? "Foto referencial de " : ""}${dish.name}`}
-            width="400"
-            height="320"
+            width="600"
+            height="400"
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : "auto"}
             decoding="async"
@@ -104,7 +104,7 @@ export function DishCard({
           <p className="card-price-note">
             {dish.pricingNote.includes("Tarjeta")
               ? "Con Tarjeta Dcto."
-              : "Precio por confirmar"}
+              : dish.pricingNote}
           </p>
         )}
         <div className="dish-card-bottom">

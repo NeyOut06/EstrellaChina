@@ -4,6 +4,7 @@ export interface CartItem {
   dish: Dish;
   quantity: number;
   selections?: DishSelections;
+  notes?: string;
 }
 
 export interface CustomerDetails {

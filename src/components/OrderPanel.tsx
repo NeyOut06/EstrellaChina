@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   ArrowRight,
   BowlFood,
-  CheckCircle,
   Minus,
   Plus,
   ShoppingBag,
@@ -16,9 +15,21 @@ import {
 import { useCart } from "../hooks/useCart";
 import { useDialogMotion } from "../hooks/useDialogMotion";
 import { formatPrice } from "../lib/utils";
-import { cartItemKey, itemChoiceLabels, itemUnitPrice } from "../lib/cart";
-import { buildWhatsAppUrl, validateCustomer } from "../lib/whatsapp";
+import {
+  MAX_ITEM_NOTES_LENGTH,
+  cartItemKey,
+  itemChoiceLabels,
+  itemUnitPrice,
+  serializeCart,
+} from "../lib/cart";
+import {
+  DELIVERY_DISTRICTS,
+  buildWhatsAppUrl,
+  getOrderTotals,
+  validateCustomer,
+} from "../lib/whatsapp";
 import type { CartItem, CustomerDetails } from "../types/order";
+import "./OrderPanel.css";
 
 const sectionLabels = {
   menu: "Menú personal",
@@ -26,7 +37,13 @@ const sectionLabels = {
   familiares: "Combo familiar",
 };
 
-function ItemSelectionSummary({ item }: { item: CartItem }) {
+function ItemSelectionSummary({
+  item,
+  showNotes = false,
+}: {
+  item: CartItem;
+  showNotes?: boolean;
+}) {
   const choices = itemChoiceLabels(item);
   return (
     <div className="cart-item-details">
@@ -49,6 +66,37 @@ function ItemSelectionSummary({ item }: { item: CartItem }) {
       {item.dish.pricingNote && (
         <p className="cart-item-pricing-note">{item.dish.pricingNote}</p>
       )}
+      {showNotes && item.notes?.trim() && (
+        <p className="cart-item-note-preview">
+          Observación: {item.notes.trim()}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function OrderTotals({
+  subtotal,
+  deliveryFee,
+  total,
+  district,
+}: ReturnType<typeof getOrderTotals> & { district?: string }) {
+  return (
+    <div className="order-summary">
+      <div className="summary-row">
+        <span>Subtotal</span>
+        <span>{formatPrice(subtotal)}</span>
+      </div>
+      {deliveryFee > 0 && (
+        <div className="summary-row">
+          <span>Delivery{district && <small> · {district}</small>}</span>
+          <span>{formatPrice(deliveryFee)}</span>
+        </div>
+      )}
+      <div className="summary-row grand-total" aria-live="polite">
+        <span>Total</span>
+        <strong>{formatPrice(total)}</strong>
+      </div>
     </div>
   );
 }
@@ -77,64 +125,104 @@ const initialCustomer: CustomerDetails = {
   notes: "",
 };
 
+type PendingOrder = { snapshot: string; url?: string };
+const PENDING_ORDER_KEY = "estrella-china-whatsapp-pending-v1";
+
+function restorePendingOrder(): PendingOrder | null {
+  try {
+    const snapshot = window.sessionStorage.getItem(PENDING_ORDER_KEY);
+    const items: unknown = snapshot && JSON.parse(snapshot);
+    return snapshot && Array.isArray(items) && items.length
+      ? { snapshot }
+      : null;
+  } catch {
+    return null;
+  }
+}
+
 export function OrderPanel({ open, onClose }: OrderPanelProps) {
-  const { items, updateQuantity, removeItem, subtotal, count } = useCart();
+  const {
+    items,
+    updateQuantity,
+    updateNotes,
+    removeItem,
+    removeOrderedItems,
+    count,
+  } = useCart();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const titleId = useId();
   const fieldId = useId();
   const [step, setStep] = useState<"cart" | "checkout">("cart");
   const [customer, setCustomer] = useState<CustomerDetails>(initialCustomer);
   const [errors, setErrors] = useState<ReturnType<typeof validateCustomer>>({});
-  const [prepared, setPrepared] = useState<{
-    url: string;
-    fingerprint: string;
-  } | null>(null);
-
-  const fingerprint = JSON.stringify({
-    items: items.map((item) => [
-      cartItemKey(item),
-      itemUnitPrice(item),
-      item.quantity,
-    ]),
-    customer,
-  });
-  const preparedUrl =
-    prepared?.fingerprint === fingerprint ? prepared.url : null;
-
-  const { requestClose, phase } = useDialogMotion(dialogRef, open, onClose, {
-    variant: "drawer",
-  });
+  const [pending, setPending] = useState(restorePendingOrder);
+  const pendingRef = useRef(pending);
+  const [showRestoredOrder, setShowRestoredOrder] = useState(Boolean(pending));
+  const privacyRequested = useRef(false);
+  const orderTotals = getOrderTotals(items, customer.mode);
+  const { requestClose, phase } = useDialogMotion(
+    dialogRef,
+    open || showRestoredOrder,
+    () => {
+      setShowRestoredOrder(false);
+      onClose();
+      if (privacyRequested.current) {
+        privacyRequested.current = false;
+        window.location.hash = "privacidad";
+        const policy = document.getElementById("privacidad");
+        policy?.scrollIntoView();
+        policy?.focus({ preventScroll: true });
+      }
+    },
+    { variant: "drawer" },
+  );
 
   useEffect(() => {
-    if (items.length === 0) {
+    if (items.length === 0 && !pending) {
       setStep("cart");
-      setPrepared(null);
+      setCustomer(initialCustomer);
+      setErrors({});
     }
-  }, [items.length]);
+  }, [items.length, pending]);
+
+  function recordPendingOrder(order: PendingOrder | null) {
+    pendingRef.current = order;
+    setPending(order);
+    try {
+      if (order) {
+        window.sessionStorage.setItem(PENDING_ORDER_KEY, order.snapshot);
+      } else {
+        window.sessionStorage.removeItem(PENDING_ORDER_KEY);
+      }
+    } catch {
+      // The confirmation still works while this tab remains open.
+    }
+  }
+
+  function focusHeading() {
+    requestAnimationFrame(() => headingRef.current?.focus());
+  }
 
   function updateField(field: TextField, value: string) {
     setCustomer((current) => ({ ...current, [field]: value }));
     setErrors((current) => ({ ...current, [field]: undefined }));
-    setPrepared(null);
   }
 
   function chooseMode(mode: CustomerDetails["mode"]) {
     setCustomer((current) => ({ ...current, mode }));
     setErrors({});
-    setPrepared(null);
   }
 
   function openCheckout() {
     setStep("checkout");
-    requestAnimationFrame(() =>
-      formRef.current?.querySelector<HTMLInputElement>("input")?.focus(),
-    );
+    focusHeading();
   }
 
   function submitOrder(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (items.length === 0) return;
+    if (items.length === 0 || pendingRef.current) return;
 
     const cleanCustomer: CustomerDetails = {
       ...customer,
@@ -158,13 +246,30 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
       return;
     }
 
-    const url = buildWhatsAppUrl(items, cleanCustomer);
+    const orderReference = globalThis.crypto?.randomUUID?.();
+    const url = buildWhatsAppUrl(items, cleanCustomer, orderReference);
+    recordPendingOrder({ url, snapshot: serializeCart(items) });
     window.open(url, "_blank", "noopener,noreferrer");
-    setPrepared({ url, fingerprint });
+    focusHeading();
+  }
+
+  function resolvePendingOrder(sent: boolean) {
+    const order = pendingRef.current;
+    if (!order) return;
+    recordPendingOrder(null);
+    if (sent) {
+      removeOrderedItems(order.snapshot);
+      setCustomer(initialCustomer);
+      setErrors({});
+      setStep("cart");
+    } else {
+      setStep("checkout");
+    }
+    focusHeading();
   }
 
   function field(
-    name: Exclude<TextField, "notes">,
+    name: Exclude<TextField, "notes" | "district">,
     label: string,
     options: {
       required?: boolean;
@@ -219,6 +324,41 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
     );
   }
 
+  function districtField() {
+    const id = `${fieldId}-district`;
+    return (
+      <div className="form-field delivery-district">
+        <label htmlFor={id}>
+          Distrito <span aria-hidden="true">*</span>
+        </label>
+        <select
+          id={id}
+          name="district"
+          value={customer.district}
+          onChange={(event) => updateField("district", event.target.value)}
+          autoComplete="address-level2"
+          required
+          aria-invalid={Boolean(errors.district) || undefined}
+          aria-describedby={errors.district ? `${id}-error` : undefined}
+        >
+          <option value="" disabled>
+            Elige tu distrito
+          </option>
+          {DELIVERY_DISTRICTS.map((district) => (
+            <option key={district} value={district}>
+              {district}
+            </option>
+          ))}
+        </select>
+        {errors.district && (
+          <p className="field-error" id={`${id}-error`}>
+            {errors.district}
+          </p>
+        )}
+      </div>
+    );
+  }
+
   return (
     <dialog
       ref={dialogRef}
@@ -234,13 +374,25 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
         if (event.target === event.currentTarget) requestClose();
       }}
     >
-      <div className="order-panel-inner" data-step={step}>
+      <div className="order-panel-inner" data-step={pending ? "pending" : step}>
         <header className="panel-header">
           <div>
-            <h2 className="panel-title" id={titleId}>
-              {step === "cart" ? "Tu pedido " : "Entrega y contacto"}
-              {step === "cart" && count > 0 && (
-                <span className="panel-count">{count}</span>
+            <h2
+              className="panel-title"
+              id={titleId}
+              ref={headingRef}
+              tabIndex={-1}
+            >
+              {pending
+                ? "¿Ya enviaste tu pedido?"
+                : step === "cart"
+                  ? "Tu pedido"
+                  : "Entrega y contacto"}
+              {!pending && step === "cart" && count > 0 && (
+                <>
+                  {" "}
+                  <span className="panel-count">{count}</span>
+                </>
               )}
             </h2>
           </div>
@@ -254,7 +406,7 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
           </button>
         </header>
 
-        {items.length > 0 && (
+        {!pending && items.length > 0 && (
           <ol className="order-progress" aria-label="Pasos del pedido">
             <li aria-current={step === "cart" ? "step" : undefined}>
               <span aria-hidden="true">1</span> Tu selección
@@ -265,22 +417,54 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
           </ol>
         )}
 
-        {items.length === 0 ? (
-          <div className="panel-body empty-cart">
-            <ShoppingBag size={58} weight="light" aria-hidden="true" />
-            <h3>El antojo empieza aquí.</h3>
-            <p>
-              Elige tus favoritos de la carta y arma un pedido para compartir. O
-              solo para ti.
-            </p>
-            <button
-              className="button-primary"
-              type="button"
-              onClick={requestClose}
-            >
-              Explorar la carta <ArrowRight size={18} />
-            </button>
-          </div>
+        {pending ? (
+          <>
+            <div className="panel-body pending-order-body">
+              <WhatsappLogo size={36} weight="regular" aria-hidden="true" />
+              <p>Confirma el envío después de tocar «Enviar» en WhatsApp.</p>
+              {pending.url && (
+                <a href={pending.url} target="_blank" rel="noopener noreferrer">
+                  Abrir WhatsApp <ArrowRight size={16} aria-hidden="true" />
+                </a>
+              )}
+            </div>
+            <footer className="panel-footer pending-order-actions">
+              <button
+                className="button-primary"
+                type="button"
+                onClick={() => resolvePendingOrder(true)}
+              >
+                Sí, ya lo envié
+              </button>
+              <button
+                className="button-secondary"
+                type="button"
+                onClick={() => resolvePendingOrder(false)}
+              >
+                Aún no lo envié
+              </button>
+            </footer>
+          </>
+        ) : items.length === 0 ? (
+          <>
+            <div className="panel-body empty-cart">
+              <ShoppingBag size={58} weight="light" aria-hidden="true" />
+              <h3>Tu carrito está vacío</h3>
+              <button
+                className="button-primary"
+                type="button"
+                onClick={requestClose}
+              >
+                Explorar la carta <ArrowRight size={18} />
+              </button>
+            </div>
+            <footer className="panel-footer empty-cart-footer">
+              <div className="summary-row grand-total">
+                <span>Total</span>
+                <strong>{formatPrice(0)}</strong>
+              </div>
+            </footer>
+          </>
         ) : step === "cart" ? (
           <>
             <div className="panel-body">
@@ -299,9 +483,10 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
                         <img
                           className="cart-item-image"
                           src={dish.image}
-                          alt={dish.name}
+                          alt=""
                           width="88"
                           height="88"
+                          loading="lazy"
                         />
                       ) : (
                         <div
@@ -353,6 +538,30 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
                           </div>
                           <strong>{formatPrice(unitPrice * quantity)}</strong>
                         </div>
+                        <details className="cart-item-note">
+                          <summary>
+                            {item.notes?.trim()
+                              ? "Editar observación"
+                              : "Agregar observación"}
+                          </summary>
+                          <div className="form-field">
+                            <label
+                              className="sr-only"
+                              htmlFor={`${fieldId}-note-${key}`}
+                            >
+                              Observación para {itemLabel}
+                            </label>
+                            <textarea
+                              id={`${fieldId}-note-${key}`}
+                              rows={2}
+                              value={item.notes ?? ""}
+                              maxLength={MAX_ITEM_NOTES_LENGTH}
+                              onChange={(event) =>
+                                updateNotes(key, event.target.value)
+                              }
+                            />
+                          </div>
+                        </details>
                       </div>
                     </li>
                   );
@@ -367,20 +576,7 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
               </button>
             </div>
             <footer className="panel-footer">
-              <div className="order-summary">
-                <div className="summary-row">
-                  <span>Subtotal</span>
-                  <span>{formatPrice(subtotal)}</span>
-                </div>
-                <div className="summary-row grand-total">
-                  <span>Total de productos</span>
-                  <strong>{formatPrice(subtotal)}</strong>
-                </div>
-              </div>
-              <p className="panel-footnote">
-                Delivery se coordina por WhatsApp. Precios sujetos a
-                confirmación.
-              </p>
+              <OrderTotals {...orderTotals} district={customer.district} />
               <button
                 className="button-primary"
                 type="button"
@@ -401,13 +597,13 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
               <button
                 className="checkout-back"
                 type="button"
-                onClick={() => setStep("cart")}
+                onClick={() => {
+                  setStep("cart");
+                  focusHeading();
+                }}
               >
                 <ArrowLeft size={17} /> Volver a mi pedido
               </button>
-              <p className="checkout-intro">
-                Cuéntanos cómo quieres disfrutarlo.
-              </p>
               <div
                 className="order-modes"
                 role="group"
@@ -435,7 +631,6 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
 
               <div className="checkout-section-heading">
                 <h3>Tu contacto</h3>
-                <p>Lo usaremos para coordinar este pedido.</p>
               </div>
               <div className="form-grid">
                 {field("name", "Tu nombre", {
@@ -462,20 +657,11 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
                     placeholder: "Calle, número y departamento",
                     autoComplete: "street-address",
                   })}
-                  {field("district", "Distrito", {
-                    required: true,
-                    placeholder: "Tu distrito",
-                    autoComplete: "address-level2",
-                    maxLength: 80,
-                  })}
+                  {districtField()}
                   {field("reference", "Referencia de ubicación", {
                     placeholder: "Ej. Frente al parque (opcional)",
                     maxLength: 200,
                   })}
-                  <p className="checkout-note">
-                    Confirmaremos la cobertura, el costo de delivery y el tiempo
-                    de entrega por WhatsApp.
-                  </p>
                 </>
               ) : (
                 <div className="pickup-address">
@@ -489,7 +675,7 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
 
               <div className="form-field">
                 <label htmlFor={`${fieldId}-notes`}>
-                  ¿Algo que debamos saber?{" "}
+                  Observaciones del pedido{" "}
                   <span className="field-optional">Opcional</span>
                 </label>
                 <textarea
@@ -514,7 +700,7 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
                         <span>
                           {item.quantity} × {item.dish.name}
                         </span>
-                        <ItemSelectionSummary item={item} />
+                        <ItemSelectionSummary item={item} showNotes />
                       </div>
                       <span>
                         {formatPrice(itemUnitPrice(item) * item.quantity)}
@@ -523,38 +709,23 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
                   ))}
                 </ul>
               </details>
-
-              {preparedUrl && (
-                <div className="prepared-message" role="status">
-                  <CheckCircle size={23} aria-hidden="true" />
-                  <div>
-                    <strong>Tu mensaje está listo.</strong>
-                    <p>
-                      Revisa y envía el mensaje en WhatsApp. El restaurante
-                      confirmará tu pedido allí.
-                    </p>
-                    <a
-                      href={preparedUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Abrir WhatsApp <ArrowRight size={15} />
-                    </a>
-                  </div>
-                </div>
-              )}
             </div>
 
             <footer className="panel-footer">
-              <div className="summary-row grand-total">
-                <span>Total de productos</span>
-                <strong>{formatPrice(subtotal)}</strong>
-              </div>
-              <p className="panel-footnote">
-                {customer.mode === "delivery"
-                  ? "Costo de delivery por confirmar. "
-                  : ""}
-                Precios según carta; sujetos a confirmación.
+              <OrderTotals {...orderTotals} district={customer.district} />
+              <p className="checkout-privacy">
+                Al continuar, tus datos y el pedido se compartirán con el
+                restaurante por WhatsApp.{" "}
+                <a
+                  href="#privacidad"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    privacyRequested.current = true;
+                    requestClose();
+                  }}
+                >
+                  Política de privacidad
+                </a>
               </p>
               <button
                 className="button-primary"
@@ -563,9 +734,6 @@ export function OrderPanel({ open, onClose }: OrderPanelProps) {
               >
                 <WhatsappLogo size={21} /> Confirmar pedido en WhatsApp
               </button>
-              <p className="checkout-submit-note">
-                Se abrirá WhatsApp con tu resumen. Tú decides cuándo enviarlo.
-              </p>
             </footer>
           </form>
         )}

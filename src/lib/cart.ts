@@ -3,6 +3,13 @@ import type { CartItem } from "../types/order";
 
 export const CART_STORAGE_KEY = "estrella-china-cart-v1";
 export const MAX_QUANTITY = 99;
+export const MAX_ITEM_NOTES_LENGTH = 140;
+
+export function normalizeItemNotes(value: unknown): string {
+  return typeof value === "string"
+    ? value.slice(0, MAX_ITEM_NOTES_LENGTH)
+    : "";
+}
 
 /** Resolve only options that exist in the current catalog; never trust stored prices. */
 export function normalizeSelections(

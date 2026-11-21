@@ -165,7 +165,7 @@ La configuración mantiene DM Sans 600 de 26px, reducidos a 23px en móvil. El c
 
 Cabecera, introducción y catálogo tienen un máximo de 1160px, con márgenes interiores de 28px. En teléfono pasan a 18px; hasta 360px, a 14px. La introducción comparte línea con una firma breve de marca; esa firma se oculta en pantallas pequeñas.
 
-La cuadrícula utiliza cuatro columnas, tres hasta 1000px y dos hasta 700px. Las separaciones son 24px por 20px en escritorio y 16px por 12px en móvil; hasta 360px, 14px por 10px. Todas las tarjetas conservan la misma estructura. El medio tiene proporción 4:3 y el botón de agregar mide 44px.
+La cuadrícula utiliza cuatro columnas, tres hasta 1000px y dos hasta 700px. Las separaciones son 24px por 20px en escritorio y 16px por 12px en móvil; hasta 360px, 14px por 10px. Todas las tarjetas conservan la misma estructura. El medio tiene proporción 3:2 y el botón de agregar mide 44px.
 
 La cabecera permanece fija al desplazarse. Las categorías permiten desplazamiento horizontal y se fijan bajo ella: 82px en escritorio y 68px en móvil. Menú personal, A la carta y Combos familiares son controles de sección. Búsqueda, categorías y orden actúan dentro de la sección elegida. Se muestran 24 productos inicialmente y el control Ver más platos agrega otra tanda.
 
@@ -191,12 +191,12 @@ Los bordes son cálidos. La selección de una opción añade rojo al borde y una
 
 - **Cabecera:** logo oficial completo, ubicación y acceso al pedido con contador. Altura de 82px, reducida a 68px en teléfono.
 - **Secciones y categorías:** las tres secciones son pastillas con selección roja; las categorías son controles más discretos sobre crema. El estado activo se expone con aria-pressed.
-- **Tarjetas:** medio 4:3, nombre DM Sans, pista de inclusiones o configuración, precio y botón circular rojo. Los símbolos neutrales sustituyen la imagen cuando falta; no representan una fotografía del plato.
+- **Tarjetas:** medio 3:2, nombre DM Sans, pista de inclusiones o configuración, precio y botón circular rojo. Las fotografías referenciales tienen su etiqueta. Los símbolos neutrales se muestran en las fichas sin fotografía.
 - **Búsqueda y orden:** campo de ancho completo y selector nativo. Búsqueda con foco rojo visible; los controles de entrada usan 16px en móvil.
 - **Configuración:** opciones de selección única con etiqueta, obligatoriedad, inclusión gratuita o recargo. El botón de agregar exige completar los grupos obligatorios; cantidad y total permanecen en el pie y el cierre sigue accesible durante el desplazamiento.
 - **Pedido:** líneas separadas por configuración, con sección, elecciones y recargos. Las mismas elecciones pasan al resumen y a WhatsApp. Delivery y recojo comparten el mismo vocabulario visual.
 - **Navegación inferior:** cuatro accesos con icono y texto, estado activo y contador de pedido. Los textos y el estado no dependen solamente del color.
-- **Fotografía y 360°:** en esta fase se reutilizan imágenes referenciales existentes. No hay botón 360° ni recurso tridimensional activo; el código conservado queda para la siguiente fase autorizada.
+- **Fotografía y 360°:** las fotos por plato se presentan en 3:2 con fondo de madera oscura, iluminación cálida y vajilla blanca. El visor 360° queda reservado a las capturas autorizadas.
 
 ## Do's and Don'ts
 

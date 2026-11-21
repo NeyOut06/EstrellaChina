@@ -1,10 +1,10 @@
 # Carta y pedidos
 
-La carta inicial es de demostración; no representa precios, porciones, ingredientes ni disponibilidad confirmados del restaurante. Todos los datos editables están en `src/data/menu.ts`.
+La carta se basa en los documentos del restaurante. `src/data/menu.ts` reúne el menú personal, la carta y los combos familiares. La vigencia comercial debe revisarse con el local.
 
 ## Catálogo
 
-`Dish` incluye nombre, descripción, precio, ruta de fotografía, categoría, ingredientes, sabores y nivel de picante (0 a 3). Los platos tradicionales de esta carta están marcados sin picante; modifica cada nivel si la receta real cambia. `modelUrl` queda disponible para un GLB/GLTF real y autorizado; una foto con perspectiva no es un modelo 3D.
+`Dish` incluye nombre, descripción, precio, categoría y fotografía opcional. Las etiquetas de sabor y picante aparecen según el catálogo. `modelUrl` queda disponible para un recurso GLB/GLTF autorizado.
 
 Las listas de ingredientes son descriptivas y no sustituyen una ficha aprobada de alérgenos. Confirma las recetas reales antes de publicar la carta comercial.
 
@@ -12,7 +12,7 @@ Las listas de ingredientes son descriptivas y no sustituyen una ficha aprobada d
 
 `CartProvider` y `useCart()` exponen `items`, `addItem`, `updateQuantity`, `removeItem`, `clearCart`, `count` y `subtotal`.
 
-La clave `estrella-china-cart-v1` de localStorage guarda solamente identificadores y cantidades. Al recuperar se usan los platos y precios actuales del catálogo; se ignoran datos inválidos, productos retirados y cantidades no enteras. Las cantidades duplicadas se agrupan y se limitan a 99. Si el navegador bloquea almacenamiento, el carrito continúa funcionando durante la sesión.
+La clave `estrella-china-cart-v1` de localStorage guarda identificadores, cantidades y opciones. Al restaurarlo se verifican los productos y opciones contra el catálogo. Las configuraciones iguales se agrupan hasta 99 unidades. Si el navegador bloquea el almacenamiento, el carrito sigue funcionando durante la sesión.
 
 Los subtotales se calculan en céntimos. `formatPrice` presenta soles peruanos con dos decimales.
 
@@ -22,9 +22,9 @@ Los subtotales se calculan en céntimos. `formatPrice` presenta soles peruanos c
 
 `buildWhatsAppMessage(items, customer)` genera el resumen y `buildWhatsAppUrl(items, customer)` lo codifica en la URL oficial `https://wa.me/51927038094?text=...`. El número provisional se centraliza en `WHATSAPP_NUMBER` dentro de `src/lib/whatsapp.ts`.
 
-La interfaz debe validar el formulario antes de abrir la URL. WhatsApp recibe un borrador; el cliente debe enviarlo manualmente. Este frontend no registra, cobra ni envía pedidos automáticamente. No se vacía el carrito al abrir WhatsApp.
+La interfaz valida el formulario antes de abrir la URL. El cliente envía el borrador en WhatsApp. Cuando vuelve a la carta y confirma el envío, se retiran del carrito las cantidades de ese pedido y se limpian sus datos personales. Si el cliente cancela, conserva la selección.
 
-No se inventa una tarifa de reparto: el resumen indica que el costo de delivery y el importe final requieren confirmación del restaurante. El total calculado corresponde a productos.
+`getOrderTotals` suma S/ 4.00 de delivery al subtotal para Chorrillos, Barranco, Santiago de Surco y Miraflores. En recojo el cargo es cero. La interfaz y el mensaje utilizan el mismo cálculo.
 
 ## Verificación
 

@@ -1,4 +1,6 @@
 import { ArrowUpRight, MapPin, WhatsappLogo } from "@phosphor-icons/react";
+import { ConsumerInformation } from "./ConsumerInformation";
+import { WHATSAPP_NUMBER } from "../lib/whatsapp";
 
 export function Footer() {
   return (
@@ -10,12 +12,13 @@ export function Footer() {
       >
         <div className="story-image">
           <img
-            src="/images/pollo-chijaukay.webp"
-            alt="Pollo chi jau kay acompañado de arroz chaufa"
+            src="/images/platos/menu-02.webp"
+            alt="Imagen referencial de pollo chijaukay con arroz chaufa"
             loading="lazy"
-            width="1280"
-            height="576"
+            width="1200"
+            height="800"
           />
+          <span className="reference-label">Imagen referencial</span>
         </div>
         <div className="story-copy">
           <h2 id="story-title">Nuestra mesa.</h2>
@@ -64,7 +67,7 @@ export function Footer() {
               <ArrowUpRight size={18} />
             </a>
             <a
-              href="https://wa.me/51927038094"
+              href={`https://wa.me/${WHATSAPP_NUMBER}`}
               target="_blank"
               rel="noreferrer"
             >
@@ -74,6 +77,7 @@ export function Footer() {
             </a>
           </div>
         </div>
+        <ConsumerInformation />
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} Chifa Estrella China.</p>
           <a href="/images/credits.html" target="_blank" rel="noreferrer">

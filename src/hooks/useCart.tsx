@@ -18,6 +18,7 @@ import {
   sanitizeCart,
   serializeCart,
   normalizeSelections,
+  normalizeItemNotes,
   cartItemKey,
 } from "../lib/cart";
 
@@ -25,7 +26,9 @@ interface CartContextValue {
   items: CartItem[];
   addItem: (dish: Dish, quantity?: number, selections?: DishSelections) => void;
   updateQuantity: (id: string, quantity: number) => void;
+  updateNotes: (id: string, notes: string) => void;
   removeItem: (id: string) => void;
+  removeOrderedItems: (snapshot: string) => void;
   clearCart: () => void;
   count: number;
   subtotal: number;
@@ -47,7 +50,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(CART_STORAGE_KEY, serializeCart(items));
+      if (items.length) {
+        window.localStorage.setItem(CART_STORAGE_KEY, serializeCart(items));
+      } else {
+        window.localStorage.removeItem(CART_STORAGE_KEY);
+      }
     } catch {
       // Private browsing or full storage must never prevent ordering in this tab.
     }
@@ -109,18 +116,54 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setItems((current) => current.filter((item) => cartItemKey(item) !== id));
   }, []);
 
+  const updateNotes = useCallback((id: string, notes: string) => {
+    const normalized = normalizeItemNotes(notes);
+    setItems((current) =>
+      current.map((item) =>
+        cartItemKey(item) === id ? { ...item, notes: normalized } : item,
+      ),
+    );
+  }, []);
+
+  const removeOrderedItems = useCallback((snapshot: string) => {
+    const orderedQuantities = new Map(
+      sanitizeCart(snapshot, dishes).map((item) => [
+        cartItemKey(item),
+        item.quantity,
+      ]),
+    );
+    setItems((current) =>
+      current.flatMap((item) => {
+        const ordered = orderedQuantities.get(cartItemKey(item)) ?? 0;
+        if (!ordered) return [item];
+        const quantity = item.quantity - ordered;
+        return quantity > 0 ? [{ ...item, quantity, notes: undefined }] : [];
+      }),
+    );
+  }, []);
+
   const clearCart = useCallback(() => setItems([]), []);
   const value = useMemo(
     () => ({
       items,
       addItem,
       updateQuantity,
+      updateNotes,
       removeItem,
+      removeOrderedItems,
       clearCart,
       count: cartCount(items),
       subtotal: cartSubtotal(items),
     }),
-    [items, addItem, updateQuantity, removeItem, clearCart],
+    [
+      items,
+      addItem,
+      updateQuantity,
+      updateNotes,
+      removeItem,
+      removeOrderedItems,
+      clearCart,
+    ],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

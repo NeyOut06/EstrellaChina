@@ -26,7 +26,7 @@ Importa el repositorio en Vercel. Si el repositorio contiene otros proyectos, se
 | Build Command | `npm run build` |
 | Output Directory | `dist` |
 | Node.js Version | 24.x |
-| Environment Variables | Ninguna requerida |
+| Environment Variables | `VITE_LIBRO_RECLAMACIONES_URL` con el enlace HTTPS oficial del negocio para publicación comercial |
 
 Referencias oficiales: [Vite en Vercel](https://vercel.com/docs/frameworks/frontend/vite) y [versiones de Node.js disponibles](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions).
 
@@ -34,11 +34,11 @@ Las secciones de la carta usan navegación en la propia página; no necesitan un
 
 ## Datos que debes confirmar para uso comercial
 
-Reemplaza los datos de demostración de `src/data/menu.ts` por la carta aprobada, incluidos precios, ingredientes y fotografías. Confirma el número `WHATSAPP_NUMBER` de `src/lib/whatsapp.ts` y la información de locales mostrada por la interfaz.
+Revisa la vigencia de precios, ingredientes, imágenes y condiciones de la carta. Confirma `WHATSAPP_NUMBER` en `src/lib/whatsapp.ts` y los datos del establecimiento.
 
 Conserva las atribuciones requeridas en `docs/ASSET_SOURCES.md`. Las imágenes de referencia no deben presentarse como fotografías del restaurante. Si añades modelos GLB/GLTF, verifica también sus permisos y sirve el modelo y sus texturas con rutas estables.
 
-La tarifa de delivery no está definida ni calculada por el frontend; el restaurante debe confirmar el reparto y el importe final mediante WhatsApp. No añadas una cifra al total sin disponer de una política real.
+Comprueba que el cargo de delivery de S/ 4.00 se incluya en el total de los cuatro distritos habilitados. El recojo suma S/ 0.00 de entrega. Completa los datos del responsable y verifica el Libro de Reclamaciones siguiendo la [revisión para publicación](CUMPLIMIENTO_PARA_PUBLICAR.md).
 
 ## Revisión después del despliegue
 

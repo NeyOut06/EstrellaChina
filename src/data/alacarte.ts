@@ -1,25 +1,10 @@
 import type { Dish } from "../types/dish";
-import { categoryReferenceImages } from "./referenceImages";
 
 /** Carta transcrita de las fotografías suministradas por el restaurante. */
 type Details = Partial<
   Omit<Dish, "id" | "name" | "price" | "category" | "section">
 >;
 type Groups = NonNullable<Dish["choiceGroups"]>;
-
-const photos: Record<string, string> = {
-  "wantan-frito": "/images/wantan-frito.webp",
-  "sopa-wantan": "/images/sopa-wantan.webp",
-  "kam-lu-wantan": "/images/kam-lu-wantan.webp",
-  "pollo-cinco-sabores": "/images/pollo-cinco-sabores.webp",
-  "pollo-chi-jau-kay": "/images/pollo-chijaukay.webp",
-  "tallarin-pollo": "/images/tallarin-saltado.webp",
-  "chaufa-pollo": "/images/chaufa-pollo-closeup.webp",
-  "chaufa-carne": "/images/chaufa-carne.webp",
-  "chaufa-san-si": "/images/chaufa-especial.webp",
-  "aeropuerto-pollo": "/images/aeropuerto.webp",
-  "combinado-chi-jau-kay": "/images/combinado.webp",
-};
 
 function dish(
   category: Dish["category"],
@@ -35,8 +20,6 @@ function dish(
     price,
     category,
     description: "Plato a la carta.",
-    image: photos[id] ?? categoryReferenceImages[category],
-    imageIsReference: !photos[id],
     ingredients: [],
     flavors: [],
     spice: 0,
@@ -183,7 +166,7 @@ export const alacarteDishes: Dish[] = [
   sized("sopas", "sopa-wantan-cantones", "Sopa wantán cantonés", 20, 55),
   sized("sopas", "sopa-wantan-especial", "Sopa wantán especial", 18, 50),
   sized("sopas", "sopa-wantan", "Sopa wantán", 15, 43, {
-    notes: "La carta identifica esta presentación como tazas.",
+    notes: "Servida en tazas.",
   }),
   sized("sopas", "sopa-pato", "Sopa de pato", 23, 65),
   sized("sopas", "sopa-pollo", "Sopa de pollo", 15, 43),
@@ -333,9 +316,7 @@ export const alacarteDishes: Dish[] = [
     38,
   ),
   dish("chancho", "chancho-verduras", "Chancho con verduras", 32),
-  dish("chancho", "chancho-cruyor", "Chancho cruyor", 42, {
-    notes: "Nombre transcrito tal como aparece en la carta.",
-  }),
+  dish("chancho", "chancho-cruyor", "Chancho cruyor", 42),
   dish("chancho", "chancho-curry", "Chancho con curry", 42),
   dish("chancho", "chancho-solo", "Chancho asado solo", 32),
   dish("chancho", "chancho-pina", "Chancho asado con piña", 32, sweet),

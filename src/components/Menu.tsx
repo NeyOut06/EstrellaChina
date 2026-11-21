@@ -221,8 +221,7 @@ export function Menu({
         </div>
       )}
       <p className="catalog-footnote">
-        Precios según la carta del restaurante. Confirma disponibilidad al
-        pedir. Las fotografías disponibles son referenciales.
+        Las imágenes de los platos son referenciales.
       </p>
     </section>
   );

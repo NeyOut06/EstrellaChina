@@ -2,6 +2,7 @@ import type { Category, SectionId } from "../types/dish";
 import { personalDishes } from "./personal";
 import { alacarteDishes } from "./alacarte";
 import { familyDishes } from "./family";
+import { withDishReferencePhoto } from "./referenceImages";
 
 export const sections: {
   id: SectionId;
@@ -50,4 +51,6 @@ export const categories: Category[] = [
   { id: "vegetariana", name: "Vegetariana" },
   { id: "familiares", name: "Para compartir" },
 ];
-export const dishes = [...personalDishes, ...alacarteDishes, ...familyDishes];
+export const dishes = [...personalDishes, ...alacarteDishes, ...familyDishes].map(
+  withDishReferencePhoto,
+);

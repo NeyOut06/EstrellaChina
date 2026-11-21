@@ -2159,7 +2159,7 @@ img {
   position: relative;
   width: 100%;
   padding: 0;
-  aspect-ratio: 4/3;
+  aspect-ratio: 3/2;
   background: #f1e7d9;
   overflow: hidden;
   display: grid;
@@ -2167,6 +2167,8 @@ img {
   border-radius: 0;
 }
 .dish-photo-button img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -2176,9 +2178,6 @@ img {
 }
 .dish-photo-button img[src*="kam-lu-wantan"] {
   object-position: center 45%;
-}
-.dish-photo-button img[src*="chicha"] {
-  object-position: center 58%;
 }
 .reference-label {
   position: absolute;
@@ -2190,7 +2189,7 @@ img {
   border-radius: 999px;
   background: rgba(29, 34, 59, 0.78);
   color: #fff;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1;
   letter-spacing: 0.01em;
@@ -2383,11 +2382,13 @@ img {
 }
 .config-photo {
   position: relative;
-  height: 220px;
+  aspect-ratio: 3/2;
   overflow: hidden;
   background: #ede1d0;
 }
 .config-photo img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -2655,6 +2656,7 @@ img {
   align-items: center;
 }
 .story-image {
+  position: relative;
   border-radius: 14px;
   overflow: hidden;
 }
@@ -2750,6 +2752,59 @@ img {
   padding-top: 19px;
   color: var(--muted);
   font-size: 10px;
+}
+.consumer-information {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+  padding-bottom: 24px;
+  border-top: 1px solid var(--line);
+}
+.consumer-links {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  padding-block: 5px 13px;
+}
+.consumer-links a,
+.consumer-section a {
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.consumer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.consumer-section {
+  max-width: 66ch;
+  scroll-margin-top: 100px;
+}
+.consumer-section h2 {
+  font: 600 1.125rem/1.3 "DM Sans", sans-serif;
+  margin: 0 0 9px;
+}
+.consumer-section p {
+  margin: 0 0 9px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+@media (max-width: 700px) {
+  .consumer-information {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+  }
+  .consumer-links {
+    padding-bottom: 0;
+  }
+  .consumer-section {
+    scroll-margin-top: 84px;
+  }
 }
 .footer-bottom a {
   display: inline-flex;
@@ -2956,7 +3011,7 @@ button:active,
     right: 6px;
     bottom: 6px;
     padding: 4px 6px;
-    font-size: 8px;
+    font-size: 10px;
   }
   .card-price-note {
     font-size: 9px;
@@ -3027,9 +3082,6 @@ button:active,
   }
   .configurator {
     border-radius: 16px;
-  }
-  .config-photo {
-    height: 180px;
   }
   .configurator .detail-copy {
     padding: 20px 18px 23px;

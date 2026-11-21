@@ -14,12 +14,12 @@ npm run dev
 Vite usa normalmente http://127.0.0.1:5173. Si ese puerto está ocupado, abre la dirección que imprime la terminal.
 
 ~~~sh
-npm test          # 21 pruebas unitarias: opciones, comercio y geometría conservada
+npm test          # 24 pruebas unitarias: opciones, pedidos y geometría
 npm run build    # TypeScript y compilación de producción
 npm run preview  # Servir la compilación local
 ~~~
 
-La salida está en dist/. No requiere backend, base de datos ni variables de entorno. Para Vercel: framework Vite, comando npm run build y salida dist; consulta [DEPLOYMENT.md](docs/DEPLOYMENT.md).
+La salida está en dist/. Para Vercel, usa el preset Vite, el comando npm run build y la salida dist. El enlace al Libro de Reclamaciones se configura antes de publicar. Consulta [DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Catálogo y elecciones
 
@@ -35,7 +35,7 @@ Los productos configurables exigen completar las opciones obligatorias. El carri
 
 ## Pedido y contacto
 
-Carrito persistente con cantidades, eliminación y total. Delivery exige dirección y distrito; recojo oculta esos campos. El cliente envía el borrador manualmente en WhatsApp. El frontend no confirma ni registra pedidos automáticamente y no procesa pagos. El reparto y el importe final se coordinan con el restaurante.
+El delivery cuesta S/ 4.00 en Chorrillos, Barranco, Santiago de Surco y Miraflores. El recojo en local tiene costo de entrega cero. El resumen y la comanda de WhatsApp muestran la modalidad y el total. El cliente envía el mensaje en WhatsApp y confirma el envío al volver a la carta para vaciar su pedido.
 
 El número provisional se edita en WHATSAPP_NUMBER, dentro de src/lib/whatsapp.ts. Formato internacional: 51927038094.
 
@@ -55,7 +55,7 @@ Los ingredientes vacíos no constituyen fichas de alérgenos: deben completarse 
 
 El sistema visual está consolidado en src/styles.css. DESIGN.md y .impeccable/design.json documentan los tokens y componentes actuales. Se conserva el logotipo oficial completo.
 
-Las imágenes disponibles se reutilizan en coincidencias directas. Los demás productos presentan una identidad neutral de categoría, sin fotografías inventadas. Consulta [ASSET_SOURCES.md](docs/ASSET_SOURCES.md) y los [créditos públicos](public/images/credits.html).
+El catálogo integra 77 imágenes generadas por plato y tres referencias con licencia. Las 80 imágenes se identifican como referenciales y se muestran en 3:2. Las demás fichas conservan una identidad neutral de categoría. Consulta [Fotos por plato](docs/FOTOS_POR_PLATO.md) y los [créditos públicos](public/images/credits.html).
 
 Esta entrega se centra en estructura y elecciones. No muestra el antiguo Arroz al wok de demostración ni activa el visor 360°. DishViewer3D.tsx y la documentación técnica [360.md](docs/360.md) se conservan para la futura carga de GLB/GLTF autorizados o secuencias auténticas del mismo plato; no forman parte del flujo actual.
 
@@ -83,6 +83,6 @@ docs/catalog/             Fuentes y decisiones de transcripción
 
 Solo se guarda el carrito en localStorage, con la clave estrella-china-cart-v1: identificadores, cantidades y elecciones. Al restaurarlo se descartan productos u opciones desconocidos y configuraciones obligatorias incompletas; las cantidades se limitan a 99. Si se bloquea el almacenamiento, el carrito funciona durante la sesión.
 
-Los datos de contacto permanecen en memoria. No se guardan en localStorage ni se envían a un backend de esta aplicación. Al confirmar forman parte del enlace que abre WhatsApp. El carrito no se vacía al abrirlo, porque eso no demuestra que el mensaje se haya enviado.
+Los datos de contacto y las observaciones permanecen en memoria hasta compartirlos con WhatsApp. Una copia de la selección de productos en sessionStorage permite confirmar el envío tras recargar. Al confirmar se retiran los productos del pedido enviado. Consulta la [revisión antes de publicar](docs/CUMPLIMIENTO_PARA_PUBLICAR.md).
 
 Las pruebas completas de interfaz se ejecutan con npm run test:e2e. En Windows utilizan Microsoft Edge instalado; en otros sistemas puede requerirse npx playwright install chromium. El estado de verificación de la entrega está en [QA.md](docs/QA.md). La emulación móvil no sustituye una comprobación en teléfono físico.
