@@ -7,7 +7,7 @@ La carta de 229 productos se comparte entre Chorrillos y Surco. El diálogo de b
 | Sede | WhatsApp | Cobertura | Recojo |
 | --- | --- | --- | --- |
 | Chorrillos | +51 927 038 094 | Chorrillos, Barranco, Santiago de Surco y Miraflores | Defensores del Morro 375, Chorrillos, Lima |
-| Surco | +51 933 573 121 | Santiago de Surco | Dirección y hora coordinadas por WhatsApp |
+| Surco | +51 927 038 094 | Santiago de Surco | Dirección y hora coordinadas por WhatsApp |
 
 El cargo de delivery se conserva en S/ 4.00. Cambiar de sede conserva los productos y revalida el distrito. Invalida cualquier confirmación anterior de otra sede. El mensaje identifica sede, modalidad, opciones, cantidades y total. El celular acepta nueve dígitos empezando en 9 y puede normalizar un número peruano pegado con espacios. Los datos personales del formulario y enlaces de comanda permanecen en memoria. El detalle está en [Comercio](COMMERCE.md).
 

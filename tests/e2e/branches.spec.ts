@@ -77,7 +77,7 @@ test("Surco uses its contact and district and invalidates the other branch's pen
   await page.getByRole("button", { name: /Cambiar sede.*Chorrillos/ }).click();
   await dialog.getByRole("button", { name: /^Surco/ }).click();
   await expect(page.locator(".catalog-intro p")).toContainText(/Surco.*Delivery y recojo/);
-  await expect(page.locator("footer").locator('a[href="https://wa.me/51933573121"]')).toHaveCount(1);
+  await expect(page.locator("footer").locator('a[href="https://wa.me/51927038094"]')).toHaveCount(1);
   await expect(page.locator("footer").getByText(/Defensores del Morro/)).toHaveCount(0);
   await expect.poll(() => page.evaluate((key) => sessionStorage.getItem(key), pendingKey)).toBeNull();
   await page.locator(".cart-trigger").click();
@@ -92,7 +92,7 @@ test("Surco uses its contact and district and invalidates the other branch's pen
   await order.getByRole("textbox", { name: "Dirección de entrega" }).fill("Calle ficticia 123");
   await send.click();
   const url = new URL((await order.getByRole("link", { name: "Abrir WhatsApp", exact: true }).getAttribute("href"))!);
-  expect(url.origin + url.pathname).toBe("https://wa.me/51933573121");
+  expect(url.origin + url.pathname).toBe("https://wa.me/51927038094");
   expect(url.searchParams.get("text")?.replaceAll("*", "")).toContain("SEDE: SURCO");
   expect(url.searchParams.get("text")).toContain("Distrito: Santiago de Surco");
 });

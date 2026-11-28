@@ -5,7 +5,7 @@ El sitio es estático y está configurado para Cloudflare Pages Free. Usar la ra
 ## Datos de publicación
 
 1. Revisar identidad legal, privacidad, ARCO y Libro de Reclamaciones con la matriz de [cumplimiento](CUMPLIMIENTO_PARA_PUBLICAR.md).
-2. Confirmar direcciones, horarios, cobertura comercial y destinos en `src/data/branches.ts`. Surco usa su propio WhatsApp para coordinar recojo hasta confirmar dirección y enlace de ubicación.
+2. Confirmar direcciones, horarios, cobertura comercial y destinos en `src/data/branches.ts`. Surco usa el WhatsApp compartido para coordinar recojo hasta confirmar dirección y enlace de ubicación.
 3. Configurar `VITE_LIBRO_RECLAMACIONES_CHORRILLOS_URL` y `VITE_LIBRO_RECLAMACIONES_SURCO_URL` con los destinos HTTPS aprobados. Usar `VITE_LIBRO_RECLAMACIONES_URL` para el enlace compartido solo si se confirma su alcance. Las variables `VITE_` son públicas.
 4. Confirmar los pedidos de ambas sedes y sus destinos usando un entorno de prueba, sin enviar un pedido real.
 

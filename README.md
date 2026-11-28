@@ -35,7 +35,7 @@ Los productos configurables exigen completar las opciones obligatorias. El carri
 
 ## Pedido y contacto
 
-El selector comparte la carta entre ambas sedes y conserva la elección en la pestaña. Chorrillos atiende Chorrillos, Barranco, Santiago de Surco y Miraflores, y recibe pedidos en `51927038094`. Surco atiende Santiago de Surco y recibe pedidos en `51933573121`. Ambas sedes cobran S/ 4.00 por delivery. El recojo no tiene cargo de entrega y en Surco se coordina por WhatsApp.
+El selector comparte la carta entre ambas sedes y conserva la elección en la pestaña. Chorrillos atiende Chorrillos, Barranco, Santiago de Surco y Miraflores. Surco atiende Santiago de Surco. Ambas sedes reciben pedidos en `51927038094` y cobran S/ 4.00 por delivery. El recojo no tiene cargo de entrega y en Surco se coordina por WhatsApp.
 
 Edita `src/data/branches.ts` para cambiar contactos, cobertura, tarifa o información de recojo. Cambiar de sede conserva los platos y revalida los datos de entrega. La comanda incluye sede, modalidad y total. El cliente envía en WhatsApp y confirma al volver para retirar los productos de ese pedido. El celular debe tener nueve dígitos y empezar por 9.
 

@@ -139,7 +139,7 @@ test('WhatsApp URL uses official international number and round-trips accents an
   assert.equal(url.hash, '');
 });
 
-test('Surco accepts only Santiago de Surco; both delivery and pickup use its own WhatsApp', () => {
+test('Surco accepts only Santiago de Surco; delivery and pickup use the configured WhatsApp', () => {
   const surco = { ...customer, branchId: 'surco', district: 'Santiago de Surco' } as const;
   for (const district of ['Chorrillos', 'Barranco', 'Miraflores', 'Surco', '']) {
     assert.ok(validateCustomer({ ...surco, district }).district);
@@ -147,12 +147,12 @@ test('Surco accepts only Santiago de Surco; both delivery and pickup use its own
   }
   assert.deepEqual(validateCustomer(surco), {});
   const delivery = new URL(buildWhatsAppUrl(items, surco, catalog));
-  assert.equal(delivery.pathname, '/51933573121');
+  assert.equal(delivery.pathname, '/51927038094');
   assert.match(delivery.searchParams.get('text')!, /\*SEDE:\* SURCO\n\*MODALIDAD:\* DELIVERY/);
   assert.match(delivery.searchParams.get('text')!, /Distrito: Santiago de Surco/);
   assert.deepEqual(getOrderTotals(items, surco.mode, surco.branchId), { subtotal: 94.7, deliveryFee: 4, total: 98.7 });
   const pickup = new URL(buildWhatsAppUrl(items, { ...surco, mode: 'pickup' }, catalog));
-  assert.equal(pickup.pathname, '/51933573121');
+  assert.equal(pickup.pathname, '/51927038094');
   const message = pickup.searchParams.get('text')!;
   assert.match(message, /\*SEDE:\* SURCO\n\*MODALIDAD: RECOJO EN LOCAL\*/);
   assert.match(message, /Local: Surco/);
@@ -160,7 +160,7 @@ test('Surco accepts only Santiago de Surco; both delivery and pickup use its own
 });
 
 test('unrecognized branch identifiers do not resolve configuration, contacts or orders', () => {
-  for (const id of [null, '', 'Surco', '51933573121', 'constructor', 'toString', '__proto__']) {
+  for (const id of [null, '', 'Surco', '51927038094', 'constructor', 'toString', '__proto__']) {
     assert.equal(isBranchId(id), false);
     assert.equal(getBranch(id), undefined);
     assert.equal(getBranchWhatsAppUrl(id), undefined);
@@ -169,7 +169,7 @@ test('unrecognized branch identifiers do not resolve configuration, contacts or 
     assert.throws(() => buildWhatsAppUrl(items, invalid, catalog), /Elige una sede/);
   }
   assert.equal(getBranchWhatsAppUrl('chorrillos'), 'https://wa.me/51927038094');
-  assert.equal(getBranchWhatsAppUrl('surco'), 'https://wa.me/51933573121');
+  assert.equal(getBranchWhatsAppUrl('surco'), 'https://wa.me/51927038094');
 });
 
 test('order generation resolves the current catalogue and rejects invalid items and quantities', () => {

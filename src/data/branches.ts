@@ -32,8 +32,8 @@ export const BRANCHES: Readonly<Record<BranchId, Branch>> = {
   surco: {
     id: "surco",
     name: "Surco",
-    whatsappNumber: "51933573121",
-    whatsappDisplay: "+51 933 573 121",
+    whatsappNumber: "51927038094",
+    whatsappDisplay: "+51 927 038 094",
     deliveryDistricts: ["Santiago de Surco"],
     deliveryFee: 4,
     modes: ["delivery", "pickup"],

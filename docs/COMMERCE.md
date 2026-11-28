@@ -23,7 +23,7 @@ Los subtotales se calculan en céntimos. `formatPrice` presenta soles peruanos c
 | Sede | WhatsApp | Delivery | Recojo |
 | --- | --- | --- | --- |
 | Chorrillos | +51 927 038 094 | Chorrillos, Barranco, Santiago de Surco y Miraflores | Defensores del Morro 375, Chorrillos, Lima |
-| Surco | +51 933 573 121 | Santiago de Surco | Se coordina por WhatsApp. La dirección y el enlace de ubicación deben ser confirmados por el restaurante. |
+| Surco | +51 927 038 094 | Santiago de Surco | Se coordina por WhatsApp. La dirección y el enlace de ubicación deben ser confirmados por el restaurante. |
 
 El delivery cuesta S/ 4.00 por pedido en ambas sedes. El recojo no tiene ese cargo. La interfaz y el mensaje usan `getOrderTotals` para calcular importes en céntimos. Al cambiar de sede se conservan los platos. Si el distrito anterior queda fuera de cobertura, se descartan los datos de esa dirección. Surco preselecciona su único distrito.
 
